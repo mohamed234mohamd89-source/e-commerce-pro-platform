@@ -174,6 +174,25 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .seller-contact{margin:3px 0 10px}
 .seller-profile-disclaimer{font-size:10px;line-height:1.9;color:var(--muted);margin:8px 0 0}
 @media(max-width:560px){.seller-verification-list{grid-template-columns:1fr}}
+
+.trust-request-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.trust-request-stats div{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:grid;gap:6px}
+.trust-request-stats span{font-size:11px;color:var(--muted)}
+.trust-request-stats b{font-size:20px}
+.trust-request-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr) minmax(160px,1fr);gap:9px;margin:12px 0}
+.trust-request-controls input,.trust-request-controls select,.local-request select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.local-request{display:flex;flex-direction:column;gap:8px}
+.local-request h4{margin:2px 0;font-size:14px}
+.local-request p{margin:0;overflow-wrap:anywhere}
+.local-request-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.local-request-type{font-size:11px;font-weight:800}
+.local-request-status{font-size:10px;padding:5px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}
+.local-request-status.status-reviewing{color:#b9822c;background:#b9822c18}
+.local-request-status.status-closed{color:#398b68;background:#398b6818}
+.local-request small{color:var(--muted);margin:0}
+.local-request-status-label{font-size:10px;color:var(--muted);margin-top:5px}
+.trust-local-warning{font-size:11px;line-height:1.9;color:var(--muted);padding:10px 12px;border:1px dashed var(--line);border-radius:10px;margin-top:14px}
+@media(max-width:600px){.trust-request-stats{grid-template-columns:1fr}.trust-request-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -752,20 +771,56 @@ function openTrustRequest(id,type){
   document.getElementById('trustRequestModal').classList.add('open');
 }
 function readTrustRequests(){try{const value=JSON.parse(sessionStorage.getItem(TRUST_REQUESTS_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'):[]}catch{return[]}}
-function renderTrustRequests(){
-  const area=document.getElementById('localTrustRequests');if(!area)return;
-  const items=readTrustRequests();
-  if(!items.length){area.innerHTML='<p class="section-sub">هنوز پیش‌نویس کارشناسی یا گزارش تخلفی در این نشست ذخیره نشده است.</p>';return}
-  area.innerHTML='<h3>پیش‌نویس‌های ذخیره‌شده در این نشست</h3><div class="local-request-list">'+items.map(x=>'<article class="local-request"><b>'+esc(x.type==='inspection'?'درخواست کارشناسی':'گزارش تخلف')+' · '+esc(x.car)+'</b><p>'+esc(x.kind)+' · '+esc(x.name)+' · '+esc(x.phone)+'</p><small>ذخیره محلی؛ ارسال‌نشده</small><button type="button" class="btn btn-ghost" onclick="removeTrustRequest(\''+esc(x.id)+'\')">حذف پیش‌نویس</button></article>').join('')+'</div>';
+function trustRequestStatusLabel(status){
+  return status==='reviewing'?'در حال پیگیری شخصی':status==='closed'?'بسته‌شده در این نشست':'ذخیره‌شده';
 }
-function removeTrustRequest(id){const items=readTrustRequests().filter(x=>x.id!==id);try{sessionStorage.setItem(TRUST_REQUESTS_KEY,JSON.stringify(items));renderTrustRequests();toast('پیش‌نویس حذف شد.')}catch{toast('حذف پیش‌نویس ممکن نشد.')}}
+function formatTrustDate(timestamp){
+  if(!Number.isFinite(Number(timestamp)))return 'تاریخ نامشخص';
+  return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(Number(timestamp)));
+}
+function renderTrustRequestCards(items){
+  const area=document.getElementById('localTrustRequests');if(!area)return;
+  const all=readTrustRequests();
+  const inspections=all.filter(x=>x.type==='inspection').length,reports=all.length-inspections;
+  const summary='<div class="trust-request-stats"><div><span>همه درخواست‌ها</span><b>'+new Intl.NumberFormat('fa-IR').format(all.length)+'</b></div><div><span>کارشناسی</span><b>'+new Intl.NumberFormat('fa-IR').format(inspections)+'</b></div><div><span>گزارش تخلف</span><b>'+new Intl.NumberFormat('fa-IR').format(reports)+'</b></div></div>';
+  const controls='<div class="trust-request-controls"><input id="trustSearch" type="search" placeholder="جست‌وجوی خودرو، نام یا توضیحات" oninput="filterTrustRequests()"><select id="trustTypeFilter" aria-label="نوع درخواست" onchange="filterTrustRequests()"><option value="all">همه انواع</option><option value="inspection">کارشناسی</option><option value="report">گزارش تخلف</option></select><select id="trustStatusFilter" aria-label="وضعیت محلی" onchange="filterTrustRequests()"><option value="all">همه وضعیت‌ها</option><option value="draft">ذخیره‌شده</option><option value="reviewing">در حال پیگیری شخصی</option><option value="closed">بسته‌شده در این نشست</option></select></div>';
+  const warning='<p class="trust-local-warning">وضعیت‌ها صرفاً برای مدیریت شخصی در همین مرورگر هستند؛ هیچ درخواست یا گزارشی به مرجع بیرونی ارسال نشده و تغییر وضعیت به معنی رسیدگی واقعی نیست.</p>';
+  if(!all.length){area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+'<p class="section-sub">هنوز درخواست کارشناسی یا گزارش تخلفی در این نشست ثبت نشده است. از جزئیات هر آگهی می‌توانی درخواست جدید بسازی.</p>'+warning;return}
+  if(!items.length){area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+controls+'<p class="section-sub">موردی با این فیلترها پیدا نشد.</p>'+warning;return}
+  const cards=items.map(x=>'<article class="local-request"><div class="local-request-top"><span class="local-request-type">'+(x.type==='inspection'?'درخواست کارشناسی':'گزارش تخلف')+'</span><span class="local-request-status status-'+(x.status||'draft')+'">'+trustRequestStatusLabel(x.status||'draft')+'</span></div><h4>'+esc(x.car||'خودروی نامشخص')+'</h4><p><b>موضوع:</b> '+esc(x.kind||'—')+'</p><p><b>درخواست‌دهنده:</b> '+esc(x.name||'—')+' · '+esc(x.phone||'—')+'</p>'+(x.note?'<p class="local-request-note"><b>توضیحات:</b> '+esc(x.note)+'</p>':'')+'<small>تاریخ ثبت: '+formatTrustDate(x.created)+'</small><label class="local-request-status-label">وضعیت شخصی</label><select data-request-status="'+esc(x.id)+'"><option value="draft"'+((x.status||'draft')==='draft'?' selected':'')+'>ذخیره‌شده</option><option value="reviewing"'+(x.status==='reviewing'?' selected':'')+'>در حال پیگیری شخصی</option><option value="closed"'+(x.status==='closed'?' selected':'')+'>بسته‌شده در این نشست</option></select><button type="button" class="btn btn-ghost" data-remove-request="'+esc(x.id)+'">حذف درخواست</button></article>').join('');
+  area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+controls+'<div class="local-request-list">'+cards+'</div>'+warning;
+}
+function filterTrustRequests(){
+  const type=document.getElementById('trustTypeFilter')?.value||'all';
+  const status=document.getElementById('trustStatusFilter')?.value||'all';
+  const query=(document.getElementById('trustSearch')?.value||'').trim().toLocaleLowerCase('fa');
+  const items=readTrustRequests().filter(x=>(type==='all'||x.type===type)&&(status==='all'||(x.status||'draft')===status)&&[x.car,x.kind,x.name,x.phone,x.note].join(' ').toLocaleLowerCase('fa').includes(query));
+  renderTrustRequestCards(items);
+}
+function renderTrustRequests(){renderTrustRequestCards(readTrustRequests())}
+function updateTrustRequestStatus(id,status){
+  if(!['draft','reviewing','closed'].includes(status))return;
+  const items=readTrustRequests(),item=items.find(x=>x.id===id);if(!item)return;
+  item.status=status;
+  try{sessionStorage.setItem(TRUST_REQUESTS_KEY,JSON.stringify(items));filterTrustRequests();toast('وضعیت شخصی درخواست در همین نشست تغییر کرد.')}catch{toast('ذخیره وضعیت ممکن نشد.')}
+}
+function removeTrustRequest(id){
+  const items=readTrustRequests().filter(x=>x.id!==id);
+  try{sessionStorage.setItem(TRUST_REQUESTS_KEY,JSON.stringify(items));filterTrustRequests();toast('درخواست از نشست حذف شد.')}catch{toast('حذف درخواست ممکن نشد.')}
+}
+function attachTrustRequestActions(){
+  const area=document.getElementById('localTrustRequests');if(!area||area.dataset.actionsAttached)return;
+  area.dataset.actionsAttached='true';
+  area.addEventListener('change',event=>{const select=event.target.closest('[data-request-status]');if(select)updateTrustRequestStatus(select.dataset.requestStatus,select.value)});
+  area.addEventListener('click',event=>{const button=event.target.closest('[data-remove-request]');if(button)removeTrustRequest(button.dataset.removeRequest)});
+}
 document.getElementById('trustRequestForm').addEventListener('submit',e=>{
   e.preventDefault();
   const phone=document.getElementById('trustContactPhone').value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\\s()-]/g,'');
   if(!/^\\+?[0-9]{8,15}$/.test(phone)){toast('شماره تماس معتبر نیست.');return}
   const item=listings.find(x=>x.id===trustRequestListingId);if(!item){toast('آگهی موردنظر دیگر در این نشست وجود ندارد.');return}
   const requests=readTrustRequests();
-  requests.unshift({id:Date.now().toString()+'-'+Math.random().toString(36).slice(2,6),type:trustRequestType,listingId:item.id,car:item.brand+' '+item.model,kind:document.getElementById('trustRequestKind').value,name:document.getElementById('trustContactName').value.trim(),phone,note:document.getElementById('trustRequestNote').value.trim(),created:Date.now()});
+  requests.unshift({id:Date.now().toString()+'-'+Math.random().toString(36).slice(2,6),type:trustRequestType,listingId:item.id,car:item.brand+' '+item.model,kind:document.getElementById('trustRequestKind').value,name:document.getElementById('trustContactName').value.trim(),phone,note:document.getElementById('trustRequestNote').value.trim(),status:'draft',created:Date.now()});
   try{sessionStorage.setItem(TRUST_REQUESTS_KEY,JSON.stringify(requests));closeModal('trustRequestModal');renderTrustRequests();toast('پیش‌نویس فقط در همین نشست ذخیره شد؛ هنوز ارسال نشده است.')}catch{toast('فضای ذخیره موقت مرورگر کافی نیست.');}
 });
 function showDetail(id){
@@ -823,6 +878,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){['listingModal','detailModal','trustRequestModal'].forEach(id=>closeModal(id));closeNav()}
 });
 renderListings();
+attachTrustRequestActions();
 renderTrustRequests();
 </script>
 </body></html>

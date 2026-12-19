@@ -721,6 +721,7 @@ function renderListings(){
     '<button type="button" onclick="event.stopPropagation();toggleCompare(\''+esc(x.id)+'\')">'+(compare.has(x.id)?'✓ برای مقایسه':'⇄ مقایسه')+'</button>'+
     '</div></div></article>'
   ).join('')+'</div>';
+  renderListingQuality();
 }
 function toggleFav(id){
   const previous=new Set(favorites);

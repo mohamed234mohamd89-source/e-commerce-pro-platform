@@ -110,6 +110,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .listing-form-actions{display:flex;align-items:center;gap:9px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
 .listing-actions-spacer{flex:1}
 @media(max-width:520px){#listingModal .modal{padding:16px}.listing-step-labels span{font-size:9px;padding:7px 2px}.listing-progress-top b{font-size:12px}.listing-form-actions{flex-wrap:wrap}.listing-form-actions .btn{padding:10px 12px;font-size:11px}}
+
+.advanced-search{margin:16px 0 10px;border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}
+.advanced-search summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.advanced-search summary::-webkit-details-marker{display:none}
+.advanced-search summary::after{content:'＋';font-size:18px;color:var(--red)}
+.advanced-search[open] summary::after{content:'−'}
+.advanced-search summary span{font-weight:400;color:var(--muted);font-size:10px;margin-right:auto}
+.advanced-search-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 15px 15px}
+.advanced-search-grid .field label{display:block;font-size:10px;color:var(--muted)}
+.advanced-search-grid input,.advanced-search-grid select{width:100%;margin-top:6px}
+.market-filter-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 13px}
+.market-filter-footer span{font-size:11px;color:var(--muted)}
+.market-filter-footer .btn{font-size:11px;padding:8px 12px}
+@media(max-width:650px){.advanced-search-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.advanced-search summary{flex-wrap:wrap}.advanced-search summary span{width:100%;margin:0}.market-filter-footer{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -136,6 +150,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 </div></div></section>
 <section class="section" id="buyerMatch"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SMART BUYER MATCH</div><h2>پیدا کردن خودروی مناسب من</h2><div class="section-sub">بودجه و اولویت‌هایت را مشخص کن تا آگهی‌های موجود در همین نشست رتبه‌بندی شوند.</div></div></div><div class="feature"><div class="form-grid"><div class="field"><label for="buyerBudget">حداکثر بودجه (تومان) *</label><input id="buyerBudget" type="number" min="1" placeholder="مثلاً ۸۰۰۰۰۰۰۰۰"></div><div class="field"><label for="buyerMinYear">حداقل سال ساخت</label><input id="buyerMinYear" type="number" min="1300" max="1500" placeholder="بدون محدودیت"></div><div class="field"><label for="buyerMaxKm">حداکثر کارکرد (کیلومتر)</label><input id="buyerMaxKm" type="number" min="0" placeholder="بدون محدودیت"></div><div class="field"><label for="buyerGear">نوع گیربکس</label><select id="buyerGear"><option value="">فرقی ندارد</option><option value="دنده‌ای">دنده‌ای</option><option value="اتوماتیک">اتوماتیک</option></select></div><div class="field"><label for="buyerSeller">نوع فروشنده</label><select id="buyerSeller"><option value="">همه فروشندگان</option><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div><div class="field"><label for="buyerPriority">اولویت رتبه‌بندی</label><select id="buyerPriority"><option value="balanced">تعادل قیمت، سال و کارکرد</option><option value="price">قیمت پایین‌تر</option><option value="year">سال ساخت جدیدتر</option><option value="km">کارکرد کمتر</option></select></div></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="findBuyerMatches()">پیدا کردن گزینه‌های مناسب</button><button type="button" class="btn btn-ghost" onclick="resetBuyerMatch()">پاک کردن فیلترها</button></div><div id="buyerMatchResults" aria-live="polite" class="buyer-results">برای شروع، بودجه را وارد کن. نتایج فقط از آگهی‌های ثبت‌شده در همین نشست انتخاب می‌شوند.</div></div><div class="notice"><b>شفافیت:</b> این ابزار فقط آگهی‌ها را بر اساس معیارهای واردشده مرتب می‌کند؛ بررسی سلامت فنی، اعتبار فروشنده و قیمت واقعی بازار را تضمین نمی‌کند.</div></div></section><section class="section" id="market"><div class="wrap">
 <div class="section-head"><div><div class="section-kicker">MARKETPLACE</div><h2>آگهی‌های خودرو</h2><div class="section-sub">آگهی‌هایی که در همین نشست ثبت کرده‌اید اینجا نمایش داده می‌شوند.</div></div><div class="listing-tools"><select id="viewFilter" onchange="renderListings()" aria-label="فیلتر نمایش"><option value="all">همه آگهی‌ها</option><option value="favorites">علاقه‌مندی‌ها</option></select><select id="sort" onchange="renderListings()" aria-label="مرتب‌سازی"><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select><button class="btn btn-ghost" id="compareButton" onclick="showCompare()" disabled>مقایسه (۰)</button></div></div>
+<details class="advanced-search" id="advancedSearch">
+  <summary>فیلترهای پیشرفته <span>سال ساخت، کارکرد، شهر و مشخصات</span></summary>
+  <div class="advanced-search-grid">
+    <div class="field"><label for="filterYearMin">از سال ساخت</label><input id="filterYearMin" type="number" min="1300" max="1500" placeholder="مثلاً ۱۳۹۸" oninput="renderListings()"></div>
+    <div class="field"><label for="filterYearMax">تا سال ساخت</label><input id="filterYearMax" type="number" min="1300" max="1500" placeholder="مثلاً ۱۴۰۴" oninput="renderListings()"></div>
+    <div class="field"><label for="filterKmMax">حداکثر کارکرد (کیلومتر)</label><input id="filterKmMax" type="number" min="0" placeholder="بدون محدودیت" oninput="renderListings()"></div>
+    <div class="field"><label for="filterCity">شهر</label><input id="filterCity" maxlength="50" placeholder="نام شهر" oninput="renderListings()"></div>
+    <div class="field"><label for="filterGear">گیربکس</label><select id="filterGear" onchange="renderListings()"><option value="">همه</option><option value="دستی">دستی</option><option value="اتوماتیک">اتوماتیک</option></select></div>
+    <div class="field"><label for="filterSeller">نوع فروشنده</label><select id="filterSeller" onchange="renderListings()"><option value="">همه</option><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div>
+  </div>
+</details>
+<div class="market-filter-footer"><span id="activeFilterSummary" aria-live="polite">همه آگهی‌ها</span><button type="button" class="btn btn-ghost" onclick="clearMarketFilters()">پاک‌کردن فیلترها</button></div>
 <div id="listingArea"></div>
 <div class="notice"><span>ⓘ</span><div><b>شفافیت نسخه فعلی:</b> اطلاعات آگهی‌ها فقط در نشست فعلی مرورگر نگهداری می‌شوند و با بسته‌شدن زبانه پاک خواهند شد. هنوز آگهی عمومی، حساب کاربری یا معامله آنلاین فعال نیست.</div></div>
 </div></section>
@@ -531,26 +557,40 @@ function renderSellerPanel(){
   directory.innerHTML=[...sellers.entries()].map(([key,x])=>'<button class="seller-entry" type="button" onclick="filterSeller(\''+encodeURIComponent(key)+'\')"><span class="seller-type">'+(x.type==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+'</span><b>'+esc(x.name)+'</b><span class="section-sub">'+new Intl.NumberFormat('fa-IR').format(x.count)+' آگهی در این نشست</span></button>').join('');
 }
 function filterSeller(encoded){const key=decodeURIComponent(encoded);const [type,name]=key.split('|');const match=listings.find(x=>(x.sellerType||'private')===type&&(x.sellerName||'فروشنده بدون نام').trim().toLocaleLowerCase('fa')===name);if(!match)return;document.getElementById('q').value=match.sellerName||'';renderListings();document.getElementById('market').scrollIntoView({behavior:'smooth'});}
+function clearMarketFilters(){
+  ['q','minPrice','maxPrice','filterYearMin','filterYearMax','filterKmMax','filterCity'].forEach(id=>document.getElementById(id).value='');
+  ['filterGear','filterSeller','viewFilter'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('sort').value='new';
+  renderListings();
+}
 function renderListings(){
   renderSellerPanel();
   renderPriceBaseOptions();
   const q=(document.getElementById('q').value||'').trim().toLocaleLowerCase('fa');
   const minRaw=document.getElementById('minPrice').value,maxRaw=document.getElementById('maxPrice').value;
   const min=minRaw===''?0:Number(minRaw),max=maxRaw===''?Infinity:Number(maxRaw);
+  const yearMinRaw=document.getElementById('filterYearMin').value,yearMaxRaw=document.getElementById('filterYearMax').value,kmMaxRaw=document.getElementById('filterKmMax').value;
+  const yearMin=yearMinRaw===''?0:Number(yearMinRaw),yearMax=yearMaxRaw===''?Infinity:Number(yearMaxRaw),kmMax=kmMaxRaw===''?Infinity:Number(kmMaxRaw);
+  const city=document.getElementById('filterCity').value.trim().toLocaleLowerCase('fa');
+  const gear=document.getElementById('filterGear').value,seller=document.getElementById('filterSeller').value;
   const sort=document.getElementById('sort').value,view=document.getElementById('viewFilter').value;
-  let arr=listings.filter(x=>(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.sellerName||'')+' '+(x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&(view!=='favorites'||favorites.has(x.id)));
+  const validRanges=min<=max&&yearMin<=yearMax&&Number.isFinite(kmMax)&&kmMax>=0;
+  let arr=listings.filter(x=>(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.sellerName||'')+' '+(x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&Number(x.year)>=yearMin&&Number(x.year)<=yearMax&&Number(x.km)<=kmMax&&(!city||(x.city||'').toLocaleLowerCase('fa').includes(city))&&(!gear||x.gear===gear)&&(!seller||(x.sellerType||'private')===seller)&&(view!=='favorites'||favorites.has(x.id)));
   if(sort==='low')arr.sort((a,b)=>a.price-b.price);
   else if(sort==='high')arr.sort((a,b)=>b.price-a.price);
   else arr.sort((a,b)=>(b.created||0)-(a.created||0));
   const area=document.getElementById('listingArea');
   let count=document.getElementById('listingCount');
   if(!count){count=document.createElement('div');count.id='listingCount';count.className='section-sub';count.style.marginBottom='12px';area.before(count)}
-  const invalidRange=min>max;
+  const activeFilters=[q,minRaw,maxRaw,yearMinRaw,yearMaxRaw,kmMaxRaw,city,gear,seller,view==='favorites'?'favorites':''].filter(Boolean).length;
+  const summary=document.getElementById('activeFilterSummary');
+  if(summary)summary.textContent=activeFilters?new Intl.NumberFormat('fa-IR').format(activeFilters)+' فیلتر فعال':'همه آگهی‌ها';
+  const invalidRange=!validRanges;
   count.textContent='تعداد نتایج: '+new Intl.NumberFormat('fa-IR').format(invalidRange?0:arr.length);
   const compareButton=document.getElementById('compareButton');
   compareButton.textContent='مقایسه ('+new Intl.NumberFormat('fa-IR').format(compare.size)+')';
   compareButton.disabled=compare.size<2;
-  if(invalidRange){area.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><h3>بازه قیمت معتبر نیست</h3><p>حداقل قیمت نباید از حداکثر قیمت بیشتر باشد.</p></div>';return}
+  if(invalidRange){area.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><h3>بازه فیلتر معتبر نیست</h3><p>حداقل قیمت یا سال ساخت نباید از حداکثر آن بیشتر باشد و کارکرد باید صفر یا بیشتر باشد.</p></div>';return}
   if(!arr.length){
     area.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><h3>'+(listings.length?'نتیجه‌ای پیدا نشد':'هنوز خودرویی ثبت نشده است')+'</h3><p>'+(listings.length?'عبارت جست‌وجو، فیلتر علاقه‌مندی یا بازه قیمت را تغییر بده.':'هیچ آگهی ساختگی از پیش در سایت قرار نگرفته است. اولین آگهی خودت را ثبت کن.')+'</p>'+(listings.length?'':'<button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت اولین آگهی</button>')+'</div>';
     return;

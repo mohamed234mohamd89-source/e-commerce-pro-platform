@@ -574,7 +574,7 @@ function renderListings(){
   const city=document.getElementById('filterCity').value.trim().toLocaleLowerCase('fa');
   const gear=document.getElementById('filterGear').value,seller=document.getElementById('filterSeller').value;
   const sort=document.getElementById('sort').value,view=document.getElementById('viewFilter').value;
-  const validRanges=min<=max&&yearMin<=yearMax&&Number.isFinite(kmMax)&&kmMax>=0;
+  const validRanges=min<=max&&yearMin<=yearMax&&min>=0&&yearMin>=0&&(kmMaxRaw===''||(Number.isFinite(kmMax)&&kmMax>=0));
   let arr=listings.filter(x=>(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.sellerName||'')+' '+(x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&Number(x.year)>=yearMin&&Number(x.year)<=yearMax&&Number(x.km)<=kmMax&&(!city||(x.city||'').toLocaleLowerCase('fa').includes(city))&&(!gear||x.gear===gear)&&(!seller||(x.sellerType||'private')===seller)&&(view!=='favorites'||favorites.has(x.id)));
   if(sort==='low')arr.sort((a,b)=>a.price-b.price);
   else if(sort==='high')arr.sort((a,b)=>b.price-a.price);

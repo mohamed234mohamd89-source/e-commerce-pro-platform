@@ -172,6 +172,23 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 @media(max-width:760px){.seller-performance-item{grid-template-columns:1fr}.seller-performance-item .seller-dashboard-actions{grid-column:auto}.seller-performance-tips{grid-column:auto}}
 
 
+
+.risk-dashboard{display:grid;gap:14px}
+.risk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.risk-stats>div{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);display:grid;gap:5px}
+.risk-stats span{font-size:11px;color:var(--muted)}.risk-stats b{font-size:22px}
+.risk-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.risk-card{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);min-width:0}
+.risk-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.risk-card-head h3{font-size:15px;margin:0 0 5px}.risk-card-head small{font-size:11px;color:var(--muted)}
+.risk-status{font-size:10px;padding:6px 8px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.risk-flag-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:9px}
+.risk-flag{padding:10px 12px;border:1px solid var(--line);border-right:3px solid var(--muted);border-radius:10px}
+.risk-flag.high{border-right-color:var(--red)}.risk-flag.medium{border-right-color:#d69a35}.risk-flag.low{border-right-color:var(--muted)}
+.risk-flag b{font-size:12px}.risk-flag p,.risk-calm,.risk-price-context{font-size:11px;line-height:1.9;color:var(--muted);margin:5px 0}
+.risk-price-context{padding:8px 10px;background:var(--soft);border-radius:9px}
+@media(max-width:650px){.risk-card-list{grid-template-columns:1fr}.risk-stats{gap:7px}.risk-stats>div{padding:10px}.risk-stats b{font-size:18px}}
+
 .seller-assessment-filters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:12px 0}
 .seller-assessment-filters input,.seller-assessment-filters select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-size:12px}
 .seller-assessment-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:22px}
@@ -297,6 +314,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="feature"><div class="feature-icon">♡</div><h3>علاقه‌مندی‌ها</h3><p>خودروهای مورد توجهت را در همین نشست نشان‌گذاری کن.</p></div>
 </div></div></section>
 <section class="section" id="listingQuality"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LISTING QUALITY REVIEW</div><h2>ارزیابی کیفیت اطلاعات آگهی</h2><div class="section-sub">بررسی میزان کامل‌بودن اطلاعات و نمایش هشدارهای قابل مشاهده در آگهی‌های ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>توضیح مهم:</b> امتیاز این بخش فقط کیفیت و کامل‌بودن اطلاعات واردشده را می‌سنجد؛ نه اصالت خودرو، هویت فروشنده، صحت قیمت یا نبود کلاهبرداری. هیچ آگهی تأیید یا راستی‌آزمایی نمی‌شود.</div><div id="listingQualityDashboard" class="quality-dashboard"></div></div></section>
+<section class="section" id="riskReview"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL LISTING RISK REVIEW</div><h2>بررسی ریسک و هشدار آگهی</h2><div class="section-sub">پیداکردن نشانه‌هایی که پیش از تماس یا معامله ارزش بررسی بیشتر دارند.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این ابزار فقط متن و داده‌های آگهی‌های همین نشست را تحلیل می‌کند. هشدار به معنی اثبات کلاهبرداری نیست و نبود هشدار نیز ایمنی معامله را تضمین نمی‌کند. قیمت‌ها با داده‌های محلی مقایسه می‌شوند، نه قیمت روز بازار.</div><div id="listingRiskDashboard" class="risk-dashboard" aria-live="polite"></div></div></section>
 <section class="section" id="trust"><div class="wrap"><div class="section-head"><div><div class="section-kicker">TRUST & TRANSPARENCY</div><h2>اعتماد، با اطلاعات شفاف شروع می‌شود</h2><div class="section-sub">قابلیت‌های زیر در نقشه راه محصول هستند و تا اتصال سرویس واقعی فعال محسوب نمی‌شوند.</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">✓</div><h3>گزارش تخلف آگهی</h3><p>می‌توانی گزارش یک آگهی را در همین مرورگر ثبت موقت کنی؛ بررسی و ارسال گزارش به پشتیبانی هنوز متصل نیست.</p></div>
 <div class="feature"><div class="feature-icon">⌖</div><h3>درخواست کارشناسی خودرو</h3><p>می‌توانی جزئیات درخواست کارشناسی را در همین نشست آماده کنی؛ ارسال آن به مرکز کارشناسی هنوز فعال نیست.</p></div>
@@ -830,6 +848,7 @@ function renderListings(){
     '</div></div></article>'
   ).join('')+'</div>';
   renderListingQuality();
+  renderListingRisk();
 }
 function toggleFav(id){
   const previous=new Set(favorites);
@@ -1060,6 +1079,53 @@ function listingQualityReport(item){
   const suspicious=/(رمز\s*(پویا|کارت|بانک)|کد\s*تأیید|کد\s*یکبارمصرف|ارسال\s*بیعانه\s*قبل|واریز\s*قبل\s*از\s*بازدید|بیعانه\s*برای\s*رزرو)/i.test(String(item.description||''));
   if(suspicious)risks.push('عبارتی درباره رمز، کد تأیید یا پرداخت پیش از بازدید دیده شد؛ با احتیاط بررسی کن و هیچ رمز یا کد بانکی نده.');
   return {score,checks,missing,risks};
+}
+function listingRiskReport(item){
+  const flags=[];
+  const description=String(item.description||'').replace(/[يى]/g,'ی').replace(/\s+/g,' ');
+  const paymentRisk=/(رمز\s*(پویا|کارت|بانک)|کد\s*(تأیید|تاييد|یکبارمصرف|یک\s*بار\s*مصرف)|ارسال\s*بیعانه|واریز\s*(وجه|مبلغ|بیعانه)|بیعانه\s*(برای|جهت)\s*(رزرو|نگه\s*داشتن)|پرداخت\s*قبل\s*از\s*بازدید|لینک\s*پرداخت)/i.test(description);
+  if(paymentRisk)flags.push({level:'high',title:'درخواست حساس مالی یا پرداخت پیش از بازدید',detail:'در متن آگهی به رمز، کد تأیید، لینک پرداخت یا واریز پیش از بازدید اشاره شده است. رمز و کد یکبارمصرف را به هیچ‌کس نده و پیش از هر پرداخت، خودرو و مدارک را حضوری بررسی کن.'});
+  const urgencyRisk=/(فقط\s*امروز|فوری\s*واریز|همین\s*الان\s*واریز|بدون\s*بازدید\s*(هم)?\s*(بخر|معامله)|رزرو\s*با\s*بیعانه)/i.test(description);
+  if(urgencyRisk)flags.push({level:'medium',title:'عبارت‌های فشار زمانی یا رزرو با بیعانه',detail:'فشار برای تصمیم فوری یا پرداخت رزرو می‌تواند ریسک معامله را بالا ببرد؛ برای بازدید، بررسی مدارک و تصمیم مستقل زمان بگذار.'});
+  const norm=value=>String(value||'').trim().toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/\s+/g,' ');
+  const sellerName=norm(item.sellerName),sellerType=item.sellerType||'private';
+  if(sellerName){
+    const sameSeller=listings.filter(x=>(x.sellerType||'private')===sellerType&&norm(x.sellerName)===sellerName);
+    const phones=[...new Set(sameSeller.map(x=>normalizeDigits(x.sellerPhone).replace(/[\s()-]/g,'')).filter(Boolean))];
+    if(phones.length>1)flags.push({level:'medium',title:'شماره‌های تماس متفاوت برای نام فروشنده مشابه',detail:'در آگهی‌های هم‌نام و هم‌نوع، بیش از یک شماره تماس ثبت شده است. ممکن است چند فرد هم‌نام باشند؛ پیش از نتیجه‌گیری، ارتباط آگهی‌ها و مالکیت شماره را مستقل بررسی کن.'});
+  }
+  const peers=listings.filter(x=>x.id!==item.id&&norm(x.brand)===norm(item.brand)&&norm(x.model)===norm(item.model)&&Math.abs(Number(x.year)-Number(item.year))<=1&&Math.abs(Number(x.km)-Number(item.km))<=Math.max(30000,Number(item.km)*.25)&&Number(x.price)>0&&Number.isFinite(Number(x.price)));
+  const peerPrices=peers.map(x=>Number(x.price)).sort((a,b)=>a-b);
+  let priceContext='برای مقایسه قیمت، دست‌کم سه آگهی مشابه دیگر در همین نشست لازم است.';
+  if(peerPrices.length>=3){
+    const mid=Math.floor(peerPrices.length/2);
+    const median=peerPrices.length%2?peerPrices[mid]:(peerPrices[mid-1]+peerPrices[mid])/2;
+    const ratio=Number(item.price)/median;
+    priceContext='میانه '+new Intl.NumberFormat('fa-IR').format(peerPrices.length)+' آگهی مشابه محلی: '+money(median)+'؛ قیمت این آگهی '+Math.round(ratio*100)+'٪ میانه است.';
+    if(ratio<.75)flags.push({level:'high',title:'قیمت به‌طور چشمگیر پایین‌تر از نمونه‌های مشابه',detail:priceContext+' اختلاف زیاد می‌تواند ناشی از تفاوت وضعیت خودرو یا اطلاعات ناقص باشد؛ علت قیمت را حضوری و با کارشناسی مستقل بررسی کن.'});
+    else if(ratio>1.5)flags.push({level:'medium',title:'قیمت به‌طور چشمگیر بالاتر از نمونه‌های مشابه',detail:priceContext+' قیمت بالا لزوماً تخلف نیست؛ تجهیزات، وضعیت فنی و شرایط خودرو را مقایسه کن.'});
+  }
+  if(!item.photos||!item.photos.length)flags.push({level:'low',title:'تصویر خودرو ثبت نشده',detail:'بدون تصویر امکان بررسی اولیه ظاهر خودرو محدود است؛ تصاویر تازه و قابل تطبیق با خودرو درخواست کن.'});
+  if(description.trim().length<20)flags.push({level:'low',title:'توضیحات بسیار کوتاه',detail:'اطلاعات کافی برای شناخت وضعیت خودرو وجود ندارد؛ درباره رنگ، تصادف، تعمیرات، سرویس‌ها و ایرادهای شناخته‌شده سؤال کن.'});
+  const rank={high:3,medium:2,low:1};
+  flags.sort((a,b)=>rank[b.level]-rank[a.level]);
+  return {flags,peerCount:peerPrices.length,priceContext};
+}
+function renderListingRisk(){
+  const area=document.getElementById('listingRiskDashboard');if(!area)return;
+  if(!listings.length){area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای بررسی وجود ندارد</h3><p>پس از ثبت آگهی‌های واقعی در همین نشست، نشانه‌های قابل بررسی اینجا نمایش داده می‌شوند.</p></div>';return}
+  const reports=listings.map(item=>({item,report:listingRiskReport(item)}));
+  const high=reports.filter(x=>x.report.flags.some(flag=>flag.level==='high')).length;
+  const medium=reports.filter(x=>x.report.flags.some(flag=>flag.level==='medium')).length;
+  const flagged=reports.filter(x=>x.report.flags.length).length;
+  const summary='<div class="risk-stats"><div><span>آگهی‌های بررسی‌شده</span><b>'+new Intl.NumberFormat('fa-IR').format(listings.length)+'</b></div><div><span>دارای هشدار</span><b>'+new Intl.NumberFormat('fa-IR').format(flagged)+'</b></div><div><span>نیازمند توجه بیشتر</span><b>'+new Intl.NumberFormat('fa-IR').format(high+medium)+'</b></div></div>';
+  const cards=reports.map(({item,report})=>{
+    const badge=report.flags.some(x=>x.level==='high')?'توجه جدی':report.flags.some(x=>x.level==='medium')?'نیازمند بررسی':report.flags.length?'نکته قابل بررسی':'نشانه مشخصی پیدا نشد';
+    return '<article class="risk-card"><div class="risk-card-head"><div><h3>'+esc(item.brand+' '+item.model)+'</h3><small>سال '+esc(item.year)+' · '+money(item.price)+'</small></div><span class="risk-status">'+badge+'</span></div>'+
+      (report.flags.length?'<ul class="risk-flag-list">'+report.flags.map(flag=>'<li class="risk-flag '+flag.level+'"><b>'+esc(flag.title)+'</b><p>'+esc(flag.detail)+'</p></li>').join('')+'</ul>':'<p class="risk-calm">در داده‌های فعلی این آگهی نشانه مشخصی از موارد تعریف‌شده پیدا نشد. این نتیجه تأیید سلامت یا اعتبار آگهی نیست.</p>')+
+      '<p class="risk-price-context">'+esc(report.priceContext)+'</p><button class="btn btn-ghost" type="button" onclick="showDetail(\''+esc(item.id)+'\')">بررسی جزئیات آگهی</button></article>';
+  }).join('');
+  area.innerHTML=summary+'<div class="risk-card-list">'+cards+'</div>';
 }
 function qualityLevel(score){
   return score>=85?'اطلاعات نسبتاً کامل':score>=60?'اطلاعات نیازمند تکمیل':'اطلاعات ناقص';

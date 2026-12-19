@@ -91,6 +91,25 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .detail-disclaimer{font-size:10px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
 .detail-empty-photo{min-height:220px;display:grid;place-items:center}
 @media(max-width:650px){.detail-layout{grid-template-columns:1fr}.detail-main h2{font-size:21px}.detail-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-related-card img,.detail-related-placeholder{height:82px}}
+
+#listingModal .modal{width:min(760px,100%)}
+.listing-progress{margin:-2px 0 20px}
+.listing-progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.listing-progress-top span{font-size:11px;color:var(--muted)}
+.listing-progress-top b{font-size:13px}
+.listing-progress-track{height:6px;background:var(--panel2);border-radius:20px;overflow:hidden}
+.listing-progress-track span{display:block;height:100%;width:33.333%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:20px;transition:width .2s}
+.listing-step-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.listing-step-labels span{font-size:10px;text-align:center;color:var(--muted);padding:7px 4px;border-radius:8px;background:var(--soft);border:1px solid transparent}
+.listing-step-labels span.current{color:var(--red);border-color:#ed343e66;background:#ed343e0d;font-weight:800}
+.listing-step-labels span.completed{color:var(--green)}
+.listing-step[hidden]{display:none!important}
+.listing-step-help{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 16px}
+.field-hint{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin-top:5px}
+.listing-local-note{font-size:11px;line-height:1.9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);margin:15px 0 0}
+.listing-form-actions{display:flex;align-items:center;gap:9px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
+.listing-actions-spacer{flex:1}
+@media(max-width:520px){#listingModal .modal{padding:16px}.listing-step-labels span{font-size:9px;padding:7px 2px}.listing-progress-top b{font-size:12px}.listing-form-actions{flex-wrap:wrap}.listing-form-actions .btn{padding:10px 12px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -139,21 +158,49 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 </main>
 <footer><div class="wrap footer-inner"><span>© E-commerce Pro — تجربه‌ای نو در بازار خودرو</span><span>نسخه نمایشی تعاملی · بدون پایگاه داده</span></div></footer>
 <div class="modal-backdrop" id="listingModal" onclick="if(event.target===this)closeModal('listingModal')"><div class="modal"><div class="modal-head"><h3>ثبت آگهی خودرو</h3><button class="close" onclick="closeModal('listingModal')">×</button></div>
-<form id="listingForm"><div class="form-grid">
-<div class="field"><label for="brand">برند *</label><input id="brand" required placeholder="مثلاً ایران‌خودرو"></div>
-<div class="field"><label for="model">مدل و تیپ *</label><input id="model" required placeholder="مثلاً دنا پلاس توربو"></div>
-<div class="field"><label for="year">سال ساخت *</label><input id="year" type="number" min="1300" max="1500" required placeholder="۱۴۰۲"></div>
-<div class="field"><label for="km">کارکرد (کیلومتر) *</label><input id="km" type="number" min="0" required placeholder="مثلاً ۳۵۰۰۰"></div>
-<div class="field"><label for="price">قیمت (تومان) *</label><input id="price" type="number" min="1" required placeholder="قیمت موردنظر شما"></div>
-<div class="field"><label for="city">شهر</label><input id="city" placeholder="مثلاً تهران"></div>
-<div class="field"><label for="color">رنگ</label><input id="color" placeholder="مثلاً سفید"></div>
-<div class="field"><label for="gear">گیربکس</label><select id="gear"><option value="">انتخاب نشده</option><option>دستی</option><option>اتوماتیک</option></select></div>
-<div class="field"><label for="sellerName">نام فروشنده / نمایشگاه</label><input id="sellerName" maxlength="60" placeholder="نام شخص یا نمایشگاه"></div>
-<div class="field"><label for="sellerType">نوع فروشنده</label><select id="sellerType"><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div>
-<div class="field"><label for="sellerPhone">شماره تماس فروشنده</label><input id="sellerPhone" type="tel" inputmode="tel" maxlength="20" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"></div>
-<div class="field wide"><label for="description">توضیحات</label><textarea id="description" placeholder="وضعیت بدنه، فنی و سایر توضیحات..."></textarea></div>
-<div class="field wide"><label for="photos">تصاویر خودرو (اختیاری؛ حداکثر ۵ تصویر)</label><input id="photos" type="file" accept="image/*" multiple><div class="image-preview" id="imagePreview"></div></div>
-</div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('listingModal')">انصراف</button><button class="btn btn-primary" type="submit">ثبت در همین نشست</button></div></form></div></div>
+<form id="listingForm">
+<div class="listing-progress" aria-label="مراحل ثبت آگهی">
+  <div class="listing-progress-top"><span id="listingStepCaption">گام ۱ از ۳</span><b id="listingStepName">مشخصات اصلی خودرو</b></div>
+  <div class="listing-progress-track"><span id="listingProgressFill"></span></div>
+  <div class="listing-step-labels"><span class="current" data-step-label="0">۱. مشخصات اصلی</span><span data-step-label="1">۲. جزئیات خودرو</span><span data-step-label="2">۳. فروشنده و تصاویر</span></div>
+</div>
+<section class="listing-step active" data-listing-step="0" aria-label="مشخصات اصلی خودرو">
+  <p class="listing-step-help">ابتدا اطلاعات اصلی خودرو و قیمت پیشنهادی را وارد کن. فیلدهای ستاره‌دار ضروری‌اند.</p>
+  <div class="form-grid">
+    <div class="field"><label for="brand">برند *</label><input id="brand" required maxlength="45" placeholder="مثلاً ایران‌خودرو"></div>
+    <div class="field"><label for="model">مدل و تیپ *</label><input id="model" required maxlength="60" placeholder="مثلاً دنا پلاس توربو"></div>
+    <div class="field"><label for="year">سال ساخت *</label><input id="year" type="number" min="1300" max="1500" required placeholder="۱۴۰۲"></div>
+    <div class="field"><label for="km">کارکرد (کیلومتر) *</label><input id="km" type="number" min="0" required placeholder="مثلاً ۳۵۰۰۰"></div>
+    <div class="field wide"><label for="price">قیمت پیشنهادی (تومان) *</label><input id="price" type="number" min="1" required placeholder="قیمت موردنظر شما"><small class="field-hint">قیمت را به تومان وارد کن؛ این نسخه قیمت بازار را تأیید یا ارزیابی نمی‌کند.</small></div>
+  </div>
+</section>
+<section class="listing-step" data-listing-step="1" aria-label="جزئیات خودرو" hidden>
+  <p class="listing-step-help">این اطلاعات به خریدار کمک می‌کند خودرو را بهتر بشناسد. مواردی را که مطمئن نیستی خالی بگذار.</p>
+  <div class="form-grid">
+    <div class="field"><label for="city">شهر</label><input id="city" maxlength="50" placeholder="مثلاً تهران"></div>
+    <div class="field"><label for="color">رنگ</label><input id="color" maxlength="30" placeholder="مثلاً سفید"></div>
+    <div class="field wide"><label for="gear">نوع گیربکس</label><select id="gear"><option value="">انتخاب نشده</option><option>دستی</option><option>اتوماتیک</option></select></div>
+    <div class="field wide"><label for="description">توضیحات خودرو</label><textarea id="description" maxlength="1200" placeholder="وضعیت بدنه، فنی، سرویس‌های انجام‌شده و ایرادهای شناخته‌شده را صادقانه توضیح بده..."></textarea><small class="field-hint">از نوشتن اطلاعاتی که از صحت آن مطمئن نیستی خودداری کن.</small></div>
+  </div>
+</section>
+<section class="listing-step" data-listing-step="2" aria-label="اطلاعات فروشنده و تصاویر" hidden>
+  <p class="listing-step-help">در پایان، نوع فروشنده و راه تماس را مشخص کن و در صورت تمایل عکس‌های واقعی همین خودرو را اضافه کن.</p>
+  <div class="form-grid">
+    <div class="field"><label for="sellerType">نوع فروشنده</label><select id="sellerType"><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div>
+    <div class="field"><label for="sellerName">نام فروشنده / نمایشگاه</label><input id="sellerName" maxlength="60" placeholder="نام شخص یا نمایشگاه"></div>
+    <div class="field wide"><label for="sellerPhone">شماره تماس فروشنده</label><input id="sellerPhone" type="tel" inputmode="tel" maxlength="20" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"><small class="field-hint">شماره تماس در آگهی نمایش داده می‌شود؛ فقط شماره‌ای را وارد کن که اجازه انتشار آن را داری.</small></div>
+    <div class="field wide"><label for="photos">تصاویر واقعی خودرو (اختیاری؛ حداکثر ۵ تصویر)</label><input id="photos" type="file" accept="image/*" multiple><small class="field-hint">بهتر است از زوایای مختلف و با نور مناسب عکس بگیری. تصاویر انتخابی در همین نشست مرورگر نگهداری می‌شوند.</small><div class="image-preview" id="imagePreview"></div></div>
+  </div>
+  <p class="listing-local-note">با ثبت آگهی، اطلاعات فقط در نشست فعلی مرورگر ذخیره می‌شود و به کاربران دیگر یا یک بازار عمومی ارسال نخواهد شد.</p>
+</section>
+<div class="listing-form-actions">
+  <button type="button" id="listingPrev" class="btn btn-ghost" onclick="changeListingStep(-1)" hidden>مرحله قبل</button>
+  <span class="listing-actions-spacer"></span>
+  <button type="button" class="btn btn-ghost" onclick="closeModal('listingModal')">انصراف</button>
+  <button type="button" id="listingNext" class="btn btn-primary" onclick="changeListingStep(1)">ادامه</button>
+  <button class="btn btn-primary" id="listingSubmit" type="submit" hidden>ثبت آگهی در همین نشست</button>
+</div>
+</form></div></div>
 <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')"><div class="modal"><div class="modal-head"><h3>جزئیات خودرو</h3><button class="close" onclick="closeModal('detailModal')">×</button></div><div id="detailBody"></div></div></div>
 <div class="modal-backdrop" id="trustRequestModal" onclick="if(event.target===this)closeModal('trustRequestModal')"><div class="modal"><div class="modal-head"><h3 id="trustRequestTitle">درخواست</h3><button class="close" type="button" onclick="closeModal('trustRequestModal')">×</button></div><p class="section-sub" id="trustRequestCar"></p><form id="trustRequestForm"><div class="form-grid"><div class="field wide"><label id="trustRequestKindLabel" for="trustRequestKind">نوع درخواست</label><select id="trustRequestKind"></select></div><div class="field"><label for="trustContactName">نام و نام خانوادگی</label><input id="trustContactName" maxlength="70" required placeholder="نام درخواست‌دهنده"></div><div class="field"><label for="trustContactPhone">شماره تماس</label><input id="trustContactPhone" type="tel" inputmode="tel" maxlength="20" required placeholder="شماره قابل تماس"></div><div class="field wide"><label for="trustRequestNote">توضیحات تکمیلی</label><textarea id="trustRequestNote" maxlength="700" placeholder="توضیحات بیشتر (اختیاری)"></textarea></div></div><p class="notice">این فرم فقط پیش‌نویس را در نشست فعلی مرورگر نگه می‌دارد و آن را برای فروشنده، مرکز کارشناسی یا پشتیبانی ارسال نمی‌کند.</p><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('trustRequestModal')">انصراف</button><button type="submit" class="btn btn-primary">ذخیره موقت در این نشست</button></div></form></div></div>
 <div class="toast" id="toast"></div>
@@ -169,6 +216,7 @@ let favorites=new Set(state.favorites);
 let compare=new Set(state.compare);
 let pendingPhotos=[];
 let editingId=null;
+let listingStep=0;
 let photoBusy=false;
 let photoRequest=0;
 let toastTimer=null;
@@ -236,12 +284,48 @@ function renderPhotoPreview(){
     item.append(img,remove);box.appendChild(item);
   });
 }
+const listingStepNames=['مشخصات اصلی خودرو','جزئیات خودرو','فروشنده و تصاویر'];
+function showListingStep(step){
+  listingStep=Math.max(0,Math.min(2,step));
+  document.querySelectorAll('[data-listing-step]').forEach((panel,index)=>{
+    const active=index===listingStep;
+    panel.hidden=!active;
+    panel.classList.toggle('active',active);
+    panel.setAttribute('aria-hidden',String(!active));
+  });
+  document.querySelectorAll('[data-step-label]').forEach((label,index)=>{
+    label.classList.toggle('current',index===listingStep);
+    label.classList.toggle('completed',index<listingStep);
+  });
+  document.getElementById('listingStepCaption').textContent='گام '+(listingStep+1)+' از ۳';
+  document.getElementById('listingStepName').textContent=listingStepNames[listingStep];
+  document.getElementById('listingProgressFill').style.width=((listingStep+1)/3*100)+'%';
+  document.getElementById('listingPrev').hidden=listingStep===0;
+  document.getElementById('listingNext').hidden=listingStep===2;
+  document.getElementById('listingSubmit').hidden=listingStep!==2;
+}
+function changeListingStep(direction){
+  const next=listingStep+direction;
+  if(next<0||next>2)return;
+  if(direction>0){
+    const current=document.querySelector('[data-listing-step="'+listingStep+'"]');
+    const fields=[...current.querySelectorAll('input,select,textarea')];
+    for(const field of fields){
+      if(!field.checkValidity()){field.reportValidity();return}
+    }
+  }
+  showListingStep(next);
+  const modal=document.querySelector('#listingModal .modal');
+  if(modal)modal.scrollTo({top:0,behavior:'smooth'});
+  const first=document.querySelector('[data-listing-step="'+next+'"] input:not([type=file]),[data-listing-step="'+next+'"] select,[data-listing-step="'+next+'"] textarea');
+  if(first)first.focus({preventScroll:true});
+}
 function openListing(id=null){
   closeNav();
   if(id)document.getElementById('detailModal').classList.remove('open');
   editingId=id;
   const form=document.getElementById('listingForm');
-  form.reset();pendingPhotos=[];
+  form.reset();pendingPhotos=[];showListingStep(0);
   const item=id?listings.find(x=>x.id===id):null;
   if(item){
     for(const key of ['brand','model','year','km','price','city','color','gear','sellerName','sellerType','sellerPhone','description'])
@@ -252,6 +336,7 @@ function openListing(id=null){
   document.querySelector('#listingModal .modal-head h3').textContent=item?'ویرایش آگهی خودرو':'ثبت آگهی خودرو';
   form.querySelector('[type="submit"]').textContent=item?'ذخیره تغییرات':'ثبت در همین نشست';
   form.querySelector('[type="submit"]').disabled=false;
+  document.getElementById('listingSubmit').textContent=item?'ذخیره تغییرات':'ثبت آگهی در همین نشست';
   document.getElementById('listingModal').classList.add('open');
   setTimeout(()=>document.getElementById('brand').focus(),80);
 }

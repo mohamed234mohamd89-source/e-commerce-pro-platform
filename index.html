@@ -780,15 +780,20 @@ function formatTrustDate(timestamp){
 }
 function renderTrustRequestCards(items){
   const area=document.getElementById('localTrustRequests');if(!area)return;
+  const previousType=document.getElementById('trustTypeFilter')?.value||'all';
+  const previousStatus=document.getElementById('trustStatusFilter')?.value||'all';
+  const previousQuery=document.getElementById('trustSearch')?.value||'';
+  const restoreFilters=()=>{const q=document.getElementById('trustSearch'),t=document.getElementById('trustTypeFilter'),st=document.getElementById('trustStatusFilter');if(q)q.value=previousQuery;if(t)t.value=previousType;if(st)st.value=previousStatus};
   const all=readTrustRequests();
   const inspections=all.filter(x=>x.type==='inspection').length,reports=all.length-inspections;
   const summary='<div class="trust-request-stats"><div><span>همه درخواست‌ها</span><b>'+new Intl.NumberFormat('fa-IR').format(all.length)+'</b></div><div><span>کارشناسی</span><b>'+new Intl.NumberFormat('fa-IR').format(inspections)+'</b></div><div><span>گزارش تخلف</span><b>'+new Intl.NumberFormat('fa-IR').format(reports)+'</b></div></div>';
   const controls='<div class="trust-request-controls"><input id="trustSearch" type="search" placeholder="جست‌وجوی خودرو، نام یا توضیحات" oninput="filterTrustRequests()"><select id="trustTypeFilter" aria-label="نوع درخواست" onchange="filterTrustRequests()"><option value="all">همه انواع</option><option value="inspection">کارشناسی</option><option value="report">گزارش تخلف</option></select><select id="trustStatusFilter" aria-label="وضعیت محلی" onchange="filterTrustRequests()"><option value="all">همه وضعیت‌ها</option><option value="draft">ذخیره‌شده</option><option value="reviewing">در حال پیگیری شخصی</option><option value="closed">بسته‌شده در این نشست</option></select></div>';
   const warning='<p class="trust-local-warning">وضعیت‌ها صرفاً برای مدیریت شخصی در همین مرورگر هستند؛ هیچ درخواست یا گزارشی به مرجع بیرونی ارسال نشده و تغییر وضعیت به معنی رسیدگی واقعی نیست.</p>';
   if(!all.length){area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+'<p class="section-sub">هنوز درخواست کارشناسی یا گزارش تخلفی در این نشست ثبت نشده است. از جزئیات هر آگهی می‌توانی درخواست جدید بسازی.</p>'+warning;return}
-  if(!items.length){area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+controls+'<p class="section-sub">موردی با این فیلترها پیدا نشد.</p>'+warning;return}
+  if(!items.length){area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+controls+'<p class="section-sub">موردی با این فیلترها پیدا نشد.</p>'+warning;restoreFilters();return}
   const cards=items.map(x=>'<article class="local-request"><div class="local-request-top"><span class="local-request-type">'+(x.type==='inspection'?'درخواست کارشناسی':'گزارش تخلف')+'</span><span class="local-request-status status-'+(x.status||'draft')+'">'+trustRequestStatusLabel(x.status||'draft')+'</span></div><h4>'+esc(x.car||'خودروی نامشخص')+'</h4><p><b>موضوع:</b> '+esc(x.kind||'—')+'</p><p><b>درخواست‌دهنده:</b> '+esc(x.name||'—')+' · '+esc(x.phone||'—')+'</p>'+(x.note?'<p class="local-request-note"><b>توضیحات:</b> '+esc(x.note)+'</p>':'')+'<small>تاریخ ثبت: '+formatTrustDate(x.created)+'</small><label class="local-request-status-label">وضعیت شخصی</label><select data-request-status="'+esc(x.id)+'"><option value="draft"'+((x.status||'draft')==='draft'?' selected':'')+'>ذخیره‌شده</option><option value="reviewing"'+(x.status==='reviewing'?' selected':'')+'>در حال پیگیری شخصی</option><option value="closed"'+(x.status==='closed'?' selected':'')+'>بسته‌شده در این نشست</option></select><button type="button" class="btn btn-ghost" data-remove-request="'+esc(x.id)+'">حذف درخواست</button></article>').join('');
   area.innerHTML='<h3>پیگیری درخواست‌ها</h3>'+summary+controls+'<div class="local-request-list">'+cards+'</div>'+warning;
+  restoreFilters();
 }
 function filterTrustRequests(){
   const type=document.getElementById('trustTypeFilter')?.value||'all';

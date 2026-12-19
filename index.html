@@ -846,7 +846,7 @@ function renderLocalDeals(){
     '<label class="deal-status-label" for="dealNote-'+esc(x.id)+'">ثبت یادداشت جدید</label><textarea id="dealNote-'+esc(x.id)+'" data-deal-note-input="'+esc(x.id)+'" maxlength="500" rows="2" placeholder="مثلاً تماس تلفنی، درخواست بازدید یا نتیجه گفت‌وگو..."></textarea><button class="btn btn-ghost" type="button" data-add-deal-note="'+esc(x.id)+'">ثبت یادداشت در نشست</button></section>'+
     dealChecklistHtml(x)+'<button class="btn btn-ghost" type="button" data-delete-deal="'+esc(x.id)+'">حذف پیشنهاد</button></article>';
   }).join('');
-  area.innerHTML=summary+'<div class="deal-card-list">'+cards+'</div><p class="deal-disclaimer">«توافق اولیه» فقط یادداشت شخصی است و قرارداد، رزرو خودرو، پرداخت یا انتقال مالکیت محسوب نمی‌شود. وضعیت‌ها از سوی فروشنده تأیید نمی‌شوند.</p>';
+  area.innerHTML=summary+'<div class="deal-card-list">'+cards+'</div><p class="deal-disclaimer">«توافق اولیه» فقط یادداشت شخصی است و قرارداد، رزرو خودرو، پرداخت یا انتقال مالکیت محسوب نمی‌شود. وضعیت‌ها از سوی فروشنده تأیید نمی‌شوند و یادداشت‌ها و تاریخچه پیگیری نیز فقط در همین زبانه ذخیره می‌شوند و برای طرف مقابل ارسال یا قابل مشاهده نیستند.</p>';
 }
 const DEAL_CHECKLIST_STAGES=[
   {id:'documents',label:'بررسی مدارک و مشخصات خودرو',hint:'کارت خودرو، سند و تطبیق مشخصات'},

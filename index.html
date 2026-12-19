@@ -762,6 +762,57 @@ function showCompare(){
   document.getElementById('detailModal').classList.add('open');
 }
 function removeCompare(id){const previous=new Set(compare);compare.delete(id);if(!saveListings()){compare=previous;return}closeModal('detailModal');renderListings();if(compare.size>=2)showCompare()}
+
+function readLocalDeals(){
+  try{const value=JSON.parse(sessionStorage.getItem(DEALS_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'):[]}catch{return[]}
+}
+function openDealOffer(id){
+  const item=listings.find(x=>x.id===id);if(!item)return;
+  dealOfferListingId=id;
+  document.getElementById('dealOfferCar').textContent=item.brand+' '+item.model+' · قیمت آگهی: '+money(item.price);
+  document.getElementById('dealOfferForm').reset();
+  document.getElementById('dealOfferPrice').value=Number(item.price)||'';
+  document.getElementById('dealOfferModal').classList.add('open');
+}
+document.getElementById('dealOfferForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const item=listings.find(x=>x.id===dealOfferListingId);if(!item){toast('آگهی دیگر در این نشست موجود نیست.');return}
+  const phone=document.getElementById('dealBuyerPhone').value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'');
+  const price=Number(document.getElementById('dealOfferPrice').value);
+  if(!/^\+?[0-9]{8,15}$/.test(phone)){toast('شماره تماس معتبر نیست.');return}
+  if(!Number.isSafeInteger(price)||price<=0){toast('مبلغ پیشنهادی معتبر نیست.');return}
+  const deals=readLocalDeals();
+  deals.unshift({id:Date.now().toString()+'-'+Math.random().toString(36).slice(2,7),listingId:item.id,car:item.brand+' '+item.model,listingPrice:Number(item.price),offerPrice:price,buyerName:document.getElementById('dealBuyerName').value.trim(),buyerPhone:phone,sellerName:item.sellerName||'نام ثبت نشده',sellerPhone:item.sellerPhone||'',note:document.getElementById('dealOfferNote').value.trim(),status:'offered',created:Date.now()});
+  try{sessionStorage.setItem(DEALS_KEY,JSON.stringify(deals));closeModal('dealOfferModal');renderLocalDeals();toast('پیشنهاد فقط در همین نشست ذخیره شد؛ برای فروشنده ارسال نشده است.')}catch{toast('فضای ذخیره موقت مرورگر کافی نیست.')}
+});
+function dealStatusLabel(status){
+  return status==='negotiating'?'در حال مذاکره':status==='agreed'?'توافق اولیه ثبت‌شده':status==='cancelled'?'لغوشده':'پیشنهاد ثبت‌شده';
+}
+function renderLocalDeals(){
+  const area=document.getElementById('localDealTracker');if(!area)return;
+  const deals=readLocalDeals();
+  const active=deals.filter(x=>!['cancelled','agreed'].includes(x.status)).length;
+  const summary='<div class="deal-stats"><div><span>همه پیشنهادها</span><b>'+new Intl.NumberFormat('fa-IR').format(deals.length)+'</b></div><div><span>در جریان مذاکره</span><b>'+new Intl.NumberFormat('fa-IR').format(active)+'</b></div><div><span>توافق اولیه</span><b>'+new Intl.NumberFormat('fa-IR').format(deals.filter(x=>x.status==='agreed').length)+'</b></div></div>';
+  if(!deals.length){area.innerHTML=summary+'<p class="section-sub">هنوز پیشنهادی ثبت نشده است. از جزئیات یک آگهی گزینه «ثبت پیشنهاد خرید» را انتخاب کن.</p>';return}
+  const cards=deals.map(x=>'<article class="deal-card"><div class="deal-card-head"><div><small>پیشنهاد خرید</small><h3>'+esc(x.car)+'</h3></div><span class="deal-status deal-'+esc(x.status||'offered')+'">'+dealStatusLabel(x.status||'offered')+'</span></div><div class="deal-values"><div><small>قیمت آگهی</small><b>'+money(x.listingPrice)+'</b></div><div><small>پیشنهاد تو</small><b>'+money(x.offerPrice)+'</b></div></div><p><b>خریدار:</b> '+esc(x.buyerName)+' · '+esc(x.buyerPhone)+'</p><p><b>فروشنده:</b> '+esc(x.sellerName)+' · '+(x.sellerPhone?'<a href="tel:'+encodeURIComponent(x.sellerPhone)+'">تماس</a>':'شماره ثبت نشده')+'</p>'+(x.note?'<p><b>پیام پیشنهادی:</b> '+esc(x.note)+'</p>':'')+'<small>تاریخ ثبت: '+formatTrustDate(x.created)+'</small><label class="deal-status-label">وضعیت شخصی مذاکره</label><select data-deal-status="'+esc(x.id)+'"><option value="offered"'+((x.status||'offered')==='offered'?' selected':'')+'>پیشنهاد ثبت‌شده</option><option value="negotiating"'+(x.status==='negotiating'?' selected':'')+'>در حال مذاکره</option><option value="agreed"'+(x.status==='agreed'?' selected':'')+'>توافق اولیه ثبت‌شده</option><option value="cancelled"'+(x.status==='cancelled'?' selected':'')+'>لغوشده</option></select><button class="btn btn-ghost" type="button" data-delete-deal="'+esc(x.id)+'">حذف پیشنهاد</button></article>').join('');
+  area.innerHTML=summary+'<div class="deal-card-list">'+cards+'</div><p class="deal-disclaimer">«توافق اولیه» فقط یادداشت شخصی است و قرارداد، رزرو خودرو، پرداخت یا انتقال مالکیت محسوب نمی‌شود. وضعیت‌ها از سوی فروشنده تأیید نمی‌شوند.</p>';
+}
+function updateLocalDealStatus(id,status){
+  if(!['offered','negotiating','agreed','cancelled'].includes(status))return;
+  const deals=readLocalDeals(),deal=deals.find(x=>x.id===id);if(!deal)return;
+  deal.status=status;
+  try{sessionStorage.setItem(DEALS_KEY,JSON.stringify(deals));renderLocalDeals();toast('وضعیت شخصی پیشنهاد تغییر کرد.')}catch{toast('ذخیره وضعیت ممکن نشد.')}
+}
+function removeLocalDeal(id){
+  const deals=readLocalDeals().filter(x=>x.id!==id);
+  try{sessionStorage.setItem(DEALS_KEY,JSON.stringify(deals));renderLocalDeals();toast('پیشنهاد از نشست حذف شد.')}catch{toast('حذف پیشنهاد ممکن نشد.')}
+}
+function attachDealActions(){
+  const area=document.getElementById('localDealTracker');if(!area||area.dataset.actionsAttached)return;
+  area.dataset.actionsAttached='true';
+  area.addEventListener('change',event=>{const select=event.target.closest('[data-deal-status]');if(select)updateLocalDealStatus(select.dataset.dealStatus,select.value)});
+  area.addEventListener('click',event=>{const button=event.target.closest('[data-delete-deal]');if(button)removeLocalDeal(button.dataset.deleteDeal)});
+}
 function openTrustRequest(id,type){
   const item=listings.find(x=>x.id===id);if(!item)return;
   trustRequestListingId=id;trustRequestType=type;
@@ -883,10 +934,12 @@ function deleteListing(id){
   closeModal('detailModal');renderListings();toast('آگهی از نشست حذف شد.');
 }
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){['listingModal','detailModal','trustRequestModal'].forEach(id=>closeModal(id));closeNav()}
+  if(e.key==='Escape'){['listingModal','detailModal','trustRequestModal','dealOfferModal'].forEach(id=>closeModal(id));closeNav()}
 });
 renderListings();
 attachTrustRequestActions();
 renderTrustRequests();
+attachDealActions();
+renderLocalDeals();
 </script>
 </body></html>

@@ -1137,6 +1137,7 @@ function inspectionSummary(record){
 }
 function renderInspectionCenter(){
   const area=document.getElementById('inspectionCenterBody');if(!area)return;
+  attachInspectionActions();
   const previous=document.getElementById('inspectionVehicleSelect')?.value||'';
   if(!listings.length){area.innerHTML='<div class="empty"><h3>هنوز خودرویی برای ارزیابی ثبت نشده است</h3><p>ابتدا یک آگهی خودرو در همین نشست ثبت کن تا چک‌لیست آن در این بخش آماده شود.</p></div>';return}
   const selected=listings.some(x=>x.id===previous)?previous:listings[0].id;

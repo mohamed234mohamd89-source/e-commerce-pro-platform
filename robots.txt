@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamed234mohamd89-source.github.io/e-commerce-pro-platform/sitemap.xml

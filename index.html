@@ -119,6 +119,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="field"><label for="city">شهر</label><input id="city" placeholder="مثلاً تهران"></div>
 <div class="field"><label for="color">رنگ</label><input id="color" placeholder="مثلاً سفید"></div>
 <div class="field"><label for="gear">گیربکس</label><select id="gear"><option value="">انتخاب نشده</option><option>دستی</option><option>اتوماتیک</option></select></div>
+<div class="field"><label for="sellerName">نام فروشنده</label><input id="sellerName" maxlength="60" placeholder="نام یا عنوان فروشنده"></div>
+<div class="field"><label for="sellerPhone">شماره تماس فروشنده</label><input id="sellerPhone" type="tel" inputmode="tel" maxlength="20" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"></div>
 <div class="field wide"><label for="description">توضیحات</label><textarea id="description" placeholder="وضعیت بدنه، فنی و سایر توضیحات..."></textarea></div>
 <div class="field wide"><label for="photos">تصاویر خودرو (اختیاری؛ حداکثر ۵ تصویر)</label><input id="photos" type="file" accept="image/*" multiple><div class="image-preview" id="imagePreview"></div></div>
 </div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('listingModal')">انصراف</button><button class="btn btn-primary" type="submit">ثبت در همین نشست</button></div></form></div></div>
@@ -209,7 +211,7 @@ function openListing(id=null){
   form.reset();pendingPhotos=[];
   const item=id?listings.find(x=>x.id===id):null;
   if(item){
-    for(const key of ['brand','model','year','km','price','city','color','gear','description'])
+    for(const key of ['brand','model','year','km','price','city','color','gear','sellerName','sellerPhone','description'])
       document.getElementById(key).value=item[key]??'';
     pendingPhotos=(item.photos||[]).slice();
   }
@@ -322,6 +324,8 @@ document.getElementById('listingForm').addEventListener('submit',e=>{
   const val=id=>document.getElementById(id).value;
   const old=editingId?listings.find(x=>x.id===editingId):null;
   const year=Number(val('year')),km=Number(val('km')),price=Number(val('price'));
+  const phone=val('sellerPhone').trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'');
+  if(phone&&!/^\+?[0-9]{8,15}$/.test(phone)){toast('شماره تماس فروشنده معتبر نیست.');return}
   if(!val('brand').trim()||!val('model').trim()||!Number.isInteger(year)||year<1300||year>1500||!Number.isInteger(km)||km<0||!Number.isFinite(price)||!Number.isInteger(price)||price<1){
     toast('برند، مدل، سال، کارکرد و قیمت را با مقدار معتبر وارد کنید.');return;
   }
@@ -329,7 +333,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{
     id:old?old.id:(Date.now().toString()+'-'+Math.random().toString(36).slice(2,7)),
     brand:val('brand').trim(),model:val('model').trim(),year,km,price,
     city:val('city').trim(),color:val('color').trim(),gear:val('gear'),
-    description:val('description').trim(),photos:pendingPhotos.slice(),
+    description:val('description').trim(),sellerName:val('sellerName').trim(),sellerPhone:phone,photos:pendingPhotos.slice(),
     created:old?old.created:Date.now(),updated:Date.now()
   };
   const previous={listings,favorites,compare};
@@ -349,7 +353,7 @@ function renderListings(){
   const minRaw=document.getElementById('minPrice').value,maxRaw=document.getElementById('maxPrice').value;
   const min=minRaw===''?0:Number(minRaw),max=maxRaw===''?Infinity:Number(maxRaw);
   const sort=document.getElementById('sort').value,view=document.getElementById('viewFilter').value;
-  let arr=listings.filter(x=>(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&(view!=='favorites'||favorites.has(x.id)));
+  let arr=listings.filter(x=>(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.sellerName||'')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&(view!=='favorites'||favorites.has(x.id)));
   if(sort==='low')arr.sort((a,b)=>a.price-b.price);
   else if(sort==='high')arr.sort((a,b)=>b.price-a.price);
   else arr.sort((a,b)=>(b.created||0)-(a.created||0));
@@ -414,7 +418,8 @@ function showDetail(id){
     '<div><h2>'+esc(x.brand)+' '+esc(x.model)+'</h2><div class="card-price">'+money(x.price)+'</div>'+
     '<p>سال ساخت: '+esc(x.year)+'<br>کارکرد: '+new Intl.NumberFormat('fa-IR').format(x.km)+' کیلومتر<br>شهر: '+esc(x.city||'—')+'<br>رنگ: '+esc(x.color||'—')+'<br>گیربکس: '+esc(x.gear||'—')+'</p>'+
     '<p>'+esc(x.description||'توضیحی ثبت نشده است.')+'</p>'+
-    '<div class="detail-actions"><button class="btn btn-primary" onclick="openListing(\''+esc(x.id)+'\')">ویرایش آگهی</button><button class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف آگهی از نشست</button></div></div></div>';
+    '<p><b>اطلاعات فروشنده:</b><br>'+esc(x.sellerName||'نام ثبت نشده')+(x.sellerPhone?'<br>شماره تماس: '+esc(x.sellerPhone):'<br>شماره تماسی ثبت نشده')+'</p>'+
+    '<div class="detail-actions">'+(x.sellerPhone?'<a class="btn btn-primary" href="tel:'+encodeURIComponent(x.sellerPhone)+'">تماس با فروشنده</a>':'')+'<button class="btn btn-primary" onclick="openListing(\''+esc(x.id)+'\')">ویرایش آگهی</button><button class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف آگهی از نشست</button></div></div></div>';
   document.getElementById('detailModal').classList.add('open');
 }
 function selectDetailPhoto(id,index){

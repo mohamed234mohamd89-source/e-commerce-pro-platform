@@ -173,6 +173,31 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 
 
 
+
+.inspection-center{display:grid;gap:14px}
+.inspection-toolbar{display:grid;grid-template-columns:auto minmax(220px,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.inspection-toolbar label{font-size:12px;color:var(--muted)}
+.inspection-toolbar select,.inspection-item select{min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:inherit;font-size:12px}
+.inspection-updated{font-size:10px;color:var(--muted)}
+.inspection-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.inspection-summary>div{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:grid;gap:5px}
+.inspection-summary span{font-size:10px;color:var(--muted)}.inspection-summary b{font-size:21px}
+.inspection-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:12px}
+.inspection-result span{font-size:11px;color:var(--muted)}
+.inspection-result.has-fail{border-color:var(--red)}.inspection-result.has-attention{border-color:#d69a35}
+.inspection-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inspection-group{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.inspection-group h4{margin:0 0 10px;font-size:13px}
+.inspection-checks{display:grid;gap:10px}
+.inspection-item{padding:10px;border-radius:10px;background:var(--soft);display:grid;gap:8px;min-width:0}
+.inspection-item-label{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,auto);align-items:center;gap:8px}
+.inspection-item-label b{font-size:11px;line-height:1.8}
+.inspection-item textarea{width:100%;resize:vertical;box-sizing:border-box;min-height:48px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:11px;line-height:1.8}
+.inspection-footer{display:flex;gap:9px;flex-wrap:wrap}
+.inspection-footnote{font-size:11px;line-height:1.9;color:var(--muted);margin:0}
+@media(max-width:700px){.inspection-checklist{grid-template-columns:1fr}.inspection-toolbar{grid-template-columns:1fr}.inspection-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.inspection-result{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.inspection-item-label{grid-template-columns:1fr}.inspection-item select{width:100%}}
+
 .risk-dashboard{display:grid;gap:14px}
 .risk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .risk-stats>div{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);display:grid;gap:5px}
@@ -257,7 +282,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 30" fill="none"><path d="M5 20h3l3-8c.8-2 2-3 4-3h11c2 0 3.4 1 4.5 3l4 8h2v5h-4a4 4 0 0 1-8 0H16a4 4 0 0 1-8 0H5v-5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 13h14l3 6H11l2-6Z" fill="white" opacity=".75"/></svg></span>E-commerce Pro</a>
-<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">پنل فروشندگان</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
+<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">پنل فروشندگان</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
 <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
 </div></header>
 <main>
@@ -315,6 +340,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 </div></div></section>
 <section class="section" id="listingQuality"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LISTING QUALITY REVIEW</div><h2>ارزیابی کیفیت اطلاعات آگهی</h2><div class="section-sub">بررسی میزان کامل‌بودن اطلاعات و نمایش هشدارهای قابل مشاهده در آگهی‌های ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>توضیح مهم:</b> امتیاز این بخش فقط کیفیت و کامل‌بودن اطلاعات واردشده را می‌سنجد؛ نه اصالت خودرو، هویت فروشنده، صحت قیمت یا نبود کلاهبرداری. هیچ آگهی تأیید یا راستی‌آزمایی نمی‌شود.</div><div id="listingQualityDashboard" class="quality-dashboard"></div></div></section>
 <section class="section" id="riskReview"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL LISTING RISK REVIEW</div><h2>بررسی ریسک و هشدار آگهی</h2><div class="section-sub">پیداکردن نشانه‌هایی که پیش از تماس یا معامله ارزش بررسی بیشتر دارند.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این ابزار فقط متن و داده‌های آگهی‌های همین نشست را تحلیل می‌کند. هشدار به معنی اثبات کلاهبرداری نیست و نبود هشدار نیز ایمنی معامله را تضمین نمی‌کند. قیمت‌ها با داده‌های محلی مقایسه می‌شوند، نه قیمت روز بازار.</div><div id="listingRiskDashboard" class="risk-dashboard" aria-live="polite"></div></div></section>
+<section class="section" id="inspectionCenter"><div class="wrap"><div class="section-head"><div><div class="section-kicker">VEHICLE INSPECTION WORKSPACE</div><h2>مرکز کارشناسی و ارزیابی خودرو</h2><div class="section-sub">چک‌لیست ساختاریافته برای ثبت نتایج بررسی هر خودرو و آماده‌سازی گزارش شخصی.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این بخش ابزار ثبت نتایج است، نه دستگاه تشخیص یا کارشناسی رسمی. نتیجه‌ها فقط بر اساس بررسی‌هایی است که خودت ثبت می‌کنی؛ هیچ کارشناس یا مرکز بیرونی این اطلاعات را تأیید نکرده است. برای معامله، کارشناسی حضوری توسط متخصص مستقل ضروری است.</div><div id="inspectionCenterBody" class="inspection-center" aria-live="polite"></div></div></section>
 <section class="section" id="trust"><div class="wrap"><div class="section-head"><div><div class="section-kicker">TRUST & TRANSPARENCY</div><h2>اعتماد، با اطلاعات شفاف شروع می‌شود</h2><div class="section-sub">قابلیت‌های زیر در نقشه راه محصول هستند و تا اتصال سرویس واقعی فعال محسوب نمی‌شوند.</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">✓</div><h3>گزارش تخلف آگهی</h3><p>می‌توانی گزارش یک آگهی را در همین مرورگر ثبت موقت کنی؛ بررسی و ارسال گزارش به پشتیبانی هنوز متصل نیست.</p></div>
 <div class="feature"><div class="feature-icon">⌖</div><h3>درخواست کارشناسی خودرو</h3><p>می‌توانی جزئیات درخواست کارشناسی را در همین نشست آماده کنی؛ ارسال آن به مرکز کارشناسی هنوز فعال نیست.</p></div>
@@ -849,6 +875,7 @@ function renderListings(){
   ).join('')+'</div>';
   renderListingQuality();
   renderListingRisk();
+  renderInspectionCenter();
 }
 function toggleFav(id){
   const previous=new Set(favorites);
@@ -1079,6 +1106,92 @@ function listingQualityReport(item){
   const suspicious=/(رمز\s*(پویا|کارت|بانک)|کد\s*تأیید|کد\s*یکبارمصرف|ارسال\s*بیعانه\s*قبل|واریز\s*قبل\s*از\s*بازدید|بیعانه\s*برای\s*رزرو)/i.test(String(item.description||''));
   if(suspicious)risks.push('عبارتی درباره رمز، کد تأیید یا پرداخت پیش از بازدید دیده شد؛ با احتیاط بررسی کن و هیچ رمز یا کد بانکی نده.');
   return {score,checks,missing,risks};
+}
+const INSPECTION_KEY='epro_vehicle_inspections_v1';
+const INSPECTION_ITEMS=[
+  {group:'بدنه و شاسی',items:[['body_paint','رنگ‌شدگی و تعویض قطعات بدنه'],['chassis','وضعیت شاسی و ستون‌ها'],['glass_lights','شیشه‌ها، چراغ‌ها و آینه‌ها'],['corrosion','زنگ‌زدگی و آثار آب‌خوردگی']]},
+  {group:'فنی و مکانیکی',items:[['engine','عملکرد موتور و صداهای غیرعادی'],['gearbox','عملکرد گیربکس و انتقال قدرت'],['brakes','ترمز و سیستم ABS'],['suspension','تعلیق، فرمان و جلوبندی'],['leaks','نشتی روغن و مایعات'],['exhaust','دود و وضعیت اگزوز']]},
+  {group:'لاستیک و تجهیزات',items:[['tires','وضعیت و سایش لاستیک‌ها'],['electrical','برق، باتری و تجهیزات الکتریکی'],['ac','تهویه و کولر']]},
+  {group:'داخل کابین و کارکرد',items:[['interior','کابین، صندلی‌ها و کمربندها'],['odometer','تطبیق کارکرد با شواهد و سوابق']]},
+  {group:'مدارک و اصالت',items:[['vin','تطبیق شماره شاسی و موتور با مدارک'],['ownership','مدارک مالکیت و هویت فروشنده'],['service','سوابق سرویس و تعمیرات']]}
+];
+function readInspections(){
+  try{const value=JSON.parse(sessionStorage.getItem(INSPECTION_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return{}}
+}
+function inspectionCounts(record){
+  const values=record&&record.checks&&typeof record.checks==='object'?record.checks:{};
+  const all=INSPECTION_ITEMS.flatMap(group=>group.items.map(item=>item[0]));
+  const assessed=all.filter(key=>['pass','attention','fail'].includes(values[key]?.status));
+  const pass=assessed.filter(key=>values[key].status==='pass').length;
+  const attention=assessed.filter(key=>values[key].status==='attention').length;
+  const fail=assessed.filter(key=>values[key].status==='fail').length;
+  return {total:all.length,assessed:assessed.length,pass,attention,fail,remaining:all.length-assessed.length};
+}
+function inspectionSummary(record){
+  const c=inspectionCounts(record);
+  if(!c.assessed)return 'هنوز بررسی‌ای ثبت نشده';
+  if(c.fail)return 'دارای مورد معیوب ثبت‌شده';
+  if(c.attention)return 'دارای مورد نیازمند توجه';
+  if(c.remaining)return 'بررسی ناقص؛ مورد ثبت‌شده بدون ایراد';
+  return 'تمام موارد چک‌لیست بدون ایراد ثبت شده‌اند';
+}
+function renderInspectionCenter(){
+  const area=document.getElementById('inspectionCenterBody');if(!area)return;
+  const previous=document.getElementById('inspectionVehicleSelect')?.value||'';
+  if(!listings.length){area.innerHTML='<div class="empty"><h3>هنوز خودرویی برای ارزیابی ثبت نشده است</h3><p>ابتدا یک آگهی خودرو در همین نشست ثبت کن تا چک‌لیست آن در این بخش آماده شود.</p></div>';return}
+  const selected=listings.some(x=>x.id===previous)?previous:listings[0].id;
+  const options=listings.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.brand+' '+x.model+' · '+String(x.year||'سال نامشخص')+' · '+money(x.price))+'</option>').join('');
+  const records=readInspections(),record=records[selected]||{checks:{},updated:null},counts=inspectionCounts(record);
+  const cards=INSPECTION_ITEMS.map(group=>'<section class="inspection-group"><h4>'+group.group+'</h4><div class="inspection-checks">'+group.items.map(([key,label])=>{
+    const entry=record.checks?.[key]||{},status=entry.status||'unchecked';
+    return '<article class="inspection-item"><div class="inspection-item-label"><b>'+label+'</b><select aria-label="نتیجه '+label+'" data-inspection-status="'+key+'" data-inspection-vehicle="'+esc(selected)+'"><option value="unchecked" '+(status==='unchecked'?'selected':'')+'>بررسی نشده</option><option value="pass" '+(status==='pass'?'selected':'')+'>بدون ایراد مشاهده‌شده</option><option value="attention" '+(status==='attention'?'selected':'')+'>نیازمند توجه</option><option value="fail" '+(status==='fail'?'selected':'')+'>دارای ایراد</option></select></div><textarea rows="2" maxlength="400" placeholder="شرح مشاهده، اندازه‌گیری یا توضیح (اختیاری)" aria-label="یادداشت '+label+'" data-inspection-note="'+key+'" data-inspection-vehicle="'+esc(selected)+'">'+esc(entry.note||'')+'</textarea></article>';
+  }).join('')+'</div></section>').join('');
+  area.innerHTML='<div class="inspection-toolbar"><label for="inspectionVehicleSelect">انتخاب خودرو</label><select id="inspectionVehicleSelect" onchange="renderInspectionCenter()">'+options+'</select><span class="inspection-updated">'+(record.updated?'آخرین ثبت: '+new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(record.updated)):'هنوز نتیجه‌ای ذخیره نشده')+'</span></div>'+
+    '<div class="inspection-summary"><div><span>موارد بررسی‌شده</span><b>'+counts.assessed+' از '+counts.total+'</b></div><div><span>بدون ایراد ثبت‌شده</span><b>'+counts.pass+'</b></div><div><span>نیازمند توجه</span><b>'+counts.attention+'</b></div><div><span>دارای ایراد</span><b>'+counts.fail+'</b></div></div>'+
+    '<div class="inspection-result '+(counts.fail?'has-fail':counts.attention?'has-attention':'')+'"><b>وضعیت ثبت‌شده: '+inspectionSummary(record)+'</b><span>موارد بررسی‌نشده: '+counts.remaining+'</span></div>'+
+    '<div class="inspection-checklist">'+cards+'</div>'+
+    '<div class="inspection-footer"><button type="button" class="btn btn-ghost" onclick="exportInspectionReport(\''+esc(selected)+'\')">نمایش گزارش متنی</button><button type="button" class="btn btn-ghost" onclick="clearInspectionReport(\''+esc(selected)+'\')">پاک‌کردن نتایج این خودرو</button></div>'+
+    '<p class="inspection-footnote">«بدون ایراد مشاهده‌شده» فقط نتیجه ثبت‌شده توسط واردکننده اطلاعات است و گواهی سلامت محسوب نمی‌شود. اگر موردی بررسی نشده، آن را همان‌طور باقی بگذار؛ حدس نزن.</p>';
+}
+function updateInspectionField(vehicle,key,field,value){
+  if(!listings.some(x=>x.id===vehicle))return;
+  const validKeys=new Set(INSPECTION_ITEMS.flatMap(group=>group.items.map(item=>item[0])));
+  if(!validKeys.has(key))return;
+  const records=readInspections(),record=records[vehicle]||{checks:{}};
+  if(!record.checks||typeof record.checks!=='object')record.checks={};
+  const entry=record.checks[key]||{status:'unchecked',note:''};
+  if(field==='status'&&!['unchecked','pass','attention','fail'].includes(value))return;
+  if(field==='note')value=String(value).slice(0,400);
+  entry[field]=value;record.checks[key]=entry;record.updated=Date.now();records[vehicle]=record;
+  try{sessionStorage.setItem(INSPECTION_KEY,JSON.stringify(records));}
+  catch{toast('فضای ذخیره موقت مرورگر کافی نیست؛ نتایج را پس از کاهش حجم تصاویر دوباره ثبت کن.');return}
+  renderInspectionCenter();
+}
+function exportInspectionReport(vehicle){
+  const item=listings.find(x=>x.id===vehicle);if(!item)return;
+  const record=readInspections()[vehicle]||{checks:{}},counts=inspectionCounts(record);
+  const lines=['گزارش ثبت نتایج چک‌لیست خودرو','خودرو: '+item.brand+' '+item.model,'سال ساخت: '+(item.year||'ثبت نشده'),'کارکرد: '+(item.km??'ثبت نشده'),'قیمت آگهی: '+money(item.price),'وضعیت: '+inspectionSummary(record),'موارد بررسی‌شده: '+counts.assessed+' از '+counts.total,''];
+  INSPECTION_ITEMS.forEach(group=>{lines.push(group.group);group.items.forEach(([key,label])=>{const entry=record.checks?.[key]||{};const status=entry.status==='pass'?'بدون ایراد مشاهده‌شده':entry.status==='attention'?'نیازمند توجه':entry.status==='fail'?'دارای ایراد':'بررسی نشده';lines.push('- '+label+': '+status+(entry.note?' | '+entry.note:''));});lines.push('')});
+  lines.push('هشدار: این گزارش صرفاً بازتاب اطلاعات واردشده در این نشست است و گواهی کارشناسی، تأیید سلامت یا نظر متخصص مستقل نیست.');
+  const textReport=lines.join('\n');
+  const win=window.open('','_blank');
+  if(!win){toast('مرورگر بازکردن پنجره گزارش را مسدود کرد.');return}
+  win.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گزارش چک‌لیست خودرو</title><style>body{font-family:Tahoma,Arial,sans-serif;line-height:2;max-width:850px;margin:35px auto;padding:20px;color:#222}pre{white-space:pre-wrap;font:inherit}h1{font-size:22px}</style><h1>گزارش ثبت نتایج چک‌لیست خودرو</h1><pre>'+esc(textReport)+'</pre><script>window.onload=()=>window.print()<\/script></html>');
+  win.document.close();
+}
+function clearInspectionReport(vehicle){
+  if(!listings.some(x=>x.id===vehicle))return;
+  const records=readInspections();delete records[vehicle];
+  try{sessionStorage.setItem(INSPECTION_KEY,JSON.stringify(records));renderInspectionCenter();toast('نتایج چک‌لیست این خودرو از نشست پاک شد.')}
+  catch{toast('پاک‌کردن نتایج انجام نشد.')}
+}
+function attachInspectionActions(){
+  const area=document.getElementById('inspectionCenterBody');if(!area||area.dataset.actionsAttached)return;
+  area.dataset.actionsAttached='true';
+  area.addEventListener('change',event=>{
+    const select=event.target.closest('[data-inspection-status]');if(select)updateInspectionField(select.dataset.inspectionVehicle,select.dataset.inspectionStatus,'status',select.value);
+    const note=event.target.closest('[data-inspection-note]');if(note)updateInspectionField(note.dataset.inspectionVehicle,note.dataset.inspectionNote,'note',note.value);
+  });
 }
 function listingRiskReport(item){
   const flags=[];

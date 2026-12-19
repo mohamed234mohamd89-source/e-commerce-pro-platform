@@ -171,6 +171,27 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .seller-performance-rank{color:var(--red2)!important;font-weight:800}
 @media(max-width:760px){.seller-performance-item{grid-template-columns:1fr}.seller-performance-item .seller-dashboard-actions{grid-column:auto}.seller-performance-tips{grid-column:auto}}
 
+
+.seller-assessment-filters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:12px 0}
+.seller-assessment-filters input,.seller-assessment-filters select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-size:12px}
+.seller-assessment-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:22px}
+.seller-assessment-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:12px}
+.seller-assessment-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.seller-assessment-top h3{font-size:14px;margin:6px 0 0;overflow-wrap:anywhere}
+.seller-assessment-level{font-size:10px;padding:6px 8px;border-radius:20px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.seller-assessment-score{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}
+.seller-assessment-score strong{font-size:25px;font-variant-numeric:tabular-nums}
+.seller-assessment-score>span{font-size:10px;color:var(--muted)}
+.seller-assessment-track{grid-column:1/-1;height:7px;border-radius:10px;background:var(--soft);overflow:hidden}
+.seller-assessment-track i{display:block;height:100%;border-radius:10px;background:var(--green)}
+.seller-assessment-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seller-assessment-metrics span{display:grid;gap:4px;padding:9px;border-radius:9px;background:var(--soft);font-size:10px;color:var(--muted)}
+.seller-assessment-metrics b{font-size:11px;color:var(--text);overflow-wrap:anywhere}
+.seller-assessment-warnings{padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:10px;line-height:1.9}
+.seller-assessment-warnings ul{margin:4px 0 0;padding-right:17px;color:var(--muted)}
+.seller-assessment-card .seller-dashboard-actions{margin-top:0}
+@media(max-width:600px){.seller-assessment-filters{grid-template-columns:1fr}.seller-assessment-list{grid-template-columns:1fr}}
+
 .seller-profile{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .seller-profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .seller-profile-kicker{font-size:10px;color:var(--muted)}
@@ -261,7 +282,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
   <div class="seller-dashboard-summary" id="sellerDashboardSummary"></div>
   <div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div>
   <div class="notice seller-dashboard-note">تمام شاخص‌های این پنل، از جمله بازشدن جزئیات و نسبت ذخیره به بازشدن، فقط از تعاملات همین زبانه مرورگر محاسبه می‌شوند؛ این اعداد آمار بازدید واقعی کاربران، نرخ تبدیل بازار یا عملکرد عمومی سایت نیستند. آگهی‌ها نیز عمومی منتشر نمی‌شوند.</div>
-</div><div class="seller-directory-head"><h3>فروشندگان این نشست</h3><span class="section-sub">برای دیدن آگهی‌های یک فروشنده انتخابش کن.</span></div><div class="seller-directory" id="sellerDirectory"></div></div></section>
+</div><div class="seller-directory-head"><h3>ارزیابی اطلاعات فروشندگان</h3><span class="section-sub">مقایسه شفافیت اطلاعات ثبت‌شده، نه اعتبارسنجی هویت یا خوش‌حسابی.</span></div>
+<div class="seller-assessment-filters"><input id="sellerAssessmentSearch" type="search" placeholder="جست‌وجوی نام فروشنده یا نمایشگاه" aria-label="جست‌وجوی فروشنده" oninput="renderSellerAssessment()"><select id="sellerAssessmentType" aria-label="فیلتر نوع فروشنده" onchange="renderSellerAssessment()"><option value="">همه فروشندگان</option><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div>
+<div id="sellerAssessmentList" class="seller-assessment-list" aria-live="polite"></div>
+<div class="seller-directory-head"><h3>فروشندگان این نشست</h3><span class="section-sub">برای دیدن آگهی‌های یک فروشنده انتخابش کن.</span></div><div class="seller-directory" id="sellerDirectory"></div></div></section>
 <section class="section" id="benefits"><div class="wrap"><div class="section-head"><div><div class="section-kicker">BUILT FOR BETTER CHOICES</div><h2>ابزارهایی برای انتخاب دقیق‌تر</h2><div class="section-sub">امکاناتی که همین حالا در نسخه فعلی و بدون نیاز به حساب کاربری قابل استفاده‌اند.</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">⌕</div><h3>فیلتر قیمت و جست‌وجو</h3><p>آگهی‌های ثبت‌شده خودت را بر اساس نام خودرو و محدوده قیمت مرتب و محدود کن.</p></div>
 <div class="feature"><div class="feature-icon">▤</div><h3>جزئیات قابل بررسی</h3><p>سال ساخت، کارکرد، شهر، رنگ، گیربکس و توضیحات هر خودرو را یک‌جا ببین.</p></div>
@@ -701,10 +725,53 @@ function renderSellerDashboard(){
     '</article>';
   }).join('');
 }
+function renderSellerAssessment(){
+  const area=document.getElementById('sellerAssessmentList');
+  if(!area)return;
+  const query=(document.getElementById('sellerAssessmentSearch')?.value||'').trim().toLocaleLowerCase('fa');
+  const typeFilter=document.getElementById('sellerAssessmentType')?.value||'';
+  const groups=new Map();
+  listings.forEach(item=>{
+    const name=(item.sellerName||'فروشنده بدون نام').trim();
+    const type=item.sellerType||'private';
+    const key=type+'|'+name.toLocaleLowerCase('fa');
+    if(typeFilter&&type!==typeFilter)return;
+    if(query&&!name.toLocaleLowerCase('fa').includes(query))return;
+    const entry=groups.get(key)||{name,type,items:[],phones:new Set()};
+    entry.items.push(item);
+    if(item.sellerPhone)entry.phones.add(String(item.sellerPhone).trim());
+    groups.set(key,entry);
+  });
+  if(!groups.size){
+    area.innerHTML='<div class="empty"><h3>'+(listings.length?'فروشنده‌ای با این فیلتر پیدا نشد':'هنوز اطلاعات فروشنده‌ای ثبت نشده است')+'</h3><p>'+(listings.length?'عبارت جست‌وجو یا نوع فروشنده را تغییر بده.':'پس از ثبت آگهی، گزارش اطلاعات فروشنده در این بخش ظاهر می‌شود.')+'</p></div>';
+    return;
+  }
+  area.innerHTML=[...groups.entries()].map(([key,seller])=>{
+    const reports=seller.items.map(listingQualityReport);
+    const average=Math.round(reports.reduce((sum,report)=>sum+report.score,0)/reports.length);
+    const complete=seller.items.filter(item=>item.sellerPhone&&item.photos&&item.photos.length&&String(item.description||'').trim().length>=40).length;
+    const missingPhone=seller.items.filter(item=>!item.sellerPhone).length;
+    const missingPhotos=seller.items.filter(item=>!item.photos||!item.photos.length).length;
+    const priceValues=seller.items.map(item=>Number(item.price)||0).filter(value=>value>0);
+    const priceRange=priceValues.length?money(Math.min(...priceValues))+' تا '+money(Math.max(...priceValues)):'ثبت نشده';
+    const level=average>=85?'اطلاعات نسبتاً کامل':average>=60?'نیازمند تکمیل':'اطلاعات ناقص';
+    const warnings=[];
+    if(missingPhone)warnings.push(missingPhone+' آگهی بدون شماره تماس');
+    if(missingPhotos)warnings.push(missingPhotos+' آگهی بدون تصویر');
+    if(seller.phones.size>1)warnings.push('شماره‌های تماس متفاوت در آگهی‌ها');
+    if(!warnings.length)warnings.push('هشدار آشکار در فیلدهای پایه این بررسی مشاهده نشد');
+    return '<article class="seller-assessment-card"><div class="seller-assessment-top"><div><span class="seller-type">'+(seller.type==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+'</span><h3>'+esc(seller.name)+'</h3></div><span class="seller-assessment-level">'+level+'</span></div>'+
+      '<div class="seller-assessment-score"><strong>'+new Intl.NumberFormat('fa-IR').format(average)+'</strong><span>میانگین امتیاز تکمیل اطلاعات از ۱۰۰</span><div class="seller-assessment-track"><i style="width:'+average+'%"></i></div></div>'+
+      '<div class="seller-assessment-metrics"><span>تعداد آگهی‌ها<b>'+new Intl.NumberFormat('fa-IR').format(seller.items.length)+'</b></span><span>آگهی‌های دارای اطلاعات پایه کامل‌تر<b>'+new Intl.NumberFormat('fa-IR').format(complete)+'</b></span><span>بازه قیمت ثبت‌شده<b>'+priceRange+'</b></span></div>'+
+      '<div class="seller-assessment-warnings"><b>نکات قابل بررسی</b><ul>'+warnings.map(value=>'<li>'+esc(value)+'</li>').join('')+'</ul></div>'+
+      '<div class="seller-dashboard-actions"><button class="btn btn-ghost" type="button" onclick="filterSeller(\''+encodeURIComponent(key)+'\')">مشاهده آگهی‌های این فروشنده</button></div></article>';
+  }).join('');
+}
 function renderSellerPanel(){
   const stats=document.getElementById('sellerStats'),directory=document.getElementById('sellerDirectory');
   if(!stats||!directory)return;
   renderSellerDashboard();
+  renderSellerAssessment();
   const dealers=listings.filter(x=>x.sellerType==='dealer').length;
   const privateCount=listings.length-dealers;
   const sellers=new Map();

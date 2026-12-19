@@ -482,7 +482,7 @@ function deleteListing(id){
   closeModal('detailModal');renderListings();toast('آگهی از نشست حذف شد.');
 }
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){['listingModal','detailModal'].forEach(id=>closeModal(id));closeNav()}
+  if(e.key==='Escape'){['listingModal','detailModal','trustRequestModal'].forEach(id=>closeModal(id));closeNav()}
 });
 renderListings();
 renderTrustRequests();

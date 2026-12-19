@@ -139,6 +139,27 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .compare-price{font-weight:900;color:var(--accent)}
 .compare-disclaimer{margin-top:12px}
 @media(max-width:560px){.compare-table{font-size:11px}.compare-table th,.compare-table td{padding:9px 7px}.compare-thumb,.compare-no-photo{height:68px}}
+
+.seller-dashboard{margin:22px 0 28px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.seller-dashboard-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.seller-dashboard-summary .seller-stat{background:var(--bg);padding:13px}
+.seller-dashboard-summary .seller-stat b{font-size:19px;overflow-wrap:anywhere}
+.seller-dashboard-list{display:grid;gap:10px}
+.seller-dashboard-item{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(180px,1fr) auto;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.seller-dashboard-car{display:flex;align-items:center;gap:11px;min-width:0}
+.seller-dashboard-car img,.seller-dashboard-no-photo{width:86px;height:66px;flex:0 0 86px;object-fit:cover;border-radius:8px}
+.seller-dashboard-no-photo{display:grid;place-items:center;background:var(--panel);color:var(--muted);font-size:10px}
+.seller-dashboard-car div:last-child{display:grid;gap:5px;min-width:0}
+.seller-dashboard-car b{font-size:13px}
+.seller-dashboard-car span,.seller-dashboard-meta span{font-size:10px;color:var(--muted);line-height:1.7}
+.seller-dashboard-car strong{font-size:12px}
+.seller-dashboard-meta{display:grid;gap:3px}
+.seller-dashboard-meta .seller-local-status{color:var(--success,#299b70);font-weight:700}
+.seller-dashboard-actions{display:flex;flex-wrap:wrap;gap:6px}
+.seller-dashboard-actions .btn{font-size:10px;padding:8px 10px}
+.seller-dashboard-note{margin-top:13px}
+@media(max-width:760px){.seller-dashboard-item{grid-template-columns:1fr}.seller-dashboard-actions{justify-content:flex-start}}
+@media(max-width:560px){.seller-dashboard{padding:12px}.seller-dashboard-summary{grid-template-columns:1fr}.seller-dashboard-summary .seller-stat b{font-size:18px}.seller-dashboard-car img,.seller-dashboard-no-photo{width:76px;height:60px;flex-basis:76px}}
 </style>
 </head>
 <body>
@@ -180,7 +201,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div id="listingArea"></div>
 <div class="notice"><span>ⓘ</span><div><b>شفافیت نسخه فعلی:</b> اطلاعات آگهی‌ها فقط در نشست فعلی مرورگر نگهداری می‌شوند و با بسته‌شدن زبانه پاک خواهند شد. هنوز آگهی عمومی، حساب کاربری یا معامله آنلاین فعال نیست.</div></div>
 </div></section>
-<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌هایی که خودت در همین نشست ثبت کرده‌ای؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در نشست فعلی است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SELLER WORKSPACE</div><h2>پنل فروشندگان</h2><div class="section-sub">نمای کلی آگهی‌ها و فروشندگان ثبت‌شده در همین نشست مرورگر؛ این پنل حساب کاربری یا پنل عمومی نیست.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-stats" id="sellerStats"></div><div class="seller-directory-head"><h3>فروشندگان این نشست</h3><span class="section-sub">برای دیدن آگهی‌های یک فروشنده انتخابش کن.</span></div><div class="seller-directory" id="sellerDirectory"></div></div></section>
+<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌هایی که خودت در همین نشست ثبت کرده‌ای؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در نشست فعلی است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SELLER WORKSPACE</div><h2>پنل فروشندگان</h2><div class="section-sub">نمای کلی آگهی‌ها و فروشندگان ثبت‌شده در همین نشست مرورگر؛ این پنل حساب کاربری یا پنل عمومی نیست.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-stats" id="sellerStats"></div>
+<div class="seller-dashboard">
+  <div class="seller-directory-head"><h3>مدیریت آگهی‌های این نشست</h3><span class="section-sub">وضعیت، بازدیدهای محلی و میان‌برهای مدیریت</span></div>
+  <div class="seller-dashboard-summary" id="sellerDashboardSummary"></div>
+  <div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div>
+  <div class="notice seller-dashboard-note">«بازدید» در این نسخه فقط تعداد دفعات بازشدن جزئیات آگهی در همین زبانه مرورگر است؛ آمار بازدیدکنندگان واقعی یا کاربران دیگر نیست. آگهی‌ها نیز عمومی منتشر نمی‌شوند.</div>
+</div><div class="seller-directory-head"><h3>فروشندگان این نشست</h3><span class="section-sub">برای دیدن آگهی‌های یک فروشنده انتخابش کن.</span></div><div class="seller-directory" id="sellerDirectory"></div></div></section>
 <section class="section" id="benefits"><div class="wrap"><div class="section-head"><div><div class="section-kicker">BUILT FOR BETTER CHOICES</div><h2>ابزارهایی برای انتخاب دقیق‌تر</h2><div class="section-sub">امکاناتی که همین حالا در نسخه فعلی و بدون نیاز به حساب کاربری قابل استفاده‌اند.</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">⌕</div><h3>فیلتر قیمت و جست‌وجو</h3><p>آگهی‌های ثبت‌شده خودت را بر اساس نام خودرو و محدوده قیمت مرتب و محدود کن.</p></div>
 <div class="feature"><div class="feature-icon">▤</div><h3>جزئیات قابل بررسی</h3><p>سال ساخت، کارکرد، شهر، رنگ، گیربکس و توضیحات هر خودرو را یک‌جا ببین.</p></div>
@@ -560,9 +587,46 @@ function findBuyerMatches(){
   if(!matches.length){out.innerHTML='<div class="empty"><h3>گزینه‌ای با این شرایط پیدا نشد</h3><p>بودجه یا محدودیت‌های سال ساخت، کارکرد و گیربکس را بازبینی کن. اگر هنوز آگهی‌ای در این نشست ثبت نشده باشد، نتیجه‌ای نمایش داده نمی‌شود.</p></div>';return}
   out.innerHTML='<h3>'+new Intl.NumberFormat('fa-IR').format(matches.length)+' گزینه مطابق شرایط پیدا شد</h3><div class="buyer-match-list">'+matches.map((x,i)=>'<article class="buyer-match-item"><div><span class="seller-type">گزینه '+new Intl.NumberFormat('fa-IR').format(i+1)+'</span><h3>'+esc(x.brand)+' '+esc(x.model)+'</h3><p>سال '+esc(x.year)+' · '+new Intl.NumberFormat('fa-IR').format(x.km)+' کیلومتر · '+esc(x.gear||'گیربکس نامشخص')+'</p><b>'+money(x.price)+'</b><p class="section-sub">'+esc(x.city||'شهر ثبت نشده')+' · '+(x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+'</p></div><button type="button" class="btn btn-ghost" onclick="showDetail(\''+esc(x.id)+'\')">مشاهده جزئیات</button></article>').join('')+'</div>';
 }
+function readLocalViews(){
+  try{
+    const value=JSON.parse(sessionStorage.getItem('epro_local_detail_views_v1')||'{}');
+    return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  }catch{return{}}
+}
+function recordLocalView(id){
+  const views=readLocalViews();
+  views[id]=(Number(views[id])||0)+1;
+  try{sessionStorage.setItem('epro_local_detail_views_v1',JSON.stringify(views))}catch{}
+}
+function renderSellerDashboard(){
+  const summary=document.getElementById('sellerDashboardSummary');
+  const area=document.getElementById('sellerDashboardList');
+  if(!summary||!area)return;
+  const views=readLocalViews();
+  const totalViews=listings.reduce((sum,x)=>sum+(Number(views[x.id])||0),0);
+  const avg=listings.length?listings.reduce((sum,x)=>sum+(Number(x.price)||0),0)/listings.length:0;
+  summary.innerHTML='<div class="seller-stat">بازشدن جزئیات در این نشست<b>'+new Intl.NumberFormat('fa-IR').format(totalViews)+'</b></div>'+
+    '<div class="seller-stat">آگهی‌های نشان‌گذاری‌شده<b>'+new Intl.NumberFormat('fa-IR').format(listings.filter(x=>favorites.has(x.id)).length)+'</b></div>'+
+    '<div class="seller-stat">میانگین قیمت آگهی‌ها<b>'+ (listings.length?money(avg):'—')+'</b></div>';
+  if(!listings.length){
+    area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای مدیریت وجود ندارد</h3><p>پس از ثبت آگهی، وضعیت و ابزارهای مدیریتی آن در این بخش ظاهر می‌شوند.</p><button type="button" class="btn btn-primary" onclick="openListing()">＋ ثبت اولین آگهی</button></div>';
+    return;
+  }
+  area.innerHTML=listings.slice().sort((a,b)=>(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>
+    '<article class="seller-dashboard-item">'+
+      '<div class="seller-dashboard-car">'+
+        (x.photos&&x.photos[0]?'<img src="'+x.photos[0]+'" alt="تصویر '+esc(x.brand)+' '+esc(x.model)+'">':'<div class="seller-dashboard-no-photo">بدون تصویر</div>')+
+        '<div><b>'+esc(x.brand)+' '+esc(x.model)+'</b><span>'+esc(x.year)+' · '+new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر · '+esc(x.city||'شهر نامشخص')+'</span><strong>'+money(x.price)+'</strong></div>'+
+      '</div>'+
+      '<div class="seller-dashboard-meta"><span class="seller-local-status">● فعال در نشست فعلی</span><span>بازشدن جزئیات: '+new Intl.NumberFormat('fa-IR').format(Number(views[x.id])||0)+'</span><span>علاقه‌مندی: '+(favorites.has(x.id)?'بله':'خیر')+'</span><span>مقایسه: '+(compare.has(x.id)?'انتخاب شده':'—')+'</span></div>'+
+      '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\\''+esc(x.id)+'\\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\\''+esc(x.id)+'\\')">ویرایش</button><button type="button" class="btn btn-ghost" onclick="deleteListing(\\''+esc(x.id)+'\\')">حذف</button></div>'+
+    '</article>'
+  ).join('');
+}
 function renderSellerPanel(){
   const stats=document.getElementById('sellerStats'),directory=document.getElementById('sellerDirectory');
   if(!stats||!directory)return;
+  renderSellerDashboard();
   const dealers=listings.filter(x=>x.sellerType==='dealer').length;
   const privateCount=listings.length-dealers;
   const sellers=new Map();
@@ -692,6 +756,7 @@ document.getElementById('trustRequestForm').addEventListener('submit',e=>{
 });
 function showDetail(id){
   const x=listings.find(a=>a.id===id);if(!x)return;
+  recordLocalView(id);
   const photos=Array.isArray(x.photos)?x.photos:[];
   const related=listings.filter(a=>a.id!==x.id&&(
     (a.brand===x.brand&&a.model===x.model)||

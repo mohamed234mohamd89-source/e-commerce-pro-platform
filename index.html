@@ -124,6 +124,21 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .market-filter-footer span{font-size:11px;color:var(--muted)}
 .market-filter-footer .btn{font-size:11px;padding:8px 12px}
 @media(max-width:650px){.advanced-search-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.advanced-search summary{flex-wrap:wrap}.advanced-search summary span{width:100%;margin:0}.market-filter-footer{align-items:flex-start}}
+
+.compare-intro{margin:0 0 12px}
+.compare-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.compare-table{width:100%;min-width:540px;border-collapse:collapse;text-align:center;font-size:12px}
+.compare-table th,.compare-table td{padding:12px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);vertical-align:middle}
+.compare-table thead th{background:var(--panel);min-width:145px}
+.compare-table thead th:first-child,.compare-table tbody th{min-width:105px;text-align:right;background:var(--panel);font-weight:800}
+.compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-car-title{font-weight:900;margin-bottom:9px}
+.compare-thumb{width:100%;height:88px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 9px}
+.compare-no-photo{height:88px;display:grid;place-items:center;color:var(--muted);font-size:10px}
+.compare-remove{font-size:10px;padding:7px 9px;white-space:nowrap}
+.compare-price{font-weight:900;color:var(--accent)}
+.compare-disclaimer{margin-top:12px}
+@media(max-width:560px){.compare-table{font-size:11px}.compare-table th,.compare-table td{padding:9px 7px}.compare-thumb,.compare-no-photo{height:68px}}
 </style>
 </head>
 <body>
@@ -624,10 +639,26 @@ function toggleCompare(id){
 function showCompare(){
   const a=listings.filter(x=>compare.has(x.id));
   if(a.length<2){toast('برای مقایسه، دست‌کم دو خودرو انتخاب کن.');return}
+  const rows=[
+    ['قیمت',x=>'<strong class="compare-price">'+money(x.price)+'</strong>'],
+    ['سال ساخت',x=>esc(x.year||'—')],
+    ['کارکرد',x=>new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر'],
+    ['گیربکس',x=>esc(x.gear||'—')],
+    ['شهر',x=>esc(x.city||'—')],
+    ['رنگ',x=>esc(x.color||'—')],
+    ['نوع فروشنده',x=>x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی'],
+    ['نام فروشنده',x=>esc(x.sellerName||'ثبت نشده')],
+    ['شماره تماس',x=>x.sellerPhone?'<a href="tel:'+esc(x.sellerPhone)+'">'+esc(x.sellerPhone)+'</a>':'ثبت نشده']
+  ];
   document.querySelector('#detailModal .modal-head h3').textContent='مقایسه خودروها';
-  document.getElementById('detailBody').innerHTML='<div class="compare-grid">'+a.map(x=>
-    '<div class="feature"><b>'+esc(x.brand)+' '+esc(x.model)+'</b><p>سال ساخت: '+esc(x.year)+'</p><p>کارکرد: '+new Intl.NumberFormat('fa-IR').format(x.km)+' کیلومتر</p><p>قیمت: '+money(x.price)+'</p><p>شهر: '+esc(x.city||'—')+'</p><p>رنگ: '+esc(x.color||'—')+'</p><p>گیربکس: '+esc(x.gear||'—')+'</p><button class="btn btn-ghost" onclick="removeCompare(\''+esc(x.id)+'\')">حذف از مقایسه</button></div>'
-  ).join('')+'</div>';
+  document.getElementById('detailBody').innerHTML=
+    '<p class="section-sub compare-intro">مشخصات آگهی‌ها را کنار هم بررسی کن. اطلاعات از آگهی‌های ثبت‌شده در همین نشست گرفته شده و مستقلاً تأیید نشده‌اند.</p>'+
+    '<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>مشخصات</th>'+
+    a.map(x=>'<th><div class="compare-car-title">'+esc(x.brand)+' '+esc(x.model)+'</div>'+
+      (x.photos&&x.photos[0]?'<img class="compare-thumb" src="'+x.photos[0]+'" alt="تصویر '+esc(x.brand)+' '+esc(x.model)+'">':'<div class="compare-no-photo">بدون تصویر</div>')+
+      '<button type="button" class="btn btn-ghost compare-remove" onclick="removeCompare(\''+esc(x.id)+'\')">حذف از مقایسه</button></th>').join('')+
+    '</tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+a.map(x=>'<td>'+row[1](x)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div><div class="notice compare-disclaimer">شماره تماس با انتخاب آن در برنامه تماس دستگاه باز می‌شود. ثبت یا تأیید معامله از این بخش انجام نمی‌شود.</div>';
   document.getElementById('detailModal').classList.add('open');
 }
 function removeCompare(id){const previous=new Set(compare);compare.delete(id);if(!saveListings()){compare=previous;return}closeModal('detailModal');renderListings();if(compare.size>=2)showCompare()}

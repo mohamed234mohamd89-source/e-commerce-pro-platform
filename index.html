@@ -619,7 +619,7 @@ function renderSellerDashboard(){
         '<div><b>'+esc(x.brand)+' '+esc(x.model)+'</b><span>'+esc(x.year)+' · '+new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر · '+esc(x.city||'شهر نامشخص')+'</span><strong>'+money(x.price)+'</strong></div>'+
       '</div>'+
       '<div class="seller-dashboard-meta"><span class="seller-local-status">● فعال در نشست فعلی</span><span>بازشدن جزئیات: '+new Intl.NumberFormat('fa-IR').format(Number(views[x.id])||0)+'</span><span>علاقه‌مندی: '+(favorites.has(x.id)?'بله':'خیر')+'</span><span>مقایسه: '+(compare.has(x.id)?'انتخاب شده':'—')+'</span></div>'+
-      '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\\''+esc(x.id)+'\\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\\''+esc(x.id)+'\\')">ویرایش</button><button type="button" class="btn btn-ghost" onclick="deleteListing(\\''+esc(x.id)+'\\')">حذف</button></div>'+
+      '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\''+esc(x.id)+'\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\''+esc(x.id)+'\')">ویرایش</button><button type="button" class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف</button></div>'+
     '</article>'
   ).join('');
 }

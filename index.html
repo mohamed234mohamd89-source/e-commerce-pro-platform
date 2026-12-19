@@ -161,6 +161,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 @media(max-width:760px){.seller-dashboard-item{grid-template-columns:1fr}.seller-dashboard-actions{justify-content:flex-start}}
 @media(max-width:560px){.seller-dashboard{padding:12px}.seller-dashboard-summary{grid-template-columns:1fr}.seller-dashboard-summary .seller-stat b{font-size:18px}.seller-dashboard-car img,.seller-dashboard-no-photo{width:76px;height:60px;flex-basis:76px}}
 
+
+.seller-dashboard-summary{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.seller-performance-item{grid-template-columns:minmax(0,1.15fr) minmax(165px,.85fr);align-items:start}
+.seller-performance-item .seller-dashboard-actions{grid-column:1/-1}
+.seller-performance-tips{grid-column:1/-1;padding:11px 13px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:11px;line-height:1.9}
+.seller-performance-tips b{display:block;margin-bottom:4px}
+.seller-performance-tips ul{margin:0;padding-right:18px;color:var(--muted)}
+.seller-performance-rank{color:var(--red2)!important;font-weight:800}
+@media(max-width:760px){.seller-performance-item{grid-template-columns:1fr}.seller-performance-item .seller-dashboard-actions{grid-column:auto}.seller-performance-tips{grid-column:auto}}
+
 .seller-profile{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .seller-profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .seller-profile-kicker{font-size:10px;color:var(--muted)}
@@ -641,24 +651,44 @@ function renderSellerDashboard(){
   if(!summary||!area)return;
   const views=readLocalViews();
   const totalViews=listings.reduce((sum,x)=>sum+(Number(views[x.id])||0),0);
+  const saved=listings.filter(x=>favorites.has(x.id)).length;
   const avg=listings.length?listings.reduce((sum,x)=>sum+(Number(x.price)||0),0)/listings.length:0;
+  const mostViewed=listings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0))[0];
+  const mostSaved=listings.find(x=>favorites.has(x.id));
   summary.innerHTML='<div class="seller-stat">بازشدن جزئیات در این نشست<b>'+new Intl.NumberFormat('fa-IR').format(totalViews)+'</b></div>'+
-    '<div class="seller-stat">آگهی‌های نشان‌گذاری‌شده<b>'+new Intl.NumberFormat('fa-IR').format(listings.filter(x=>favorites.has(x.id)).length)+'</b></div>'+
-    '<div class="seller-stat">میانگین قیمت آگهی‌ها<b>'+ (listings.length?money(avg):'—')+'</b></div>';
+    '<div class="seller-stat">آگهی‌های ذخیره‌شده<b>'+new Intl.NumberFormat('fa-IR').format(saved)+'</b></div>'+
+    '<div class="seller-stat">میانگین قیمت آگهی‌ها<b>'+(listings.length?money(avg):'—')+'</b></div>'+
+    '<div class="seller-stat">بیشترین بازشدن جزئیات<b>'+(mostViewed&&(Number(views[mostViewed.id])||0)>0?esc(mostViewed.brand+' '+mostViewed.model)+' · '+new Intl.NumberFormat('fa-IR').format(Number(views[mostViewed.id])||0):'—')+'</b></div>'+
+    '<div class="seller-stat">آگهی ذخیره‌شده<b>'+(mostSaved?esc(mostSaved.brand+' '+mostSaved.model):'—')+'</b></div>';
   if(!listings.length){
-    area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای مدیریت وجود ندارد</h3><p>پس از ثبت آگهی، وضعیت و ابزارهای مدیریتی آن در این بخش ظاهر می‌شوند.</p><button type="button" class="btn btn-primary" onclick="openListing()">＋ ثبت اولین آگهی</button></div>';
+    area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای مدیریت وجود ندارد</h3><p>پس از ثبت آگهی، تحلیل عملکرد و ابزارهای مدیریتی آن در این بخش ظاهر می‌شوند.</p><button type="button" class="btn btn-primary" onclick="openListing()">＋ ثبت اولین آگهی</button></div>';
     return;
   }
-  area.innerHTML=listings.slice().sort((a,b)=>(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>
-    '<article class="seller-dashboard-item">'+
+  const maxViews=Math.max(0,...listings.map(x=>Number(views[x.id])||0));
+  area.innerHTML=listings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0)||(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>{
+    const count=Number(views[x.id])||0;
+    const isSaved=favorites.has(x.id);
+    const interest=count?Math.round((isSaved?1:0)/count*100):null;
+    const audit=listingQualityReport(x);
+    const tips=[];
+    if(!x.photos||!x.photos.length)tips.push('افزودن تصویر باکیفیت');
+    if(String(x.description||'').trim().length<40)tips.push('تکمیل توضیحات خودرو');
+    if(!x.sellerPhone)tips.push('ثبت شماره تماس قابل دسترس');
+    if(audit.score<85)tips.push('تکمیل '+audit.missing.slice(0,2).map(v=>v.label).join(' و '));
+    if(count>0&&!isSaved)tips.push('بازبینی عکس اول، قیمت و عنوان؛ جزئیات دیده شده اما ذخیره‌ای ثبت نشده');
+    if(count===0)tips.push('برای سنجش واکنش، آگهی را با افراد موردنظر به اشتراک بگذار');
+    if(!tips.length)tips.push('اطلاعات پایه کامل است؛ جزئیات و قیمت را دوره‌ای بازبینی کن');
+    const performance=maxViews>0&&count===maxViews?'بیشترین بازشدن جزئیات':count>0?'دارای بازشدن جزئیات':'هنوز بازشدنی ثبت نشده';
+    return '<article class="seller-dashboard-item seller-performance-item">'+
       '<div class="seller-dashboard-car">'+
         (x.photos&&x.photos[0]?'<img src="'+x.photos[0]+'" alt="تصویر '+esc(x.brand)+' '+esc(x.model)+'">':'<div class="seller-dashboard-no-photo">بدون تصویر</div>')+
         '<div><b>'+esc(x.brand)+' '+esc(x.model)+'</b><span>'+esc(x.year)+' · '+new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر · '+esc(x.city||'شهر نامشخص')+'</span><strong>'+money(x.price)+'</strong></div>'+
       '</div>'+
-      '<div class="seller-dashboard-meta"><span class="seller-local-status">● فعال در نشست فعلی</span><span>بازشدن جزئیات: '+new Intl.NumberFormat('fa-IR').format(Number(views[x.id])||0)+'</span><span>علاقه‌مندی: '+(favorites.has(x.id)?'بله':'خیر')+'</span><span>مقایسه: '+(compare.has(x.id)?'انتخاب شده':'—')+'</span></div>'+
+      '<div class="seller-dashboard-meta"><span class="seller-local-status">● فعال در نشست فعلی</span><span>بازشدن جزئیات: '+new Intl.NumberFormat('fa-IR').format(count)+'</span><span>ذخیره در علاقه‌مندی: '+(isSaved?'بله':'خیر')+'</span><span>نسبت ذخیره به بازشدن: '+(interest===null?'قابل محاسبه نیست':new Intl.NumberFormat('fa-IR').format(interest)+'٪')+'</span><span>امتیاز تکمیل اطلاعات: '+new Intl.NumberFormat('fa-IR').format(audit.score)+' از ۱۰۰</span><span class="seller-performance-rank">'+performance+'</span></div>'+
+      '<div class="seller-performance-tips"><b>پیشنهادهای بهبود</b><ul>'+tips.slice(0,3).map(tip=>'<li>'+esc(tip)+'</li>').join('')+'</ul></div>'+
       '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\''+esc(x.id)+'\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\''+esc(x.id)+'\')">ویرایش</button><button type="button" class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف</button></div>'+
-    '</article>'
-  ).join('');
+    '</article>';
+  }).join('');
 }
 function renderSellerPanel(){
   const stats=document.getElementById('sellerStats'),directory=document.getElementById('sellerDirectory');

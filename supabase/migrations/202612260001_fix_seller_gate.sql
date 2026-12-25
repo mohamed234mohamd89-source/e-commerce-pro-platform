@@ -98,6 +98,7 @@ using (
       and p.seller_status = 'approved'
       and p.role = 'user'
   )
+)
 with check (
   owner_id = (select auth.uid())
   and status in ('pending','rejected')

@@ -464,8 +464,8 @@ function openAuth(){closeNav();document.getElementById('authError').textContent=
 function setAuthMode(mode){authMode=mode==='signup'?'signup':'signin';const up=authMode==='signup';document.getElementById('authTitle').textContent=up?'ساخت حساب کاربری':'ورود به حساب کاربری';document.getElementById('authSignInTab').classList.toggle('active',!up);document.getElementById('authSignUpTab').classList.toggle('active',up);document.getElementById('authNameField').hidden=!up;document.getElementById('authFullName').required=up;document.getElementById('authPassword').autocomplete=up?'new-password':'current-password';document.getElementById('authHelp').textContent=up?'با ایمیل معتبر و رمز عبور حداقل ۸ نویسه حساب بسازید.':'برای ورود، ایمیل و رمز عبور خود را وارد کنید.';document.getElementById('authSubmit').textContent=up?'ثبت‌نام':'ورود';document.getElementById('authError').textContent=''}
 function refreshAuthUI(){const logged=!!currentUser;document.getElementById('authForm').hidden=logged;document.getElementById('authAccountPanel').hidden=!logged;document.getElementById('authTabs').hidden=logged;document.getElementById('authAccountEmail').textContent=logged?(currentUser.email||'حساب کاربری'):'';const nav=document.getElementById('authNavButton');if(nav)nav.textContent=logged?'حساب کاربری':'ورود / ثبت‌نام'}
 async function signOutUser(){const {error}=await supabaseClient.auth.signOut();if(error){document.getElementById('authError').textContent=error.message;return}closeModal('authModal');toast('از حساب کاربری خارج شدید.')}
-document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=document.getElementById('authSubmit'),box=document.getElementById('authError');submit.disabled=true;box.textContent='';const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;try{let result;if(authMode==='signup'){const fullName=document.getElementById('authFullName').value.trim();result=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(!result.error&&!result.data.session){box.textContent='حساب ساخته شد. اگر تأیید ایمیل فعال باشد، صندوق ایمیل خود را بررسی و حساب را تأیید کنید.';return}}else{result=await supabaseClient.auth.signInWithPassword({email,password})}if(result.error)throw result.error;currentUser=result.data.user||null;refreshAuthUI();if(currentUser){closeModal('authModal');toast(authMode==='signup'?'حساب کاربری ساخته شد.':'با موفقیت وارد شدید.')}}catch(err){box.textContent=err.message||'عملیات ناموفق بود؛ دوباره تلاش کنید.'}finally{submit.disabled=false}});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;refreshAuthUI()});
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=document.getElementById('authSubmit'),box=document.getElementById('authError');submit.disabled=true;box.textContent='';const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;try{let result;if(authMode==='signup'){const fullName=document.getElementById('authFullName').value.trim();result=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(!result.error&&!result.data.session){box.textContent='حساب ساخته شد. اگر تأیید ایمیل فعال باشد، صندوق ایمیل خود را بررسی و حساب را تأیید کنید.';return}}else{result=await supabaseClient.auth.signInWithPassword({email,password})}if(result.error)throw result.error;currentUser=result.data.user||null;refreshAuthUI();if(currentUser){closeModal('authModal');await loadCloudListings();toast(authMode==='signup'?'حساب کاربری ساخته شد.':'با موفقیت وارد شدید.')}}catch(err){box.textContent=err.message||'عملیات ناموفق بود؛ دوباره تلاش کنید.'}finally{submit.disabled=false}});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{const previousId=currentUser?.id||null;currentUser=session?.user||null;refreshAuthUI();if(previousId!==(currentUser?.id||null))loadCloudListings()});
 supabaseClient.auth.getSession().then(({data,error})=>{if(error)console.error('Supabase session:',error);currentUser=data?.session?.user||null;refreshAuthUI()});
 const STORE='epro_session_listings_v2';
 const MAX_SESSION_CHARS=4000000;
@@ -605,7 +605,7 @@ function openListing(id=null){
   }
   renderPhotoPreview();
   document.querySelector('#listingModal .modal-head h3').textContent=item?'ویرایش آگهی خودرو':'ثبت آگهی خودرو';
-  form.querySelector('[type="submit"]').textContent=item?'ذخیره تغییرات':'ثبت در همین نشست';
+  form.querySelector('[type="submit"]').textContent=item?'ذخیره تغییرات':'ثبت آگهی';
   form.querySelector('[type="submit"]').disabled=false;
   document.getElementById('listingSubmit').textContent=item?'ذخیره تغییرات':'ثبت آگهی در همین نشست';
   document.getElementById('listingModal').classList.add('open');
@@ -707,35 +707,118 @@ document.getElementById('photos').addEventListener('change',async e=>{
     }
   }
 });
-document.getElementById('listingForm').addEventListener('submit',e=>{
+
+async function uploadListingPhotos(listingId, photoSources){
+  const records=[];
+  for(const source of photoSources){
+    const marker='/storage/v1/object/public/vehicle-photos/';
+    if(typeof source==='string'&&source.includes(marker)){
+      const path=decodeURIComponent(source.split(marker)[1].split('?')[0]);
+      records.push({listing_id:listingId,storage_path:path,sort_order:records.length});
+      continue;
+    }
+    if(typeof source!=='string'||!source.startsWith('data:image/'))continue;
+    const response=await fetch(source);
+    const blob=await response.blob();
+    const ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';
+    const path=currentUser.id+'/'+listingId+'/'+crypto.randomUUID()+'.'+ext;
+    const {error}=await supabaseClient.storage.from('vehicle-photos').upload(path,blob,{contentType:blob.type||'image/jpeg',cacheControl:'3600',upsert:false});
+    if(error)throw error;
+    records.push({listing_id:listingId,storage_path:path,sort_order:records.length});
+  }
+  return records;
+}
+function mapCloudListing(row){
+  const photos=(row.listing_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(photo=>supabaseClient.storage.from('vehicle-photos').getPublicUrl(photo.storage_path).data.publicUrl);
+  return {
+    id:row.id,brand:row.brand,model:row.model,year:row.model_year,km:row.mileage_km,
+    price:Number(row.price_irr)/10,city:row.city||'',color:row.color||'',gear:row.gear_type||row.transmission||'',
+    sellerType:'private',sellerName:'فروشنده ثبت‌شده',sellerPhone:'',
+    description:row.description||'',photos,created:new Date(row.created_at).getTime(),
+    updated:new Date(row.updated_at).getTime(),cloudStatus:row.status
+  };
+}
+async function loadCloudListings(){
+  if(!currentUser){
+    listings=[...SAMPLE_LISTINGS];
+    renderListings();
+    return;
+  }
+  const {data,error}=await supabaseClient.from('vehicle_listings')
+    .select('*, listing_images(*)')
+    .order('created_at',{ascending:false});
+  if(error){
+    console.error('Load listings failed:',error);
+    toast('دریافت آگهی‌ها از سرور ناموفق بود: '+error.message);
+    return;
+  }
+  listings=[...SAMPLE_LISTINGS,...(data||[]).map(mapCloudListing)];
+  renderListings();
+}
+async function persistCloudListing(item, old){
+  if(!currentUser)throw new Error('برای ثبت آگهی ابتدا وارد حساب کاربری شوید.');
+  const id=old?old.id:crypto.randomUUID();
+  const photoRows=await uploadListingPhotos(id,item.photos||[]);
+  const payload={
+    id,owner_id:currentUser.id,title:item.brand+' '+item.model,description:item.description||null,
+    brand:item.brand,model:item.model,model_year:item.year,mileage_km:item.km,
+    condition:item.km<1000?'new':'used',price_irr:Math.round(item.price*10),
+    city:item.city,color:item.color||null,transmission:item.gear||null,gear_type:item.gear||null,
+    status:'pending',is_sample:false
+  };
+  const write=old
+    ?await supabaseClient.from('vehicle_listings').update(payload).eq('id',id).select().single()
+    :await supabaseClient.from('vehicle_listings').insert(payload).select().single();
+  if(write.error)throw write.error;
+  if(old){
+    const removed=await supabaseClient.from('listing_images').delete().eq('listing_id',id);
+    if(removed.error)throw removed.error;
+  }
+  if(photoRows.length){
+    const inserted=await supabaseClient.from('listing_images').insert(photoRows);
+    if(inserted.error)throw inserted.error;
+  }
+  const {data,error}=await supabaseClient.from('vehicle_listings').select('*, listing_images(*)').eq('id',id).single();
+  if(error)throw error;
+  return mapCloudListing(data);
+}
+document.getElementById('listingForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(photoBusy){toast('لطفاً تا پایان آماده‌سازی تصاویر صبر کنید.');return}
+  if(!currentUser){toast('برای ثبت آگهی ابتدا وارد حساب کاربری شوید.');openAuth();return}
+  const submit=e.target.querySelector('[type="submit"]');
   const val=id=>document.getElementById(id).value;
   const old=editingId?listings.find(x=>x.id===editingId):null;
   const year=Number(val('year')),km=Number(val('km')),price=Number(val('price'));
   const phone=val('sellerPhone').trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'');
   if(phone&&!/^\+?[0-9]{8,15}$/.test(phone)){toast('شماره تماس فروشنده معتبر نیست.');return}
-  if(!val('brand').trim()||!val('model').trim()||!Number.isInteger(year)||year<1300||year>1500||!Number.isInteger(km)||km<0||!Number.isFinite(price)||!Number.isInteger(price)||price<1){
-    toast('برند، مدل، سال، کارکرد و قیمت را با مقدار معتبر وارد کنید.');return;
+  if(!val('brand').trim()||!val('model').trim()||!Number.isInteger(year)||year<1300||year>1500||!Number.isInteger(km)||km<0||!Number.isFinite(price)||!Number.isInteger(price)||price<1||!val('city').trim()){
+    toast('برند، مدل، سال، کارکرد، شهر و قیمت را با مقدار معتبر وارد کنید.');return;
   }
   const item={
-    id:old?old.id:(Date.now().toString()+'-'+Math.random().toString(36).slice(2,7)),
-    brand:val('brand').trim(),model:val('model').trim(),year,km,price,
+    id:old?old.id:undefined,brand:val('brand').trim(),model:val('model').trim(),year,km,price,
     city:val('city').trim(),color:val('color').trim(),gear:val('gear'),sellerType:val('sellerType')||'private',
     description:val('description').trim(),sellerName:val('sellerName').trim(),sellerPhone:phone,photos:pendingPhotos.slice(),
     created:old?old.created:Date.now(),updated:Date.now()
   };
-  const previous={listings,favorites,compare};
-  listings=old?listings.map(x=>x.id===old.id?item:x):[item,...listings];
-  if(!saveListings()){
-    listings=previous.listings;favorites=previous.favorites;compare=previous.compare;return;
+  submit.disabled=true;submit.textContent='در حال ذخیره در سرور…';
+  try{
+    const saved=await persistCloudListing(item,old);
+    listings=old?listings.map(x=>x.id===old.id?saved:x):[saved,...listings];
+    editingId=null;pendingPhotos=[];e.target.reset();
+    document.getElementById('imagePreview').innerHTML='';
+    closeModal('listingModal');closeModal('detailModal');
+    renderListings();toast(old?'آگهی برای بررسی مجدد ذخیره شد.':'آگهی ثبت شد و پس از تأیید مدیر نمایش عمومی داده می‌شود.');
+    document.getElementById('market').scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    console.error('Save listing failed:',err);
+    toast('ذخیره آگهی ناموفق بود: '+(err.message||'خطای نامشخص'));
+  }finally{
+    submit.disabled=false;
+    submit.textContent=old?'ذخیره تغییرات':'ثبت آگهی';
   }
-  editingId=null;pendingPhotos=[];e.target.reset();
-  document.getElementById('imagePreview').innerHTML='';
-  closeModal('listingModal');closeModal('detailModal');
-  renderListings();toast(old?'تغییرات آگهی ذخیره شد.':'آگهی در همین نشست ثبت شد.');
-  document.getElementById('market').scrollIntoView({behavior:'smooth'});
 });
+
 
 function renderPriceBaseOptions(){
   const select=document.getElementById('priceBaseListing');if(!select)return;
@@ -1388,16 +1471,18 @@ function selectDetailPhoto(id,index){
 }
 function deleteListing(id){
   if(listings.some(x=>x.id===id&&x.isSample)){toast('آگهی نمونه آموزشی قابل حذف نیست.');return}
-  if(!confirm('این آگهی از نشست فعلی حذف شود؟'))return;
-  const previous={listings,favorites:new Set(favorites),compare:new Set(compare)};
-  listings=listings.filter(x=>x.id!==id);favorites.delete(id);compare.delete(id);
-  if(!saveListings()){listings=previous.listings;favorites=previous.favorites;compare=previous.compare;return}
-  closeModal('detailModal');renderListings();toast('آگهی از نشست حذف شد.');
+  if(!confirm('این آگهی حذف شود؟'))return;
+  if(!currentUser){toast('برای حذف آگهی ابتدا وارد حساب کاربری شوید.');return}
+  supabaseClient.from('vehicle_listings').delete().eq('id',id).then(({error})=>{
+    if(error){toast('حذف آگهی ناموفق بود: '+error.message);return}
+    listings=listings.filter(x=>x.id!==id);favorites.delete(id);compare.delete(id);
+    closeModal('detailModal');renderListings();toast('آگهی حذف شد.');
+  });
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){['authModal','listingModal','detailModal','trustRequestModal','dealOfferModal'].forEach(id=>closeModal(id));closeNav()}
 });
-renderListings();
+loadCloudListings();
 attachTrustRequestActions();
 renderTrustRequests();
 attachDealActions();

@@ -318,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 30" fill="none"><path d="M5 20h3l3-8c.8-2 2-3 4-3h11c2 0 3.4 1 4.5 3l4 8h2v5h-4a4 4 0 0 1-8 0H16a4 4 0 0 1-8 0H5v-5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 13h14l3 6H11l2-6Z" fill="white" opacity=".75"/></svg></span>E-commerce Pro</a>
-<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">کاتالوگ و بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">پنل فروشندگان</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#about" onclick="closeNav()">درباره</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
+<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">کاتالوگ و بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">مدیریت آگهی‌های من</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#about" onclick="closeNav()">درباره</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
 <div class="nav-actions"><button class="btn btn-ghost auth-nav-btn" id="authNavButton" type="button" onclick="openAuth()">ورود / ثبت‌نام</button><button class="btn btn-ghost auth-nav-btn" id="adminNavButton" type="button" onclick="openAdminPanel()" hidden>مدیریت</button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
 </div></header>
 <main>
@@ -355,16 +355,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div id="listingArea"></div>
 <div class="notice"><span>ⓘ</span><div><b>تفکیک آگهی نمونه از آگهی واقعی:</b> موارد دارای برچسب «نمونه آموزشی» فقط برای نمایش امکانات کاتالوگ‌اند؛ قیمت و مشخصات آن‌ها فرضی است و امکان تماس، پیشنهاد خرید یا معامله ندارند. آگهی‌های ثبت‌شده کاربران نیز تا زمان اتصال پایگاه داده فقط در همین نشست مرورگر ذخیره می‌شوند.</div></div>
 </div></section>
-<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌هایی که خودت در همین نشست ثبت کرده‌ای؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در نشست فعلی است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SELLER WORKSPACE</div><h2>پنل فروشندگان</h2><div class="section-sub">نمای کلی آگهی‌ها و فروشندگان ثبت‌شده در همین نشست مرورگر؛ این پنل حساب کاربری یا پنل عمومی نیست.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-stats" id="sellerStats"></div>
-<div class="seller-dashboard">
-  <div class="seller-directory-head"><h3>مدیریت آگهی‌های این نشست</h3><span class="section-sub">وضعیت، بازدیدهای محلی و میان‌برهای مدیریت</span></div>
-  <div class="seller-dashboard-summary" id="sellerDashboardSummary"></div>
-  <div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div>
-  <div class="notice seller-dashboard-note">تمام شاخص‌های این پنل، از جمله بازشدن جزئیات و نسبت ذخیره به بازشدن، فقط از تعاملات همین زبانه مرورگر محاسبه می‌شوند؛ این اعداد آمار بازدید واقعی کاربران، نرخ تبدیل بازار یا عملکرد عمومی سایت نیستند. آگهی‌ها نیز عمومی منتشر نمی‌شوند.</div>
-</div><div class="seller-directory-head"><h3>ارزیابی اطلاعات فروشندگان</h3><span class="section-sub">مقایسه شفافیت اطلاعات ثبت‌شده، نه اعتبارسنجی هویت یا خوش‌حسابی.</span></div>
-<div class="seller-assessment-filters"><input id="sellerAssessmentSearch" type="search" placeholder="جست‌وجوی نام فروشنده یا نمایشگاه" aria-label="جست‌وجوی فروشنده" oninput="renderSellerAssessment()"><select id="sellerAssessmentType" aria-label="فیلتر نوع فروشنده" onchange="renderSellerAssessment()"><option value="">همه فروشندگان</option><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div>
-<div id="sellerAssessmentList" class="seller-assessment-list" aria-live="polite"></div>
-<div class="seller-directory-head"><h3>فروشندگان این نشست</h3><span class="section-sub">برای دیدن آگهی‌های یک فروشنده انتخابش کن.</span></div><div class="seller-directory" id="sellerDirectory"></div></div></section>
+<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌هایی که خودت در همین نشست ثبت کرده‌ای؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در نشست فعلی است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">MY LISTINGS</div><h2>مدیریت آگهی‌های من</h2><div class="section-sub">آگهی‌های ثبت‌شده با حساب کاربری خودت را ببین، ویرایش یا حذف کن و وضعیت بررسی هرکدام را پیگیری کن.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-dashboard"><div class="seller-dashboard-summary" id="sellerDashboardSummary"></div><div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div></div></div></section>
 <section class="section" id="benefits"><div class="wrap"><div class="section-head"><div><div class="section-kicker">BUILT FOR BETTER CHOICES</div><h2>ابزارهایی برای انتخاب دقیق‌تر</h2><div class="section-sub">امکاناتی که همین حالا در نسخه فعلی و بدون نیاز به حساب کاربری قابل استفاده‌اند.</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">⌕</div><h3>فیلتر قیمت و جست‌وجو</h3><p>آگهی‌های ثبت‌شده خودت را بر اساس نام خودرو و محدوده قیمت مرتب و محدود کن.</p></div>
 <div class="feature"><div class="feature-icon">▤</div><h3>جزئیات قابل بررسی</h3><p>سال ساخت، کارکرد، شهر، رنگ، گیربکس و توضیحات هر خودرو را یک‌جا ببین.</p></div>
@@ -772,7 +763,7 @@ async function uploadListingPhotos(listingId, photoSources){
 function mapCloudListing(row){
   const photos=(row.listing_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(photo=>supabaseClient.storage.from('vehicle-photos').getPublicUrl(photo.storage_path).data.publicUrl);
   return {
-    id:row.id,brand:row.brand,model:row.model,year:row.model_year,km:row.mileage_km,
+    id:row.id,ownerId:row.owner_id,brand:row.brand,model:row.model,year:row.model_year,km:row.mileage_km,
     price:Number(row.price_irr)/10,city:row.city||'',color:row.color||'',gear:row.gear_type||row.transmission||'',
     sellerType:row.seller_type||'private',sellerName:row.seller_name||'فروشنده ثبت‌شده',sellerPhone:row.seller_phone||'',
     description:row.description||'',photos,created:new Date(row.created_at).getTime(),
@@ -923,47 +914,35 @@ function recordLocalView(id){
   try{sessionStorage.setItem('epro_local_detail_views_v1',JSON.stringify(views))}catch{}
 }
 function renderSellerDashboard(){
-  const managedListings=listings.filter(x=>!x.isSample);
   const summary=document.getElementById('sellerDashboardSummary');
   const area=document.getElementById('sellerDashboardList');
   if(!summary||!area)return;
-  const views=readLocalViews();
-  const totalViews=managedListings.reduce((sum,x)=>sum+(Number(views[x.id])||0),0);
-  const saved=managedListings.filter(x=>favorites.has(x.id)).length;
-  const avg=managedListings.length?managedListings.reduce((sum,x)=>sum+(Number(x.price)||0),0)/managedListings.length:0;
-  const mostViewed=managedListings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0))[0];
-  const mostSaved=managedListings.find(x=>favorites.has(x.id));
-  summary.innerHTML='<div class="seller-stat">بازشدن جزئیات در این نشست<b>'+new Intl.NumberFormat('fa-IR').format(totalViews)+'</b></div>'+
-    '<div class="seller-stat">آگهی‌های ذخیره‌شده<b>'+new Intl.NumberFormat('fa-IR').format(saved)+'</b></div>'+
-    '<div class="seller-stat">میانگین قیمت آگهی‌ها<b>'+(managedListings.length?money(avg):'—')+'</b></div>'+
-    '<div class="seller-stat">بیشترین بازشدن جزئیات<b>'+(mostViewed&&(Number(views[mostViewed.id])||0)>0?esc(mostViewed.brand+' '+mostViewed.model)+' · '+new Intl.NumberFormat('fa-IR').format(Number(views[mostViewed.id])||0):'—')+'</b></div>'+
-    '<div class="seller-stat">آگهی ذخیره‌شده<b>'+(mostSaved?esc(mostSaved.brand+' '+mostSaved.model):'—')+'</b></div>';
-  if(!managedListings.length){
-    area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای مدیریت وجود ندارد</h3><p>پس از ثبت آگهی، تحلیل عملکرد و ابزارهای مدیریتی آن در این بخش ظاهر می‌شوند.</p><button type="button" class="btn btn-primary" onclick="openListing()">＋ ثبت اولین آگهی</button></div>';
+  if(!currentUser){
+    summary.innerHTML='';
+    area.innerHTML='<div class="empty"><h3>برای مدیریت آگهی‌ها وارد حساب کاربری شو</h3><p>بعد از ورود، فقط آگهی‌هایی را می‌بینی که با همین حساب ثبت کرده‌ای.</p><button type="button" class="btn btn-primary" onclick="openAuth()">ورود / ثبت‌نام</button></div>';
     return;
   }
-  const maxViews=Math.max(0,...managedListings.map(x=>Number(views[x.id])||0));
-  area.innerHTML=managedListings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0)||(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>{
-    const count=Number(views[x.id])||0;
-    const isSaved=favorites.has(x.id);
-    const interest=count?Math.round((isSaved?1:0)/count*100):null;
-    const audit=listingQualityReport(x);
-    const tips=[];
-    if(!x.photos||!x.photos.length)tips.push('افزودن تصویر باکیفیت');
-    if(String(x.description||'').trim().length<40)tips.push('تکمیل توضیحات خودرو');
-    if(!x.sellerPhone)tips.push('ثبت شماره تماس قابل دسترس');
-    if(audit.score<85)tips.push('تکمیل '+audit.missing.slice(0,2).map(v=>v.label).join(' و '));
-    if(count>0&&!isSaved)tips.push('بازبینی عکس اول، قیمت و عنوان؛ جزئیات دیده شده اما ذخیره‌ای ثبت نشده');
-    if(count===0)tips.push('برای سنجش واکنش، آگهی را با افراد موردنظر به اشتراک بگذار');
-    if(!tips.length)tips.push('اطلاعات پایه کامل است؛ جزئیات و قیمت را دوره‌ای بازبینی کن');
-    const performance=maxViews>0&&count===maxViews?'بیشترین بازشدن جزئیات':count>0?'دارای بازشدن جزئیات':'هنوز بازشدنی ثبت نشده';
-    return '<article class="seller-dashboard-item seller-performance-item">'+
+  const managedListings=listings.filter(x=>!x.isSample&&x.ownerId===currentUser.id);
+  const counts={approved:0,pending:0,rejected:0};
+  managedListings.forEach(x=>{if(Object.prototype.hasOwnProperty.call(counts,x.cloudStatus))counts[x.cloudStatus]++});
+  summary.innerHTML='<div class="seller-stat">همه آگهی‌های من<b>'+new Intl.NumberFormat('fa-IR').format(managedListings.length)+'</b></div>'+
+    '<div class="seller-stat">منتشرشده<b>'+new Intl.NumberFormat('fa-IR').format(counts.approved)+'</b></div>'+
+    '<div class="seller-stat">در انتظار بررسی<b>'+new Intl.NumberFormat('fa-IR').format(counts.pending)+'</b></div>'+
+    '<div class="seller-stat">ردشده<b>'+new Intl.NumberFormat('fa-IR').format(counts.rejected)+'</b></div>';
+  if(!managedListings.length){
+    area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای با این حساب ثبت نکرده‌ای</h3><p>با ثبت اولین آگهی، آن را همین‌جا مدیریت می‌کنی. آگهی پس از ثبت برای بررسی مدیر ارسال می‌شود.</p><button type="button" class="btn btn-primary" onclick="openListing()">＋ ثبت اولین آگهی</button></div>';
+    return;
+  }
+  const statusLabel={approved:'منتشرشده',pending:'در انتظار تأیید',rejected:'ردشده'};
+  const statusClass={approved:'approved',pending:'pending',rejected:'rejected'};
+  area.innerHTML=managedListings.slice().sort((a,b)=>(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>{
+    const status=x.cloudStatus||'pending';
+    return '<article class="seller-dashboard-item">'+
       '<div class="seller-dashboard-car">'+
         (x.photos&&x.photos[0]?'<img src="'+x.photos[0]+'" alt="تصویر '+esc(x.brand)+' '+esc(x.model)+'">':'<div class="seller-dashboard-no-photo">بدون تصویر</div>')+
         '<div><b>'+esc(x.brand)+' '+esc(x.model)+'</b><span>'+esc(x.year)+' · '+new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر · '+esc(x.city||'شهر نامشخص')+'</span><strong>'+money(x.price)+'</strong></div>'+
       '</div>'+
-      '<div class="seller-dashboard-meta"><span class="seller-local-status">● فعال در نشست فعلی</span><span>بازشدن جزئیات: '+new Intl.NumberFormat('fa-IR').format(count)+'</span><span>ذخیره در علاقه‌مندی: '+(isSaved?'بله':'خیر')+'</span><span>نسبت ذخیره به بازشدن: '+(interest===null?'قابل محاسبه نیست':new Intl.NumberFormat('fa-IR').format(interest)+'٪')+'</span><span>امتیاز تکمیل اطلاعات: '+new Intl.NumberFormat('fa-IR').format(audit.score)+' از ۱۰۰</span><span class="seller-performance-rank">'+performance+'</span></div>'+
-      '<div class="seller-performance-tips"><b>پیشنهادهای بهبود</b><ul>'+tips.slice(0,3).map(tip=>'<li>'+esc(tip)+'</li>').join('')+'</ul></div>'+
+      '<div class="seller-dashboard-meta"><span class="seller-local-status">'+(statusLabel[status]||'در انتظار بررسی')+'</span><span>نام فروشنده: '+esc(x.sellerName||'ثبت نشده')+'</span><span>شماره تماس: '+(x.sellerPhone?'ثبت شده':'ثبت نشده')+'</span></div>'+
       '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\''+esc(x.id)+'\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\''+esc(x.id)+'\')">ویرایش</button><button type="button" class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف</button></div>'+
     '</article>';
   }).join('');
@@ -1011,20 +990,7 @@ function renderSellerAssessment(){
       '<div class="seller-dashboard-actions"><button class="btn btn-ghost" type="button" onclick="filterSeller(\''+encodeURIComponent(key)+'\')">مشاهده آگهی‌های این فروشنده</button></div></article>';
   }).join('');
 }
-function renderSellerPanel(){
-  const managedListings=listings.filter(x=>!x.isSample);
-  const stats=document.getElementById('sellerStats'),directory=document.getElementById('sellerDirectory');
-  if(!stats||!directory)return;
-  renderSellerDashboard();
-  renderSellerAssessment();
-  const dealers=managedListings.filter(x=>x.sellerType==='dealer').length;
-  const privateCount=managedListings.length-dealers;
-  const sellers=new Map();
-  managedListings.forEach(x=>{const name=(x.sellerName||'فروشنده بدون نام').trim();const key=(x.sellerType||'private')+'|'+name.toLocaleLowerCase('fa');const entry=sellers.get(key)||{name,type:x.sellerType||'private',count:0};entry.count++;sellers.set(key,entry)});
-  stats.innerHTML='<div class="seller-stat">کل آگهی‌های این نشست<b>'+new Intl.NumberFormat('fa-IR').format(managedListings.length)+'</b></div><div class="seller-stat">آگهی فروشندگان شخصی<b>'+new Intl.NumberFormat('fa-IR').format(privateCount)+'</b></div><div class="seller-stat">آگهی نمایشگاه‌داران<b>'+new Intl.NumberFormat('fa-IR').format(dealers)+'</b></div>';
-  if(!sellers.size){directory.innerHTML='<div class="empty"><h3>هنوز فروشنده‌ای ثبت نشده است</h3><p>با ثبت اولین آگهی، اطلاعات فروشنده در این بخش نمایش داده می‌شود.</p></div>';return}
-  directory.innerHTML=[...sellers.entries()].map(([key,x])=>'<button class="seller-entry" type="button" onclick="filterSeller(\''+encodeURIComponent(key)+'\')"><span class="seller-type">'+(x.type==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+'</span><b>'+esc(x.name)+'</b><span class="section-sub">'+new Intl.NumberFormat('fa-IR').format(x.count)+' آگهی در این نشست</span></button>').join('');
-}
+function renderSellerPanel(){renderSellerDashboard();}
 function filterSeller(encoded){const key=decodeURIComponent(encoded);const [type,name]=key.split('|');const match=listings.find(x=>(x.sellerType||'private')===type&&(x.sellerName||'فروشنده بدون نام').trim().toLocaleLowerCase('fa')===name);if(!match)return;document.getElementById('q').value=match.sellerName||'';renderListings();document.getElementById('market').scrollIntoView({behavior:'smooth'});}
 function clearMarketFilters(){
   ['q','minPrice','maxPrice','filterYearMin','filterYearMax','filterKmMax','filterCity'].forEach(id=>document.getElementById(id).value='');

@@ -774,7 +774,7 @@ function mapCloudListing(row){
   return {
     id:row.id,brand:row.brand,model:row.model,year:row.model_year,km:row.mileage_km,
     price:Number(row.price_irr)/10,city:row.city||'',color:row.color||'',gear:row.gear_type||row.transmission||'',
-    sellerType:'private',sellerName:'فروشنده ثبت‌شده',sellerPhone:'',
+    sellerType:row.seller_type||'private',sellerName:row.seller_name||'فروشنده ثبت‌شده',sellerPhone:row.seller_phone||'',
     description:row.description||'',photos,created:new Date(row.created_at).getTime(),
     updated:new Date(row.updated_at).getTime(),cloudStatus:row.status
   };
@@ -801,6 +801,7 @@ async function persistCloudListing(item, old){
     brand:item.brand,model:item.model,model_year:item.year,mileage_km:item.km,
     condition:item.km<1000?'new':'used',price_irr:Math.round(item.price*10),
     city:item.city,color:item.color||null,transmission:item.gear||null,gear_type:item.gear||null,
+    seller_type:item.sellerType||'private',seller_name:item.sellerName||null,seller_phone:item.sellerPhone||null,
     status:'pending',is_sample:false
   };
   const write=old

@@ -790,8 +790,8 @@ document.getElementById('listingForm').addEventListener('submit',async e=>{
   const val=id=>document.getElementById(id).value;
   const old=editingId?listings.find(x=>x.id===editingId):null;
   const year=Number(val('year')),km=Number(val('km')),price=Number(val('price'));
-  const phone=val('sellerPhone').trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\\s()-]/g,'');
-  if(phone&&!/^\\+?[0-9]{8,15}$/.test(phone)){toast('شماره تماس فروشنده معتبر نیست.');return}
+  const phone=val('sellerPhone').trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'');
+  if(phone&&!/^\+?[0-9]{8,15}$/.test(phone)){toast('شماره تماس فروشنده معتبر نیست.');return}
   if(!val('brand').trim()||!val('model').trim()||!Number.isInteger(year)||year<1300||year>1500||!Number.isInteger(km)||km<0||!Number.isFinite(price)||!Number.isInteger(price)||price<1||!val('city').trim()){
     toast('برند، مدل، سال، کارکرد، شهر و قیمت را با مقدار معتبر وارد کنید.');return;
   }

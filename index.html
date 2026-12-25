@@ -283,12 +283,29 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .sample-action-note{display:block;flex:1 1 100%;padding:11px 13px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px}
 :root[data-theme="dark"] .sample-badge,:root[data-theme="dark"] .sample-detail-banner{background:#493514;color:#ffdc91;border-color:#805d23}
 @media(max-width:620px){.sample-badge{font-size:10px}.sample-detail-banner{font-size:12px}}
+
+.about-section{background:var(--soft)}
+.about-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:stretch}
+.about-copy,.university-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.about-eyebrow{display:inline-flex;padding:6px 11px;border-radius:30px;background:#ed343e14;color:var(--red2);font-size:11px;font-weight:800}
+.about-copy h3{font-size:21px;margin:16px 0 10px}
+.about-copy p{font-size:13px;color:var(--muted);line-height:2.2;margin:10px 0}
+.about-team{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.about-team li{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:13px}
+.about-person-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#ed343e18;color:var(--red2);font-weight:900}
+.university-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:330px;background:linear-gradient(145deg,var(--panel),var(--panel2))}
+.university-logo{width:min(100%,300px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.university-logo svg{width:145px;height:145px}
+.university-logo strong{font-size:25px;color:var(--text);font-weight:900}
+.university-logo span{font-family:Arial,sans-serif;font-size:21px;font-weight:700;color:#173f70;direction:ltr}
+.university-caption{font-size:11px;color:var(--muted);margin-top:22px}
+@media(max-width:700px){.about-layout{grid-template-columns:1fr}.about-copy,.university-card{padding:20px}.university-card{min-height:280px}.university-logo svg{width:125px;height:125px}.university-logo strong{font-size:22px}.university-logo span{font-size:18px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 30" fill="none"><path d="M5 20h3l3-8c.8-2 2-3 4-3h11c2 0 3.4 1 4.5 3l4 8h2v5h-4a4 4 0 0 1-8 0H16a4 4 0 0 1-8 0H5v-5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 13h14l3 6H11l2-6Z" fill="white" opacity=".75"/></svg></span>E-commerce Pro</a>
-<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">کاتالوگ و بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">پنل فروشندگان</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
+<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">کاتالوگ و بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">پنل فروشندگان</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#about" onclick="closeNav()">درباره</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
 <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
 </div></header>
 <main>
@@ -355,6 +372,39 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 </div><div class="notice"><b>توجه:</b> درخواست کارشناسی و گزارش تخلف در این نسخه فقط به‌صورت محلی و موقت در مرورگر نگهداری می‌شوند؛ هیچ مرکز کارشناسی یا تیم پشتیبانی آن‌ها را دریافت نمی‌کند.</div><div id="localTrustRequests" class="local-requests"></div></div></section>
 <section class="section" id="dealTracker"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL DEAL WORKSPACE</div><h2>پیشنهادها و روند توافق</h2><div class="section-sub">مدیریت پیشنهادهای خرید ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>محدودیت نسخه فعلی:</b> پیشنهادها فقط در همین زبانه ذخیره می‌شوند؛ برای فروشنده ارسال نمی‌شوند و هیچ پرداخت، رزرو، قرارداد یا انتقال سندی انجام نمی‌شود.</div><div id="localDealTracker" class="local-deal-tracker"></div></div></section>
 </main>
+<section class="section about-section" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="section-head"><div><span class="section-kicker">ABOUT US</span><h2 id="aboutTitle">درباره E-commerce Pro</h2><p class="section-sub">معرفی پروژه و تیم سازنده</p></div></div>
+    <div class="about-layout">
+      <div class="about-copy">
+        <span class="about-eyebrow">پروژه دانشگاهی · تجارت الکترونیک</span>
+        <h3>بازاری هوشمندتر برای خریدوفروش خودرو</h3>
+        <p>وب‌سایت E-commerce Pro با هدف ارائه تجربه‌ای ساده‌تر و منظم‌تر برای جست‌وجو، مقایسه و معرفی خودروها طراحی و توسعه داده شده است. این پروژه در چارچوب فعالیت‌های آموزشی درس تجارت الکترونیک شکل گرفته و تلاش می‌کند مفاهیم این حوزه را در قالب یک پلتفرم کاربردی به نمایش بگذارد.</p>
+        <p>ایده‌پردازی، طراحی و توسعه این وب‌سایت توسط اعضای تیم زیر انجام شده است:</p>
+        <ul class="about-team">
+          <li><span class="about-person-icon">۱</span><b>امیر رضا صادقی ترشیزی</b></li>
+          <li><span class="about-person-icon">۲</span><b>حسین فیروززاده</b></li>
+          <li><span class="about-person-icon">۳</span><b>سید عرفان هاشمی</b></li>
+        </ul>
+      </div>
+      <div class="university-card">
+        <div class="university-logo" role="img" aria-label="نشان دانشگاه بجنورد">
+          <svg viewBox="0 0 220 210" aria-hidden="true" focusable="false">
+            <g fill="#073b68">
+              <path d="M47 8 L70 0 L70 137 L27 178 L0 154 L42 119 L42 13 Z"/>
+              <path d="M173 8 L150 0 L150 137 L193 178 L220 154 L178 119 L178 13 Z"/>
+              <path d="M79 61 L101 81 L101 194 L79 171 Z"/>
+              <path d="M141 61 L119 81 L119 194 L141 171 Z"/>
+            </g>
+          </svg>
+          <strong>دانشگاه بجنورد</strong>
+          <span>University of Bojnord</span>
+        </div>
+        <div class="university-caption">با افتخار، در مسیر یادگیری و تجربه‌آفرینی</div>
+      </div>
+    </div>
+  </div>
+</section>
 <footer><div class="wrap footer-inner"><span>© E-commerce Pro — تجربه‌ای نو در بازار خودرو</span><span>نسخه نمایشی تعاملی · بدون پایگاه داده</span></div></footer>
 <div class="modal-backdrop" id="listingModal" onclick="if(event.target===this)closeModal('listingModal')"><div class="modal"><div class="modal-head"><h3>ثبت آگهی خودرو</h3><button class="close" onclick="closeModal('listingModal')">×</button></div>
 <form id="listingForm">

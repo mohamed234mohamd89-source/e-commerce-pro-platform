@@ -1,3 +1,4 @@
+-- IMPORTANT: if you ever re-run this file, run every file in supabase/migrations again afterwards, in name order.
 -- E-commerce Pro: Supabase initial schema
 -- Apply this file in Supabase SQL Editor. Never expose a service_role key in browser code.
 

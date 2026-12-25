@@ -7,7 +7,7 @@
 <title>E-commerce Pro | بازار هوشمند خودرو</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
-:root{color-scheme:dark;--bg:#101114;--panel:#181a20;--panel2:#20232b;--line:#2c303a;--muted:#9ca3af;--text:#f4f5f7;--red:#ed343e;--red2:#ff5962;--green:#44c58a;--radius:18px;--shadow:0 18px 55px #0008;--surface:#111318;--surface-text:#fff;--header:#101114ef;--hero-bg:linear-gradient(180deg,#15171c,#101114);--soft:#ffffff0b;--soft-hover:#ffffff15;--border-soft:#ffffff12}
+.view-off{display:none!important}.navlinks a.active{color:var(--red2)!important;font-weight:800}main{min-height:60vh}section{scroll-margin-top:80px}:root{color-scheme:dark;--bg:#101114;--panel:#181a20;--panel2:#20232b;--line:#2c303a;--muted:#9ca3af;--text:#f4f5f7;--red:#ed343e;--red2:#ff5962;--green:#44c58a;--radius:18px;--shadow:0 18px 55px #0008;--surface:#111318;--surface-text:#fff;--header:#101114ef;--hero-bg:linear-gradient(180deg,#15171c,#101114);--soft:#ffffff0b;--soft-hover:#ffffff15;--border-soft:#ffffff12}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--panel2:#eef1f5;--line:#dce1e8;--muted:#687386;--text:#202633;--shadow:0 16px 42px #25334a14;--surface:#f7f8fa;--surface-text:#263041;--header:#ffffffed;--hero-bg:radial-gradient(ellipse at 12% 20%,#ed343e12,transparent 34%),linear-gradient(180deg,#fff,#f4f6f9);--soft:#2026330a;--soft-hover:#20263312;--border-soft:#20263312}
 :root[data-theme="light"] body{background:var(--bg);color:var(--text)}
 :root[data-theme="light"] header{border-color:var(--line);background:var(--header)}
@@ -313,7 +313,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .university-logo span{font-family:Arial,sans-serif;font-size:21px;font-weight:700;color:#173f70;direction:ltr}
 .university-caption{font-size:11px;color:var(--muted);margin-top:22px}
 @media(max-width:700px){.about-layout{grid-template-columns:1fr}.about-copy,.university-card{padding:20px}.university-card{min-height:280px}.university-logo svg{width:125px;height:125px}.university-logo strong{font-size:22px}.university-logo span{font-size:18px}}
-.auth-nav-btn{white-space:nowrap}.auth-modal{max-width:460px}.auth-tabs{display:flex;gap:8px;margin:0 0 20px}.auth-tab{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px;border-radius:12px;font:inherit;cursor:pointer}.auth-tab.active{background:var(--red);border-color:var(--red);color:#fff}.auth-modal .field{margin:14px 0}.auth-help,.auth-privacy,.auth-account-copy{font-size:13px;color:var(--muted);line-height:1.9}.auth-privacy{margin-top:16px}.auth-error{font-size:13px;color:var(--red);min-height:1.5em}.auth-submit{width:100%;margin-top:8px}.auth-account-email{font-weight:700;direction:ltr;text-align:center;overflow-wrap:anywhere;padding:12px;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px}@media(max-width:560px){.auth-nav-btn{padding:9px 10px;font-size:12px}.nav-actions{gap:7px}}</style>
+.auth-nav-btn{white-space:nowrap}.auth-modal{max-width:460px}.auth-tabs{display:flex;gap:8px;margin:0 0 20px}.auth-tab{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px;border-radius:12px;font:inherit;cursor:pointer}.auth-tab.active{background:var(--red);border-color:var(--red);color:#fff}.auth-modal .field{margin:14px 0}.auth-help,.auth-privacy,.auth-account-copy{font-size:13px;color:var(--muted);line-height:1.9}.auth-privacy{margin-top:16px}.auth-error{font-size:13px;color:var(--red);min-height:1.5em}.auth-submit{width:100%;margin-top:8px}.auth-account-email{font-weight:700;direction:ltr;text-align:center;overflow-wrap:anywhere;padding:12px;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px}@media(max-width:560px){.auth-nav-btn{padding:9px 10px;font-size:12px}.nav-actions{gap:7px}}@media(max-width:520px){.brand,.nav-actions .btn{white-space:nowrap}.brand{font-size:13px;gap:5px}.brand-mark{width:28px;height:28px;border-radius:9px}.brand-mark svg{width:19px}.nav{gap:8px}.nav-actions{gap:5px}.nav-actions .btn,.nav-actions .auth-nav-btn{padding:8px 7px;font-size:11px}.theme-toggle,.menu-btn{width:34px}}
+@media(max-width:370px){.brand-mark{display:none}}
+</style>
 <style>
 .admin-panel{padding:34px 0 52px;background:var(--surface)}
 .admin-panel[hidden]{display:none!important}
@@ -331,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 30" fill="none"><path d="M5 20h3l3-8c.8-2 2-3 4-3h11c2 0 3.4 1 4.5 3l4 8h2v5h-4a4 4 0 0 1-8 0H16a4 4 0 0 1-8 0H5v-5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 13h14l3 6H11l2-6Z" fill="white" opacity=".75"/></svg></span>E-commerce Pro</a>
-<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">کاتالوگ و بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">مدیریت آگهی‌های من</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#about" onclick="closeNav()">درباره</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
+<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">بازار خودرو</a><a href="#buyerMatch" onclick="closeNav()">انتخاب و قیمت</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی</a><a href="#sellerPanel" onclick="closeNav()">پنل من</a><a href="#about" onclick="closeNav()">درباره</a></nav>
 <div class="nav-actions"><button class="btn btn-ghost auth-nav-btn" id="authNavButton" type="button" onclick="openAuth()">ورود / ثبت‌نام</button><button class="btn btn-ghost auth-nav-btn" id="adminNavButton" type="button" onclick="openAdminPanel()" hidden>مدیریت</button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
 </div></header>
 <main>
@@ -339,7 +341,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="hero-grid"><div><div class="eyebrow"><span class="dot"></span> بازار هوشمند خرید و فروش خودرو</div>
 <h1>خودروی رویایی‌ات را<br><span>هوشمندانه</span> انتخاب کن</h1>
 <p class="hero-copy">جست‌وجو، مقایسه و ثبت آگهی خودرو در یک تجربه ساده و حرفه‌ای. مشخصات را بررسی کن و با دید بازتری برای انتخاب خودروی بعدی تصمیم بگیر.</p>
-<div class="hero-buttons"><button class="btn btn-primary" onclick="document.querySelector('#market').scrollIntoView({behavior:'smooth'})">مشاهده آگهی‌ها <span>←</span></button></div>
+<div class="hero-buttons"><button class="btn btn-primary" onclick="goTo('market')">مشاهده آگهی‌ها <span>←</span></button></div>
 </div>
 <div class="hero-visual"><span class="visual-index">E-P / AUTOMOTIVE</span>
 <img class="hero-photo" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt="نمای یک خودروی اسپرت در فضای شهری" loading="eager" referrerpolicy="no-referrer">
@@ -348,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="field"><label>جست‌وجوی خودرو</label><input id="q" placeholder="نام برند، مدل، فروشنده یا توضیحات..." oninput="renderListings()"></div>
 <div class="field"><label>حداقل قیمت (تومان)</label><input id="minPrice" type="number" min="0" placeholder="بدون محدودیت" oninput="renderListings()"></div>
 <div class="field"><label>حداکثر قیمت (تومان)</label><input id="maxPrice" type="number" min="0" placeholder="بدون محدودیت" oninput="renderListings()"></div>
-<button class="btn btn-primary" onclick="document.querySelector('#market').scrollIntoView({behavior:'smooth'})">جست‌وجو</button>
+<button class="btn btn-primary" onclick="goTo('market')">جست‌وجو</button>
 </div></div></section>
 <section class="section" id="buyerMatch"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SMART BUYER MATCH</div><h2>پیدا کردن خودروی مناسب من</h2><div class="section-sub">بودجه و اولویت‌هایت را مشخص کن تا آگهی‌های موجود در سایت رتبه‌بندی شوند.</div></div></div><div class="feature"><div class="form-grid"><div class="field"><label for="buyerBudget">حداکثر بودجه (تومان) *</label><input id="buyerBudget" type="number" min="1" placeholder="مثلاً ۸۰۰۰۰۰۰۰۰"></div><div class="field"><label for="buyerMinYear">حداقل سال ساخت</label><input id="buyerMinYear" type="number" min="1300" max="1500" placeholder="بدون محدودیت"></div><div class="field"><label for="buyerMaxKm">حداکثر کارکرد (کیلومتر)</label><input id="buyerMaxKm" type="number" min="0" placeholder="بدون محدودیت"></div><div class="field"><label for="buyerGear">نوع گیربکس</label><select id="buyerGear"><option value="">فرقی ندارد</option><option value="دستی">دستی</option><option value="اتوماتیک">اتوماتیک</option></select></div><div class="field"><label for="buyerSeller">نوع فروشنده</label><select id="buyerSeller"><option value="">همه فروشندگان</option><option value="private">فروشنده شخصی</option><option value="dealer">نمایشگاه‌دار</option></select></div><div class="field"><label for="buyerPriority">اولویت رتبه‌بندی</label><select id="buyerPriority"><option value="balanced">تعادل قیمت، سال و کارکرد</option><option value="price">قیمت پایین‌تر</option><option value="year">سال ساخت جدیدتر</option><option value="km">کارکرد کمتر</option></select></div></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="findBuyerMatches()">پیدا کردن گزینه‌های مناسب</button><button type="button" class="btn btn-ghost" onclick="resetBuyerMatch()">پاک کردن فیلترها</button></div><div id="buyerMatchResults" aria-live="polite" class="buyer-results">برای شروع، بودجه را وارد کن. نتایج فقط از آگهی‌های ثبت‌شده در سایت انتخاب می‌شوند.</div></div><div class="notice"><b>شفافیت:</b> این ابزار فقط آگهی‌ها را بر اساس معیارهای واردشده مرتب می‌کند؛ بررسی سلامت فنی، اعتبار فروشنده و قیمت واقعی بازار را تضمین نمی‌کند.</div></div></section><section class="section" id="market"><div class="wrap">
 <div class="section-head"><div><div class="section-kicker">MARKETPLACE</div><h2>آگهی‌های خودرو</h2><div class="section-sub">کاتالوگ نمونه از محصولات ایران‌خودرو، سایپا، بهمن موتور و کرمان موتور در کنار آگهی‌های ثبت‌شده شما.</div></div><div class="listing-tools"><select id="viewFilter" onchange="renderListings()" aria-label="فیلتر نمایش"><option value="all">همه آگهی‌ها</option><option value="favorites">علاقه‌مندی‌ها</option></select><select id="sort" onchange="renderListings()" aria-label="مرتب‌سازی"><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select><button class="btn btn-ghost" id="compareButton" onclick="showCompare()" disabled>مقایسه (۰)</button></div></div>
@@ -369,24 +371,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="notice"><span>ⓘ</span><div><b>تفکیک آگهی نمونه از آگهی واقعی:</b> موارد دارای برچسب «نمونه آموزشی» فقط برای نمایش امکانات کاتالوگ‌اند؛ قیمت و مشخصات آن‌ها فرضی است و امکان تماس، پیشنهاد خرید یا معامله ندارند. آگهی‌های کاربران در پایگاه داده ذخیره و پس از تأیید مدیر برای همه نمایش داده می‌شوند.</div></div>
 </div></section>
 <section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌های ثبت‌شده در سایت؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در سایت است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">MY LISTINGS</div><h2>مدیریت آگهی‌های من</h2><div class="section-sub">آگهی‌های ثبت‌شده با حساب کاربری خودت را ببین، ویرایش یا حذف کن و وضعیت بررسی هرکدام را پیگیری کن.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-dashboard"><div id="sellerNotifications" aria-live="polite"></div><div class="seller-dashboard-summary" id="sellerDashboardSummary"></div><div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div></div></div></section>
-<section class="section" id="benefits"><div class="wrap"><div class="section-head"><div><div class="section-kicker">BUILT FOR BETTER CHOICES</div><h2>ابزارهایی برای انتخاب دقیق‌تر</h2><div class="section-sub">امکاناتی که همین حالا در نسخه فعلی قابل استفاده‌اند.</div></div></div><div class="feature-grid">
-<div class="feature"><div class="feature-icon">⌕</div><h3>فیلتر قیمت و جست‌وجو</h3><p>آگهی‌های ثبت‌شده خودت را بر اساس نام خودرو و محدوده قیمت مرتب و محدود کن.</p></div>
-<div class="feature"><div class="feature-icon">▤</div><h3>جزئیات قابل بررسی</h3><p>سال ساخت، کارکرد، شهر، رنگ، گیربکس و توضیحات هر خودرو را یک‌جا ببین.</p></div>
-<div class="feature"><div class="feature-icon">◷</div><h3>مشاهده بدون ثبت‌نام</h3><p>دیدن و مقایسه آگهی‌ها آزاد است؛ برای ثبت آگهی، حساب فروشندگی تأییدشده لازم است.</p></div>
-</div></div></section>
 <section class="section" id="how"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SIMPLE EXPERIENCE</div><h2>از جست‌وجو تا انتخاب</h2><div class="section-sub">ابزارهای کاربردی برای بررسی بهتر گزینه‌ها</div></div></div><div class="feature-grid">
-<div class="feature"><div class="feature-icon">⌕</div><h3>جست‌وجوی هدفمند</h3><p>آگهی‌های ثبت‌شده را بر اساس نام خودرو و بازه قیمت پیدا کن.</p></div>
+<div class="feature"><div class="feature-icon">⌕</div><h3>جست‌وجوی هدفمند</h3><p>آگهی‌ها را بر اساس نام خودرو، قیمت و مشخصات پیدا کن.</p></div>
 <div class="feature"><div class="feature-icon">⇄</div><h3>مقایسه خودروها</h3><p>مشخصات خودروهای انتخابی را کنار هم ببین و تفاوت‌ها را بررسی کن.</p></div>
 <div class="feature"><div class="feature-icon">♡</div><h3>علاقه‌مندی‌ها</h3><p>خودروهای مورد توجهت را در همین نشست نشان‌گذاری کن.</p></div>
 </div></div></section>
-<section class="section" id="listingQuality"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LISTING QUALITY REVIEW</div><h2>ارزیابی کیفیت اطلاعات آگهی</h2><div class="section-sub">بررسی میزان کامل‌بودن اطلاعات و نمایش هشدارهای قابل مشاهده در آگهی‌های ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>توضیح مهم:</b> امتیاز این بخش فقط کیفیت و کامل‌بودن اطلاعات واردشده را می‌سنجد؛ نه اصالت خودرو، هویت فروشنده، صحت قیمت یا نبود کلاهبرداری. هیچ آگهی تأیید یا راستی‌آزمایی نمی‌شود.</div><div id="listingQualityDashboard" class="quality-dashboard"></div></div></section>
-<section class="section" id="riskReview"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL LISTING RISK REVIEW</div><h2>بررسی ریسک و هشدار آگهی</h2><div class="section-sub">پیداکردن نشانه‌هایی که پیش از تماس یا معامله ارزش بررسی بیشتر دارند.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این ابزار فقط متن و داده‌های آگهی‌های همین نشست را تحلیل می‌کند. هشدار به معنی اثبات کلاهبرداری نیست و نبود هشدار نیز ایمنی معامله را تضمین نمی‌کند. قیمت‌ها با داده‌های محلی مقایسه می‌شوند، نه قیمت روز بازار.</div><div id="listingRiskDashboard" class="risk-dashboard" aria-live="polite"></div></div></section>
+<section class="section" id="listingQuality"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LISTING QUALITY REVIEW</div><h2>ارزیابی کیفیت اطلاعات آگهی</h2><div class="section-sub">بررسی میزان کامل‌بودن اطلاعات و نمایش هشدارهای قابل مشاهده در آگهی‌های خودت.</div></div></div><div class="notice"><b>توضیح مهم:</b> امتیاز این بخش فقط کیفیت و کامل‌بودن اطلاعات واردشده را می‌سنجد؛ نه اصالت خودرو، هویت فروشنده، صحت قیمت یا نبود کلاهبرداری. هیچ آگهی تأیید یا راستی‌آزمایی نمی‌شود.</div><div id="listingQualityDashboard" class="quality-dashboard"></div></div></section>
+<section class="section" id="riskReview"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL LISTING RISK REVIEW</div><h2>بررسی ریسک و هشدار آگهی</h2><div class="section-sub">پیداکردن نشانه‌هایی که پیش از تماس یا معامله ارزش بررسی بیشتر دارند.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این ابزار فقط متن و داده‌های آگهی‌های خودت را تحلیل می‌کند. هشدار به معنی اثبات کلاهبرداری نیست و نبود هشدار نیز ایمنی معامله را تضمین نمی‌کند. قیمت‌ها با داده‌های محلی مقایسه می‌شوند، نه قیمت روز بازار.</div><div id="listingRiskDashboard" class="risk-dashboard" aria-live="polite"></div></div></section>
 <section class="section" id="inspectionCenter"><div class="wrap"><div class="section-head"><div><div class="section-kicker">VEHICLE INSPECTION WORKSPACE</div><h2>مرکز کارشناسی و ارزیابی خودرو</h2><div class="section-sub">چک‌لیست ساختاریافته برای ثبت نتایج بررسی هر خودرو و آماده‌سازی گزارش شخصی.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این بخش ابزار ثبت نتایج است، نه دستگاه تشخیص یا کارشناسی رسمی. نتیجه‌ها فقط بر اساس بررسی‌هایی است که خودت ثبت می‌کنی؛ هیچ کارشناس یا مرکز بیرونی این اطلاعات را تأیید نکرده است. برای معامله، کارشناسی حضوری توسط متخصص مستقل ضروری است.</div><div id="inspectionCenterBody" class="inspection-center" aria-live="polite"></div></div></section>
-<section class="section" id="trust"><div class="wrap"><div class="section-head"><div><div class="section-kicker">TRUST & TRANSPARENCY</div><h2>اعتماد، با اطلاعات شفاف شروع می‌شود</h2><div class="section-sub">قابلیت‌های زیر در نقشه راه محصول هستند و تا اتصال سرویس واقعی فعال محسوب نمی‌شوند.</div></div></div><div class="feature-grid">
-<div class="feature"><div class="feature-icon">✓</div><h3>گزارش تخلف آگهی</h3><p>می‌توانی گزارش یک آگهی را در همین مرورگر ثبت موقت کنی؛ بررسی و ارسال گزارش به پشتیبانی هنوز متصل نیست.</p></div>
-<div class="feature"><div class="feature-icon">⌖</div><h3>درخواست کارشناسی خودرو</h3><p>می‌توانی جزئیات درخواست کارشناسی را در همین نشست آماده کنی؛ ارسال آن به مرکز کارشناسی هنوز فعال نیست.</p></div>
-<div class="feature"><div class="feature-icon">▣</div><h3>پرداخت امن و پیگیری معامله</h3><p>پرداخت امانی و فرایند معامله فقط پس از اتصال درگاه و سرویس‌های قانونی فعال خواهد شد.</p></div>
-</div><div class="notice"><b>توجه:</b> درخواست کارشناسی و گزارش تخلف در این نسخه فقط به‌صورت محلی و موقت در مرورگر نگهداری می‌شوند؛ هیچ مرکز کارشناسی یا تیم پشتیبانی آن‌ها را دریافت نمی‌کند.</div><div id="localTrustRequests" class="local-requests"></div></div></section>
+<section class="section" id="trust"><div class="wrap"><div class="section-head"><div><div class="section-kicker">TRUST & TRANSPARENCY</div><h2>درخواست‌های کارشناسی و گزارش تخلف</h2></div></div><div class="notice"><b>توجه:</b> این درخواست‌ها فعلاً فقط در همین مرورگر نگهداری می‌شوند و برای کسی ارسال نمی‌شوند.</div><div id="localTrustRequests" class="local-requests"></div></div></section>
 <section class="section" id="dealTracker"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL DEAL WORKSPACE</div><h2>پیشنهادها و روند توافق</h2><div class="section-sub">مدیریت پیشنهادهای خرید ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>محدودیت نسخه فعلی:</b> پیشنهادها فقط در همین زبانه ذخیره می‌شوند؛ برای فروشنده ارسال نمی‌شوند و هیچ پرداخت، رزرو، قرارداد یا انتقال سندی انجام نمی‌شود.</div><div id="localDealTracker" class="local-deal-tracker"></div></div></section>
 <section class="section admin-panel" id="adminPanel" hidden aria-labelledby="adminPanelTitle"><div class="wrap"><div class="admin-panel-head"><div><span class="section-kicker">ADMIN WORKSPACE</span><h2 id="adminPanelTitle">مدیریت و بررسی آگهی‌ها</h2><p class="section-sub">آگهی‌های در انتظار بررسی؛ فقط مدیران مجاز به تأیید یا رد هستند.</p></div><button class="btn btn-ghost" type="button" onclick="Promise.all([loadAdminPendingListings(),loadPendingSellerRequests()])">بازخوانی فهرست</button></div><h3>درخواست‌های حساب فروشندگی</h3><div id="pendingSellerSummary" class="section-sub" aria-live="polite"></div><div id="pendingSellerList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت درخواست‌ها، فهرست را بازخوانی کن.</div></div><h3>آگهی‌های در انتظار بررسی</h3><div id="adminPendingSummary" class="section-sub" aria-live="polite"></div><div id="adminPendingList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت آگهی‌ها، فهرست را بازخوانی کن.</div></div></div></section>
 </main>
@@ -444,7 +437,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <section class="listing-step" data-listing-step="1" aria-label="جزئیات خودرو" hidden>
   <p class="listing-step-help">این اطلاعات به خریدار کمک می‌کند خودرو را بهتر بشناسد. مواردی را که مطمئن نیستی خالی بگذار.</p>
   <div class="form-grid">
-    <div class="field"><label for="city">شهر</label><input id="city" maxlength="50" placeholder="مثلاً تهران"></div>
+    <div class="field"><label for="city">شهر *</label><input id="city" required maxlength="50" placeholder="مثلاً تهران"></div>
     <div class="field"><label for="color">رنگ</label><input id="color" maxlength="30" placeholder="مثلاً سفید"></div>
     <div class="field wide"><label for="gear">نوع گیربکس</label><select id="gear"><option value="">انتخاب نشده</option><option>دستی</option><option>اتوماتیک</option></select></div>
     <div class="field wide"><label for="description">توضیحات خودرو</label><textarea id="description" maxlength="1200" placeholder="وضعیت بدنه، فنی، سرویس‌های انجام‌شده و ایرادهای شناخته‌شده را صادقانه توضیح بده..."></textarea><small class="field-hint">از نوشتن اطلاعاتی که از صحت آن مطمئن نیستی خودداری کن.</small></div>
@@ -476,8 +469,23 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 'use strict';
 const SUPABASE_URL='https://pxpvjnxfrrunyajkacto.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_FrneNhZo-6eXlGWPCuYH5Q_tzzvgUR6';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const supabaseClient=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):offlineClient();
+function offlineClient(){
+ const error={message:'اتصال به سرور برقرار نشد؛ صفحه را دوباره بارگذاری کنید.'},fail=async()=>({data:{},error});
+ const query=()=>{const q={then:(ok,bad)=>Promise.resolve({data:null,error}).then(ok,bad)};['select','insert','update','delete','eq','order','limit','single','maybeSingle'].forEach(m=>q[m]=()=>q);return q};
+ return{from:query,rpc:query,auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange(){},signUp:fail,signInWithPassword:fail,signOut:fail},storage:{from:()=>({upload:fail,getPublicUrl:()=>({data:{publicUrl:''}})})}};
+}
 let currentUser=null,authMode='signin',isAdminUser=false,currentSellerStatus=null;
+const VIEW_OF={market:'home',how:'home',buyerMatch:'tools',priceInsight:'tools',inspectionCenter:'inspection',sellerPanel:'panel',listingQuality:'panel',riskReview:'panel',dealTracker:'panel',trust:'panel',about:'about',adminPanel:'admin'};
+function showView(){
+ const id=location.hash.slice(1),admin=document.getElementById('adminPanel');
+ let view=VIEW_OF[id]||'home';if(view==='admin'&&admin.hidden)view='home';
+ document.querySelectorAll('main > section, #about').forEach(el=>el.classList.toggle('view-off',(el.classList.contains('hero')?'home':VIEW_OF[el.id])!==view));
+ document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',VIEW_OF[a.hash.slice(1)]===view));
+ const target=VIEW_OF[id]===view?document.getElementById(id):null;
+ if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+function goTo(id){if(location.hash==='#'+id)showView();else location.hash=id}
 function openAuth(){closeNav();setAuthMode(authMode);document.getElementById('authError').textContent='';document.getElementById('authModal').classList.add('open');refreshAuthUI()}
 function setAuthMode(mode){authMode=mode==='signup'?'signup':'signin';const up=authMode==='signup';document.getElementById('authTitle').textContent=up?'ساخت حساب فروشندگی':'ورود به حساب کاربری';document.getElementById('authSignInTab').classList.toggle('active',!up);document.getElementById('authSignUpTab').classList.toggle('active',up);document.getElementById('authNameField').hidden=!up;document.getElementById('authFullName').required=up;document.getElementById('authPhoneField').hidden=false;document.getElementById('authPhone').required=true;document.getElementById('authEmailField').hidden=false;document.getElementById('authEmail').required=false;document.getElementById('authPasswordConfirmField').hidden=!up;document.getElementById('authPasswordConfirm').required=up;document.getElementById('authPassword').autocomplete=up?'new-password':'current-password';document.querySelector('label[for="authPhone"]').textContent=up?'شماره موبایل ایران *':'شماره موبایل یا ایمیل حساب قبلی';document.getElementById('authPhone').placeholder=up?'09123456789':'شماره موبایل یا ایمیل';document.getElementById('authEmailField').hidden=!up;document.getElementById('authHelp').textContent=up?'شماره موبایل ایران و رمز دلخواه را وارد کنید. درخواست فروشندگی پس از ثبت‌نام برای مدیر ارسال می‌شود.':'برای ورود، شماره موبایل یا ایمیل و رمز عبور را وارد کنید.';document.getElementById('authSubmit').textContent=up?'ثبت درخواست حساب فروشندگی':'ورود';document.getElementById('authError').textContent=''}
 function refreshAuthUI(){const logged=!!currentUser;document.getElementById('authForm').hidden=logged;document.getElementById('authAccountPanel').hidden=!logged;document.getElementById('authTabs').hidden=logged;document.getElementById('authAccountEmail').textContent=logged?(currentUser.phone||currentUser.email||'حساب کاربری'):'';const status=document.getElementById('sellerAccountStatus');if(status){status.textContent=!logged?'':currentSellerStatus==='pending'?'وضعیت فروشندگی: در انتظار تأیید مدیر؛ تا آن زمان امکان ثبت آگهی ندارید.':currentSellerStatus==='rejected'?'وضعیت فروشندگی: درخواست رد شده است.':currentSellerStatus==='approved'?'وضعیت فروشندگی: تأیید شده. امکان ثبت آگهی فعال است.':'در حال بررسی وضعیت حساب…'}const nav=document.getElementById('authNavButton');if(nav)nav.textContent=logged?'حساب کاربری':'ورود / ثبت‌نام'}
@@ -485,9 +493,9 @@ function normalizeIranPhone(value){let p=String(value||'').replace(/[۰-۹]/g,d=
 async function syncAdminAccess(){
  const button=document.getElementById('adminNavButton'),panel=document.getElementById('adminPanel');isAdminUser=false;currentSellerStatus=null;
  if(currentUser){const {data,error}=await supabaseClient.from('profiles').select('role,seller_status').eq('id',currentUser.id).maybeSingle();if(error)console.error('Profile access check failed:',error);isAdminUser=data?.role==='admin';currentSellerStatus=data?.seller_status||null}refreshAuthUI();
- if(button)button.hidden=!isAdminUser;if(panel&&!isAdminUser)panel.hidden=true;
+ if(button)button.hidden=!isAdminUser;if(panel&&!isAdminUser){const open=!panel.hidden;panel.hidden=true;if(open)showView()}
 }
-async function openAdminPanel(){if(!currentUser||!isAdminUser){toast('دسترسی مدیر برای این حساب فعال نیست.');return}const panel=document.getElementById('adminPanel');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});await Promise.all([loadAdminPendingListings(),loadPendingSellerRequests()])}
+async function openAdminPanel(){if(!currentUser||!isAdminUser){toast('دسترسی مدیر برای این حساب فعال نیست.');return}const panel=document.getElementById('adminPanel');panel.hidden=false;goTo('adminPanel');await Promise.all([loadAdminPendingListings(),loadPendingSellerRequests()])}
 async function loadPendingSellerRequests(){
  if(!currentUser||!isAdminUser)return;
  const list=document.getElementById('pendingSellerList'),summary=document.getElementById('pendingSellerSummary');list.innerHTML='<div class="admin-empty">در حال دریافت درخواست‌ها…</div>';
@@ -882,7 +890,7 @@ document.getElementById('listingForm').addEventListener('submit',async e=>{
     document.getElementById('imagePreview').innerHTML='';
     closeModal('listingModal');closeModal('detailModal');
     renderListings();toast(old?'آگهی برای بررسی مجدد ذخیره شد.':'آگهی ثبت شد و پس از تأیید مدیر نمایش عمومی داده می‌شود.');
-    document.getElementById('market').scrollIntoView({behavior:'smooth'});
+    goTo('market');
   }catch(err){
     console.error('Save listing failed:',err);
     toast('ذخیره آگهی ناموفق بود: '+(err.message||'خطای نامشخص'));
@@ -1060,7 +1068,7 @@ function renderSellerAssessment(){
   }).join('');
 }
 function renderSellerPanel(){renderSellerDashboard();}
-function filterSeller(encoded){const key=decodeURIComponent(encoded);const [type,name]=key.split('|');const match=listings.find(x=>(x.sellerType||'private')===type&&(x.sellerName||'فروشنده بدون نام').trim().toLocaleLowerCase('fa')===name);if(!match)return;document.getElementById('q').value=match.sellerName||'';renderListings();document.getElementById('market').scrollIntoView({behavior:'smooth'});}
+function filterSeller(encoded){const key=decodeURIComponent(encoded);const [type,name]=key.split('|');const match=listings.find(x=>(x.sellerType||'private')===type&&(x.sellerName||'فروشنده بدون نام').trim().toLocaleLowerCase('fa')===name);if(!match)return;document.getElementById('q').value=match.sellerName||'';renderListings();goTo('market');}
 function clearMarketFilters(){
   ['q','minPrice','maxPrice','filterYearMin','filterYearMax','filterKmMax','filterCity'].forEach(id=>document.getElementById(id).value='');
   ['filterBrand','filterGear','filterSeller','viewFilter'].forEach(id=>document.getElementById(id).value='');
@@ -1463,9 +1471,9 @@ function listingRiskReport(item){
   return {flags,peerCount:peerPrices.length,priceContext};
 }
 function renderListingRisk(){
-  const managedListings=listings.filter(x=>!x.isSample);
+  const managedListings=listings.filter(x=>!x.isSample&&currentUser&&x.ownerId===currentUser.id);
   const area=document.getElementById('listingRiskDashboard');if(!area)return;
-  if(!managedListings.length){area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای بررسی وجود ندارد</h3><p>پس از ثبت آگهی‌های واقعی در همین نشست، نشانه‌های قابل بررسی اینجا نمایش داده می‌شوند.</p></div>';return}
+  if(!managedListings.length){area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای بررسی وجود ندارد</h3><p>پس از ثبت آگهی، نشانه‌های قابل بررسی اینجا نمایش داده می‌شوند.</p></div>';return}
   const reports=managedListings.map(item=>({item,report:listingRiskReport(item)}));
   const high=reports.filter(x=>x.report.flags.some(flag=>flag.level==='high')).length;
   const medium=reports.filter(x=>x.report.flags.some(flag=>flag.level==='medium')).length;
@@ -1487,9 +1495,9 @@ function listingQualityDetailHtml(item){
   return '<section class="detail-section quality-detail"><div class="quality-head"><div><h3>ارزیابی کامل‌بودن اطلاعات</h3><small>امتیاز تکمیل اطلاعات، نه تأیید اصالت آگهی</small></div><strong>'+report.score+' از ۱۰۰</strong></div><div class="quality-meter"><span style="width:'+report.score+'%"></span></div><p class="quality-level">'+qualityLevel(report.score)+'</p>'+(report.missing.length?'<p><b>موارد تکمیل‌نشده:</b> '+report.missing.map(x=>esc(x.label)).join('، ')+'</p>':'<p>فیلدهای بررسی‌شده کامل هستند؛ این موضوع صحت اطلاعات را اثبات نمی‌کند.</p>')+(report.risks.length?'<ul class="quality-alerts">'+report.risks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="quality-calm">هشدار متنی مشخصی در فیلدهای بررسی‌شده پیدا نشد؛ این نتیجه تضمین ایمنی معامله نیست.</p>')+'</section>';
 }
 function renderListingQuality(){
-  const managedListings=listings.filter(x=>!x.isSample);
+  const managedListings=listings.filter(x=>!x.isSample&&currentUser&&x.ownerId===currentUser.id);
   const area=document.getElementById('listingQualityDashboard');if(!area)return;
-  if(!managedListings.length){area.innerHTML='<p class="section-sub">در این نشست هنوز آگهی‌ای ثبت نشده است. پس از ثبت آگهی، گزارش کیفیت آن اینجا نمایش داده می‌شود.</p>';return}
+  if(!managedListings.length){area.innerHTML='<p class="section-sub">هنوز آگهی‌ای با این حساب ثبت نشده است. پس از ثبت آگهی، گزارش کیفیت آن اینجا نمایش داده می‌شود.</p>';return}
   const reports=managedListings.map(item=>({item,report:listingQualityReport(item)}));
   const average=Math.round(reports.reduce((sum,x)=>sum+x.report.score,0)/reports.length);
   const needs=reports.filter(x=>x.report.score<85).length;
@@ -1561,5 +1569,8 @@ attachTrustRequestActions();
 renderTrustRequests();
 attachDealActions();
 renderLocalDeals();
+renderListings();
+window.addEventListener('hashchange',showView);
+showView();
 </script>
 </body></html>

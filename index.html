@@ -678,20 +678,20 @@ document.getElementById('listingForm').addEventListener('submit',e=>{
 function renderPriceBaseOptions(){
   const select=document.getElementById('priceBaseListing');if(!select)return;
   const previous=select.value;
-  select.innerHTML='<option value="">انتخاب آگهی مبنا</option>'+listings.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.brand+' '+x.model+' · '+x.year+' · '+money(x.price))+'</option>').join('');
-  if(listings.some(x=>x.id===previous))select.value=previous;
-  else if(listings.length===1)select.value=listings[0].id;
-  if(!listings.length)select.innerHTML='<option value="">هنوز آگهی‌ای ثبت نشده است</option>';
+  select.innerHTML='<option value="">انتخاب آگهی مبنا</option>'+listings.filter(x=>!x.isSample).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.brand+' '+x.model+' · '+x.year+' · '+money(x.price))+'</option>').join('');
+  if(listings.some(x=>!x.isSample&&x.id===previous))select.value=previous;
+  else if(listings.filter(x=>!x.isSample).length===1)select.value=listings.find(x=>!x.isSample).id;
+  if(!listings.some(x=>!x.isSample))select.innerHTML='<option value="">هنوز آگهی واقعی ثبت نشده است</option>';
 }
 function clearPriceInsight(){
   const out=document.getElementById('priceInsightResult');if(out)out.textContent='برای مشاهده مقایسه، دکمه بررسی را بزن.';
 }
 function analyzeLocalPrices(){
   const id=document.getElementById('priceBaseListing').value;
-  const base=listings.find(x=>x.id===id),out=document.getElementById('priceInsightResult');
+  const base=listings.find(x=>x.id===id&&!x.isSample),out=document.getElementById('priceInsightResult');
   if(!base){out.textContent='ابتدا یک آگهی معتبر انتخاب کن.';return}
   const norm=v=>String(v||'').trim().toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/\s+/g,' ');
-  const similar=listings.filter(x=>norm(x.brand)===norm(base.brand)&&norm(x.model)===norm(base.model)&&Math.abs(Number(x.year)-Number(base.year))<=1&&Math.abs(Number(x.km)-Number(base.km))<=Math.max(30000,Number(base.km)*.25));
+  const similar=listings.filter(x=>!x.isSample&&norm(x.brand)===norm(base.brand)&&norm(x.model)===norm(base.model)&&Math.abs(Number(x.year)-Number(base.year))<=1&&Math.abs(Number(x.km)-Number(base.km))<=Math.max(30000,Number(base.km)*.25));
   if(similar.length<3){
     out.innerHTML='<b>داده کافی نیست.</b><p>برای این خودرو '+new Intl.NumberFormat('fa-IR').format(similar.length)+' آگهی مشابه در نشست پیدا شد. حداقل ۳ آگهی لازم است؛ آگهی‌های واقعی بیشتری با مشخصات نزدیک ثبت کن.</p>';
     return;
@@ -717,7 +717,7 @@ function findBuyerMatches(){
   if(minYearRaw!==''&&(!Number.isInteger(minYear)||minYear<1300||minYear>1500)){out.textContent='حداقل سال ساخت معتبر نیست.';return}
   if(maxKmRaw!==''&&(!Number.isFinite(maxKm)||maxKm<0)){out.textContent='حداکثر کارکرد معتبر نیست.';return}
   const gear=document.getElementById('buyerGear').value,seller=document.getElementById('buyerSeller').value,priority=document.getElementById('buyerPriority').value;
-  let matches=listings.filter(x=>Number(x.price)>0&&Number(x.price)<=budget&&Number(x.year)>=minYear&&Number(x.km)<=maxKm&&(!gear||String(x.gear||'').includes(gear))&&(!seller||(x.sellerType||'private')===seller));
+  let matches=listings.filter(x=>!x.isSample&&Number(x.price)>0&&Number(x.price)<=budget&&Number(x.year)>=minYear&&Number(x.km)<=maxKm&&(!gear||String(x.gear||'').includes(gear))&&(!seller||(x.sellerType||'private')===seller));
   matches.sort((a,b)=>{
     if(priority==='price')return Number(a.price)-Number(b.price);
     if(priority==='year')return Number(b.year)-Number(a.year)||Number(a.price)-Number(b.price);
@@ -740,26 +740,27 @@ function recordLocalView(id){
   try{sessionStorage.setItem('epro_local_detail_views_v1',JSON.stringify(views))}catch{}
 }
 function renderSellerDashboard(){
+  const managedListings=listings.filter(x=>!x.isSample);
   const summary=document.getElementById('sellerDashboardSummary');
   const area=document.getElementById('sellerDashboardList');
   if(!summary||!area)return;
   const views=readLocalViews();
-  const totalViews=listings.reduce((sum,x)=>sum+(Number(views[x.id])||0),0);
-  const saved=listings.filter(x=>favorites.has(x.id)).length;
-  const avg=listings.length?listings.reduce((sum,x)=>sum+(Number(x.price)||0),0)/listings.length:0;
-  const mostViewed=listings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0))[0];
-  const mostSaved=listings.find(x=>favorites.has(x.id));
+  const totalViews=managedListings.reduce((sum,x)=>sum+(Number(views[x.id])||0),0);
+  const saved=managedListings.filter(x=>favorites.has(x.id)).length;
+  const avg=managedListings.length?managedListings.reduce((sum,x)=>sum+(Number(x.price)||0),0)/managedListings.length:0;
+  const mostViewed=managedListings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0))[0];
+  const mostSaved=managedListings.find(x=>favorites.has(x.id));
   summary.innerHTML='<div class="seller-stat">بازشدن جزئیات در این نشست<b>'+new Intl.NumberFormat('fa-IR').format(totalViews)+'</b></div>'+
     '<div class="seller-stat">آگهی‌های ذخیره‌شده<b>'+new Intl.NumberFormat('fa-IR').format(saved)+'</b></div>'+
-    '<div class="seller-stat">میانگین قیمت آگهی‌ها<b>'+(listings.length?money(avg):'—')+'</b></div>'+
+    '<div class="seller-stat">میانگین قیمت آگهی‌ها<b>'+(managedListings.length?money(avg):'—')+'</b></div>'+
     '<div class="seller-stat">بیشترین بازشدن جزئیات<b>'+(mostViewed&&(Number(views[mostViewed.id])||0)>0?esc(mostViewed.brand+' '+mostViewed.model)+' · '+new Intl.NumberFormat('fa-IR').format(Number(views[mostViewed.id])||0):'—')+'</b></div>'+
     '<div class="seller-stat">آگهی ذخیره‌شده<b>'+(mostSaved?esc(mostSaved.brand+' '+mostSaved.model):'—')+'</b></div>';
-  if(!listings.length){
+  if(!managedListings.length){
     area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای مدیریت وجود ندارد</h3><p>پس از ثبت آگهی، تحلیل عملکرد و ابزارهای مدیریتی آن در این بخش ظاهر می‌شوند.</p><button type="button" class="btn btn-primary" onclick="openListing()">＋ ثبت اولین آگهی</button></div>';
     return;
   }
-  const maxViews=Math.max(0,...listings.map(x=>Number(views[x.id])||0));
-  area.innerHTML=listings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0)||(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>{
+  const maxViews=Math.max(0,...managedListings.map(x=>Number(views[x.id])||0));
+  area.innerHTML=managedListings.slice().sort((a,b)=>(Number(views[b.id])||0)-(Number(views[a.id])||0)||(b.updated||b.created||0)-(a.updated||a.created||0)).map(x=>{
     const count=Number(views[x.id])||0;
     const isSaved=favorites.has(x.id);
     const interest=count?Math.round((isSaved?1:0)/count*100):null;
@@ -785,12 +786,13 @@ function renderSellerDashboard(){
   }).join('');
 }
 function renderSellerAssessment(){
+  const managedListings=listings.filter(x=>!x.isSample);
   const area=document.getElementById('sellerAssessmentList');
   if(!area)return;
   const query=(document.getElementById('sellerAssessmentSearch')?.value||'').trim().toLocaleLowerCase('fa');
   const typeFilter=document.getElementById('sellerAssessmentType')?.value||'';
   const groups=new Map();
-  listings.forEach(item=>{
+  managedListings.forEach(item=>{
     const name=(item.sellerName||'فروشنده بدون نام').trim();
     const type=item.sellerType||'private';
     const key=type+'|'+name.toLocaleLowerCase('fa');
@@ -802,7 +804,7 @@ function renderSellerAssessment(){
     groups.set(key,entry);
   });
   if(!groups.size){
-    area.innerHTML='<div class="empty"><h3>'+(listings.length?'فروشنده‌ای با این فیلتر پیدا نشد':'هنوز اطلاعات فروشنده‌ای ثبت نشده است')+'</h3><p>'+(listings.length?'عبارت جست‌وجو یا نوع فروشنده را تغییر بده.':'پس از ثبت آگهی، گزارش اطلاعات فروشنده در این بخش ظاهر می‌شود.')+'</p></div>';
+    area.innerHTML='<div class="empty"><h3>'+(managedListings.length?'فروشنده‌ای با این فیلتر پیدا نشد':'هنوز اطلاعات فروشنده‌ای ثبت نشده است')+'</h3><p>'+(managedListings.length?'عبارت جست‌وجو یا نوع فروشنده را تغییر بده.':'پس از ثبت آگهی، گزارش اطلاعات فروشنده در این بخش ظاهر می‌شود.')+'</p></div>';
     return;
   }
   area.innerHTML=[...groups.entries()].map(([key,seller])=>{
@@ -827,15 +829,16 @@ function renderSellerAssessment(){
   }).join('');
 }
 function renderSellerPanel(){
+  const managedListings=listings.filter(x=>!x.isSample);
   const stats=document.getElementById('sellerStats'),directory=document.getElementById('sellerDirectory');
   if(!stats||!directory)return;
   renderSellerDashboard();
   renderSellerAssessment();
-  const dealers=listings.filter(x=>x.sellerType==='dealer').length;
-  const privateCount=listings.length-dealers;
+  const dealers=managedListings.filter(x=>x.sellerType==='dealer').length;
+  const privateCount=managedListings.length-dealers;
   const sellers=new Map();
-  listings.forEach(x=>{const name=(x.sellerName||'فروشنده بدون نام').trim();const key=(x.sellerType||'private')+'|'+name.toLocaleLowerCase('fa');const entry=sellers.get(key)||{name,type:x.sellerType||'private',count:0};entry.count++;sellers.set(key,entry)});
-  stats.innerHTML='<div class="seller-stat">کل آگهی‌های این نشست<b>'+new Intl.NumberFormat('fa-IR').format(listings.length)+'</b></div><div class="seller-stat">آگهی فروشندگان شخصی<b>'+new Intl.NumberFormat('fa-IR').format(privateCount)+'</b></div><div class="seller-stat">آگهی نمایشگاه‌داران<b>'+new Intl.NumberFormat('fa-IR').format(dealers)+'</b></div>';
+  managedListings.forEach(x=>{const name=(x.sellerName||'فروشنده بدون نام').trim();const key=(x.sellerType||'private')+'|'+name.toLocaleLowerCase('fa');const entry=sellers.get(key)||{name,type:x.sellerType||'private',count:0};entry.count++;sellers.set(key,entry)});
+  stats.innerHTML='<div class="seller-stat">کل آگهی‌های این نشست<b>'+new Intl.NumberFormat('fa-IR').format(managedListings.length)+'</b></div><div class="seller-stat">آگهی فروشندگان شخصی<b>'+new Intl.NumberFormat('fa-IR').format(privateCount)+'</b></div><div class="seller-stat">آگهی نمایشگاه‌داران<b>'+new Intl.NumberFormat('fa-IR').format(dealers)+'</b></div>';
   if(!sellers.size){directory.innerHTML='<div class="empty"><h3>هنوز فروشنده‌ای ثبت نشده است</h3><p>با ثبت اولین آگهی، اطلاعات فروشنده در این بخش نمایش داده می‌شود.</p></div>';return}
   directory.innerHTML=[...sellers.entries()].map(([key,x])=>'<button class="seller-entry" type="button" onclick="filterSeller(\''+encodeURIComponent(key)+'\')"><span class="seller-type">'+(x.type==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+'</span><b>'+esc(x.name)+'</b><span class="section-sub">'+new Intl.NumberFormat('fa-IR').format(x.count)+' آگهی در این نشست</span></button>').join('');
 }
@@ -1241,13 +1244,14 @@ function listingRiskReport(item){
   return {flags,peerCount:peerPrices.length,priceContext};
 }
 function renderListingRisk(){
+  const managedListings=listings.filter(x=>!x.isSample);
   const area=document.getElementById('listingRiskDashboard');if(!area)return;
-  if(!listings.length){area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای بررسی وجود ندارد</h3><p>پس از ثبت آگهی‌های واقعی در همین نشست، نشانه‌های قابل بررسی اینجا نمایش داده می‌شوند.</p></div>';return}
-  const reports=listings.map(item=>({item,report:listingRiskReport(item)}));
+  if(!managedListings.length){area.innerHTML='<div class="empty"><h3>هنوز آگهی‌ای برای بررسی وجود ندارد</h3><p>پس از ثبت آگهی‌های واقعی در همین نشست، نشانه‌های قابل بررسی اینجا نمایش داده می‌شوند.</p></div>';return}
+  const reports=managedListings.map(item=>({item,report:listingRiskReport(item)}));
   const high=reports.filter(x=>x.report.flags.some(flag=>flag.level==='high')).length;
   const medium=reports.filter(x=>x.report.flags.some(flag=>flag.level==='medium')).length;
   const flagged=reports.filter(x=>x.report.flags.length).length;
-  const summary='<div class="risk-stats"><div><span>آگهی‌های بررسی‌شده</span><b>'+new Intl.NumberFormat('fa-IR').format(listings.length)+'</b></div><div><span>دارای هشدار</span><b>'+new Intl.NumberFormat('fa-IR').format(flagged)+'</b></div><div><span>نیازمند توجه بیشتر</span><b>'+new Intl.NumberFormat('fa-IR').format(high+medium)+'</b></div></div>';
+  const summary='<div class="risk-stats"><div><span>آگهی‌های بررسی‌شده</span><b>'+new Intl.NumberFormat('fa-IR').format(managedListings.length)+'</b></div><div><span>دارای هشدار</span><b>'+new Intl.NumberFormat('fa-IR').format(flagged)+'</b></div><div><span>نیازمند توجه بیشتر</span><b>'+new Intl.NumberFormat('fa-IR').format(high+medium)+'</b></div></div>';
   const cards=reports.map(({item,report})=>{
     const badge=report.flags.some(x=>x.level==='high')?'توجه جدی':report.flags.some(x=>x.level==='medium')?'نیازمند بررسی':report.flags.length?'نکته قابل بررسی':'نشانه مشخصی پیدا نشد';
     return '<article class="risk-card"><div class="risk-card-head"><div><h3>'+esc(item.brand+' '+item.model)+'</h3><small>سال '+esc(item.year)+' · '+money(item.price)+'</small></div><span class="risk-status">'+badge+'</span></div>'+
@@ -1264,9 +1268,10 @@ function listingQualityDetailHtml(item){
   return '<section class="detail-section quality-detail"><div class="quality-head"><div><h3>ارزیابی کامل‌بودن اطلاعات</h3><small>امتیاز تکمیل اطلاعات، نه تأیید اصالت آگهی</small></div><strong>'+report.score+' از ۱۰۰</strong></div><div class="quality-meter"><span style="width:'+report.score+'%"></span></div><p class="quality-level">'+qualityLevel(report.score)+'</p>'+(report.missing.length?'<p><b>موارد تکمیل‌نشده:</b> '+report.missing.map(x=>esc(x.label)).join('، ')+'</p>':'<p>فیلدهای بررسی‌شده کامل هستند؛ این موضوع صحت اطلاعات را اثبات نمی‌کند.</p>')+(report.risks.length?'<ul class="quality-alerts">'+report.risks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="quality-calm">هشدار متنی مشخصی در فیلدهای بررسی‌شده پیدا نشد؛ این نتیجه تضمین ایمنی معامله نیست.</p>')+'</section>';
 }
 function renderListingQuality(){
+  const managedListings=listings.filter(x=>!x.isSample);
   const area=document.getElementById('listingQualityDashboard');if(!area)return;
-  if(!listings.length){area.innerHTML='<p class="section-sub">در این نشست هنوز آگهی‌ای ثبت نشده است. پس از ثبت آگهی، گزارش کیفیت آن اینجا نمایش داده می‌شود.</p>';return}
-  const reports=listings.map(item=>({item,report:listingQualityReport(item)}));
+  if(!managedListings.length){area.innerHTML='<p class="section-sub">در این نشست هنوز آگهی‌ای ثبت نشده است. پس از ثبت آگهی، گزارش کیفیت آن اینجا نمایش داده می‌شود.</p>';return}
+  const reports=managedListings.map(item=>({item,report:listingQualityReport(item)}));
   const average=Math.round(reports.reduce((sum,x)=>sum+x.report.score,0)/reports.length);
   const needs=reports.filter(x=>x.report.score<85).length;
   const summary='<div class="quality-stats"><div><span>آگهی‌های بررسی‌شده</span><b>'+new Intl.NumberFormat('fa-IR').format(reports.length)+'</b></div><div><span>میانگین تکمیل اطلاعات</span><b>'+new Intl.NumberFormat('fa-IR').format(average)+'٪</b></div><div><span>نیازمند تکمیل</span><b>'+new Intl.NumberFormat('fa-IR').format(needs)+'</b></div></div>';

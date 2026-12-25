@@ -106,6 +106,45 @@ with check (
   )
 );
 
+-- Rental listings follow the same seller approval gate.
+drop policy if exists "Owners create rental listings" on public.rental_listings;
+create policy "Approved sellers create rental listings"
+on public.rental_listings for insert to authenticated
+with check (
+  owner_id = (select auth.uid())
+  and status = 'pending'
+  and exists (
+    select 1 from public.profiles p
+    where p.id = (select auth.uid())
+      and p.seller_status = 'approved'
+      and p.role = 'user'
+  )
+);
+
+drop policy if exists "Owners update pending rental listings" on public.rental_listings;
+create policy "Approved sellers update rental listings"
+on public.rental_listings for update to authenticated
+using (
+  owner_id = (select auth.uid())
+  and status in ('pending','rejected')
+  and exists (
+    select 1 from public.profiles p
+    where p.id = (select auth.uid())
+      and p.seller_status = 'approved'
+      and p.role = 'user'
+  )
+)
+with check (
+  owner_id = (select auth.uid())
+  and status in ('pending','rejected')
+  and exists (
+    select 1 from public.profiles p
+    where p.id = (select auth.uid())
+      and p.seller_status = 'approved'
+      and p.role = 'user'
+  )
+);
+
 create or replace function public.review_seller_request(p_user_id uuid, p_status text)
 returns void
 language plpgsql

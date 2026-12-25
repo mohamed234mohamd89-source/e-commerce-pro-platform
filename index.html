@@ -306,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .admin-panel[hidden]{display:none!important}
 .admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .admin-panel-list{display:grid;gap:14px}
-.admin-review-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.admin-review-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .admin-review-card img{width:100%;height:118px;object-fit:cover;border-radius:11px;background:var(--surface)}
 .admin-review-meta{display:flex;gap:8px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
 .admin-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -384,7 +384,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="feature"><div class="feature-icon">▣</div><h3>پرداخت امن و پیگیری معامله</h3><p>پرداخت امانی و فرایند معامله فقط پس از اتصال درگاه و سرویس‌های قانونی فعال خواهد شد.</p></div>
 </div><div class="notice"><b>توجه:</b> درخواست کارشناسی و گزارش تخلف در این نسخه فقط به‌صورت محلی و موقت در مرورگر نگهداری می‌شوند؛ هیچ مرکز کارشناسی یا تیم پشتیبانی آن‌ها را دریافت نمی‌کند.</div><div id="localTrustRequests" class="local-requests"></div></div></section>
 <section class="section" id="dealTracker"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL DEAL WORKSPACE</div><h2>پیشنهادها و روند توافق</h2><div class="section-sub">مدیریت پیشنهادهای خرید ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>محدودیت نسخه فعلی:</b> پیشنهادها فقط در همین زبانه ذخیره می‌شوند؛ برای فروشنده ارسال نمی‌شوند و هیچ پرداخت، رزرو، قرارداد یا انتقال سندی انجام نمی‌شود.</div><div id="localDealTracker" class="local-deal-tracker"></div></div></section>
-<section class="section admin-panel" id="adminPanel" hidden aria-labelledby="adminPanelTitle"><div class="wrap"><div class="admin-panel-head"><div><span class="section-kicker">ADMIN WORKSPACE</span><h2 id="adminPanelTitle">مدیریت و بررسی آگهی‌ها</h2><p class="section-sub">آگهی‌های در انتظار بررسی؛ فقط مدیران مجاز به تأیید یا رد هستند.</p></div><button class="btn btn-secondary" type="button" onclick="loadAdminPendingListings()">بازخوانی فهرست</button></div><div id="adminPendingSummary" class="section-sub" aria-live="polite"></div><div id="adminPendingList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت آگهی‌ها، فهرست را بازخوانی کن.</div></div></div></section>
+<section class="section admin-panel" id="adminPanel" hidden aria-labelledby="adminPanelTitle"><div class="wrap"><div class="admin-panel-head"><div><span class="section-kicker">ADMIN WORKSPACE</span><h2 id="adminPanelTitle">مدیریت و بررسی آگهی‌ها</h2><p class="section-sub">آگهی‌های در انتظار بررسی؛ فقط مدیران مجاز به تأیید یا رد هستند.</p></div><button class="btn btn-ghost" type="button" onclick="loadAdminPendingListings()">بازخوانی فهرست</button></div><div id="adminPendingSummary" class="section-sub" aria-live="polite"></div><div id="adminPendingList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت آگهی‌ها، فهرست را بازخوانی کن.</div></div></div></section>
 </main>
 <section class="section about-section" id="about" aria-labelledby="aboutTitle">
   <div class="wrap">

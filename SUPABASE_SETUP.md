@@ -10,7 +10,37 @@
 
 ## 2) ساخت فضای تصاویر
 در Storage یک bucket با نام `vehicle-photos` بسازید. در شروع بهتر است bucket عمومی فقط برای عکس‌های آگهی باشد؛ مدارک هویتی یا اسناد خصوصی را هرگز در bucket عمومی قرار ندهید.
-سیاست‌های دسترسی Storage را قبل از فعال‌کردن آپلود عمومی نهایی کنید. فایل‌های سایت باید به مسیرهایی مانند `<user-id>/<listing-id>/<filename>` محدود شوند و مالک فقط بتواند فایل‌های مسیر خودش را بارگذاری/حذف کند.
+برای عکس‌های عمومی آگهی، پس از ساخت bucket عمومی، این سیاست‌ها را در SQL Editor اجرا کنید:
+```sql
+create policy "Public read vehicle photos" on storage.objects
+for select to public using (bucket_id = 'vehicle-photos');
+
+create policy "Users upload own vehicle photos" on storage.objects
+for insert to authenticated
+with check (
+  bucket_id = 'vehicle-photos'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+
+create policy "Users update own vehicle photos" on storage.objects
+for update to authenticated
+using (
+  bucket_id = 'vehicle-photos'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+)
+with check (
+  bucket_id = 'vehicle-photos'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+
+create policy "Users delete own vehicle photos" on storage.objects
+for delete to authenticated
+using (
+  bucket_id = 'vehicle-photos'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+```
+فایل‌ها را در مسیر `<user-id>/<listing-id>/<filename>` ذخیره کنید. این bucket فقط برای عکس عمومی خودرو است؛ مدارک هویتی و اسناد خصوصی نباید در آن قرار بگیرند.
 
 ## 3) نقش مدیر
 ثبت‌نام عمومی نباید بتواند نقش خودش را به `admin` یا `inspector` تغییر دهد. پس از ساخت اولین حساب، مدیر باید نقش آن حساب را فقط از محیط امن SQL Editor تغییر دهد:

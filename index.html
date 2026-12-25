@@ -158,6 +158,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .seller-dashboard-actions{display:flex;flex-wrap:wrap;gap:6px}
 .seller-dashboard-actions .btn{font-size:10px;padding:8px 10px}
 .seller-dashboard-note{margin-top:13px}
+.seller-rejection-reason{margin-top:7px;padding:10px 12px;border-radius:10px;background:#ed343e10;border:1px solid #ed343e38;color:var(--text);font-size:11px;line-height:1.9}
+.seller-rejection-reason b{color:#d92d3a}
+.seller-notifications{margin:0 0 18px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.seller-notifications-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.seller-notifications-head h3{margin:0;font-size:14px}
+.seller-notifications-head span,.seller-notification small{font-size:10px;color:var(--muted)}
+.seller-notification{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.seller-notification>div{display:grid;gap:5px;min-width:0}
+.seller-notification b{font-size:11px;line-height:1.8}
+.seller-notification.is-read{opacity:.65}
+.seller-notification .btn{flex:0 0 auto;font-size:10px;padding:7px 10px}
+.seller-notification-error{font-size:11px;color:var(--muted);margin-bottom:12px}
+
 @media(max-width:760px){.seller-dashboard-item{grid-template-columns:1fr}.seller-dashboard-actions{justify-content:flex-start}}
 @media(max-width:560px){.seller-dashboard{padding:12px}.seller-dashboard-summary{grid-template-columns:1fr}.seller-dashboard-summary .seller-stat b{font-size:18px}.seller-dashboard-car img,.seller-dashboard-no-photo{width:76px;height:60px;flex-basis:76px}}
 
@@ -355,7 +368,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div id="listingArea"></div>
 <div class="notice"><span>ⓘ</span><div><b>تفکیک آگهی نمونه از آگهی واقعی:</b> موارد دارای برچسب «نمونه آموزشی» فقط برای نمایش امکانات کاتالوگ‌اند؛ قیمت و مشخصات آن‌ها فرضی است و امکان تماس، پیشنهاد خرید یا معامله ندارند. آگهی‌های ثبت‌شده کاربران نیز تا زمان اتصال پایگاه داده فقط در همین نشست مرورگر ذخیره می‌شوند.</div></div>
 </div></section>
-<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌هایی که خودت در همین نشست ثبت کرده‌ای؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در نشست فعلی است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">MY LISTINGS</div><h2>مدیریت آگهی‌های من</h2><div class="section-sub">آگهی‌های ثبت‌شده با حساب کاربری خودت را ببین، ویرایش یا حذف کن و وضعیت بررسی هرکدام را پیگیری کن.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-dashboard"><div class="seller-dashboard-summary" id="sellerDashboardSummary"></div><div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div></div></div></section>
+<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌هایی که خودت در همین نشست ثبت کرده‌ای؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در نشست فعلی است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">MY LISTINGS</div><h2>مدیریت آگهی‌های من</h2><div class="section-sub">آگهی‌های ثبت‌شده با حساب کاربری خودت را ببین، ویرایش یا حذف کن و وضعیت بررسی هرکدام را پیگیری کن.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-dashboard"><div id="sellerNotifications" aria-live="polite"></div><div class="seller-dashboard-summary" id="sellerDashboardSummary"></div><div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div></div></div></section>
 <section class="section" id="benefits"><div class="wrap"><div class="section-head"><div><div class="section-kicker">BUILT FOR BETTER CHOICES</div><h2>ابزارهایی برای انتخاب دقیق‌تر</h2><div class="section-sub">امکاناتی که همین حالا در نسخه فعلی و بدون نیاز به حساب کاربری قابل استفاده‌اند.</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">⌕</div><h3>فیلتر قیمت و جست‌وجو</h3><p>آگهی‌های ثبت‌شده خودت را بر اساس نام خودرو و محدوده قیمت مرتب و محدود کن.</p></div>
 <div class="feature"><div class="feature-icon">▤</div><h3>جزئیات قابل بررسی</h3><p>سال ساخت، کارکرد، شهر، رنگ، گیربکس و توضیحات هر خودرو را یک‌جا ببین.</p></div>
@@ -488,11 +501,20 @@ async function loadAdminPendingListings(){
  }).join('');
 }
 async function reviewListing(id,status){
- if(!currentUser||!isAdminUser){toast('دسترسی غیرمجاز.');return}if(!['approved','rejected'].includes(status))return;
- const action=status==='approved'?'تأیید و انتشار':'رد';if(!confirm('آیا از '+action+' این آگهی مطمئن هستی؟'))return;
- const {error}=await supabaseClient.from('vehicle_listings').update({status}).eq('id',id).eq('status','pending');
- if(error){console.error('Listing review failed:',error);toast('تغییر وضعیت ناموفق بود: '+error.message);return}
- toast(status==='approved'?'آگهی تأیید و برای همه کاربران منتشر شد.':'آگهی رد شد.');
+ if(!currentUser||!isAdminUser){toast('دسترسی غیرمجاز.');return}
+ if(!['approved','rejected'].includes(status))return;
+ let rejectionReason=null;
+ if(status==='rejected'){
+  rejectionReason=window.prompt('دلیل رد آگهی را دقیق و محترمانه بنویسید:');
+  if(rejectionReason===null)return;
+  rejectionReason=rejectionReason.trim();
+  if(rejectionReason.length<5){toast('برای رد آگهی، دلیل روشن و حداقل ۵ نویسه‌ای لازم است.');return}
+ }
+ const action=status==='approved'?'تأیید و انتشار':'رد';
+ if(!confirm('آیا از '+action+' این آگهی مطمئن هستی؟'))return;
+ const {error}=await supabaseClient.rpc('review_vehicle_listing',{p_listing_id:id,p_status:status,p_rejection_reason:rejectionReason});
+ if(error){console.error('Listing review failed:',error);toast('ثبت نتیجه بررسی ناموفق بود: '+error.message);return}
+ toast(status==='approved'?'آگهی تأیید شد و اعلان برای فروشنده ثبت شد.':'آگهی رد شد؛ دلیل رد و اعلان برای فروشنده ثبت شد.');
  await Promise.all([loadAdminPendingListings(),loadCloudListings()]);
 }
 async function signOutUser(){const {error}=await supabaseClient.auth.signOut();if(error){document.getElementById('authError').textContent=error.message;return}closeModal('authModal');toast('از حساب کاربری خارج شدید.')}
@@ -767,7 +789,7 @@ function mapCloudListing(row){
     price:Number(row.price_irr)/10,city:row.city||'',color:row.color||'',gear:row.gear_type||row.transmission||'',
     sellerType:row.seller_type||'private',sellerName:row.seller_name||'فروشنده ثبت‌شده',sellerPhone:row.seller_phone||'',
     description:row.description||'',photos,created:new Date(row.created_at).getTime(),
-    updated:new Date(row.updated_at).getTime(),cloudStatus:row.status
+    updated:new Date(row.updated_at).getTime(),cloudStatus:row.status,rejectionReason:row.rejection_reason||''
   };
 }
 async function loadCloudListings(){
@@ -782,6 +804,7 @@ async function loadCloudListings(){
   }
   listings=[...SAMPLE_LISTINGS,...(data||[]).map(mapCloudListing)];
   renderListings();
+  if(currentUser)await loadSellerNotifications();
 }
 async function persistCloudListing(item, old){
   if(!currentUser)throw new Error('برای ثبت آگهی ابتدا وارد حساب کاربری شوید.');
@@ -913,6 +936,31 @@ function recordLocalView(id){
   views[id]=(Number(views[id])||0)+1;
   try{sessionStorage.setItem('epro_local_detail_views_v1',JSON.stringify(views))}catch{}
 }
+async function loadSellerNotifications(){
+ const area=document.getElementById('sellerNotifications');
+ if(!area)return;
+ if(!currentUser){area.innerHTML='';return}
+ const {data,error}=await supabaseClient.from('listing_notifications').select('id,listing_id,event_type,message,is_read,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+ if(error){console.error('Seller notifications failed:',error);area.innerHTML='<div class="seller-notification-error">دریافت اعلان‌ها ممکن نشد.</div>';return}
+ const rows=data||[];
+ if(!rows.length){area.innerHTML='';return}
+ area.innerHTML='<section class="seller-notifications"><div class="seller-notifications-head"><h3>اعلان‌های حساب</h3><span>'+new Intl.NumberFormat('fa-IR').format(rows.filter(x=>!x.is_read).length)+' خوانده‌نشده</span></div>'+rows.map(item=>'<article class="seller-notification '+(item.is_read?'is-read':'')+'"><div><b>'+esc(item.message)+'</b><small>'+esc(new Date(item.created_at).toLocaleString('fa-IR'))+'</small></div>'+(item.is_read?'':'<button type="button" class="btn btn-ghost" onclick="markListingNotificationRead(\''+esc(item.id)+'\')">خواندم</button>')+'</article>').join('')+'</section>';
+}
+async function markListingNotificationRead(id){
+ const {error}=await supabaseClient.rpc('mark_listing_notification_read',{p_notification_id:id});
+ if(error){toast('به‌روزرسانی اعلان ناموفق بود: '+error.message);return}
+ await loadSellerNotifications();
+}
+async function resubmitRejectedListing(id){
+ if(!currentUser){toast('ابتدا وارد حساب کاربری شوید.');return}
+ const item=listings.find(x=>x.id===id&&x.ownerId===currentUser.id);
+ if(!item||item.cloudStatus!=='rejected'){toast('این آگهی در وضعیت قابل ارسال مجدد نیست.');return}
+ if(!confirm('پس از اصلاح اطلاعات، آگهی دوباره برای بررسی مدیر ارسال شود؟'))return;
+ const {error}=await supabaseClient.from('vehicle_listings').update({status:'pending',rejection_reason:null}).eq('id',id).eq('owner_id',currentUser.id).eq('status','rejected');
+ if(error){console.error('Listing resubmission failed:',error);toast('ارسال مجدد ناموفق بود: '+error.message);return}
+ toast('آگهی دوباره برای بررسی ارسال شد.');
+ await loadCloudListings();
+}
 function renderSellerDashboard(){
   const summary=document.getElementById('sellerDashboardSummary');
   const area=document.getElementById('sellerDashboardList');
@@ -942,8 +990,8 @@ function renderSellerDashboard(){
         (x.photos&&x.photos[0]?'<img src="'+x.photos[0]+'" alt="تصویر '+esc(x.brand)+' '+esc(x.model)+'">':'<div class="seller-dashboard-no-photo">بدون تصویر</div>')+
         '<div><b>'+esc(x.brand)+' '+esc(x.model)+'</b><span>'+esc(x.year)+' · '+new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر · '+esc(x.city||'شهر نامشخص')+'</span><strong>'+money(x.price)+'</strong></div>'+
       '</div>'+
-      '<div class="seller-dashboard-meta"><span class="seller-local-status">'+(statusLabel[status]||'در انتظار بررسی')+'</span><span>نام فروشنده: '+esc(x.sellerName||'ثبت نشده')+'</span><span>شماره تماس: '+(x.sellerPhone?'ثبت شده':'ثبت نشده')+'</span></div>'+
-      '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\''+esc(x.id)+'\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\''+esc(x.id)+'\')">ویرایش</button><button type="button" class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف</button></div>'+
+      '<div class="seller-dashboard-meta"><span class="seller-local-status">'+(statusLabel[status]||'در انتظار بررسی')+'</span><span>نام فروشنده: '+esc(x.sellerName||'ثبت نشده')+'</span><span>شماره تماس: '+(x.sellerPhone?'ثبت شده':'ثبت نشده')+'</span>'+(status==='rejected'?'<div class="seller-rejection-reason"><b>دلیل رد آگهی:</b> '+esc(x.rejectionReason||'دلیلی از سوی مدیر ثبت نشده است.')+'</div>':'')+'</div>'+
+      '<div class="seller-dashboard-actions"><button type="button" class="btn btn-ghost" onclick="showDetail(\''+esc(x.id)+'\')">جزئیات</button><button type="button" class="btn btn-ghost" onclick="openListing(\''+esc(x.id)+'\')">ویرایش</button>'+(status==='rejected'?'<button type="button" class="btn btn-primary" onclick="resubmitRejectedListing(\''+esc(x.id)+'\')">ارسال مجدد برای بررسی</button>':'')+'<button type="button" class="btn btn-ghost" onclick="deleteListing(\''+esc(x.id)+'\')">حذف</button></div>'+
     '</article>';
   }).join('');
 }

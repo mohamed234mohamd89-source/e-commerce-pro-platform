@@ -75,6 +75,7 @@ create table if not exists public.inspection_requests (
   vehicle_description text,
   address text not null,
   requested_at timestamptz not null,
+  inspector_id uuid references public.profiles(id) on delete set null,
   status text not null default 'requested' check (status in ('requested','confirmed','in_progress','completed','cancelled')),
   quoted_price_irr bigint check (quoted_price_irr is null or quoted_price_irr >= 0),
   created_at timestamptz not null default now()
@@ -254,20 +255,20 @@ using ((select public.is_admin())) with check ((select public.is_admin()));
 
 drop policy if exists "Requester inspector admin see inspection requests" on public.inspection_requests;
 create policy "Requester inspector admin see inspection requests" on public.inspection_requests for select to authenticated
-using (requester_id = (select auth.uid()) or (select public.is_inspector()));
+using (requester_id = (select auth.uid()) or inspector_id = (select auth.uid()) or (select public.is_admin()));
 drop policy if exists "Users create own inspection requests" on public.inspection_requests;
 create policy "Users create own inspection requests" on public.inspection_requests for insert to authenticated
 with check (requester_id = (select auth.uid()));
 drop policy if exists "Admins and inspectors update inspection requests" on public.inspection_requests;
 create policy "Admins and inspectors update inspection requests" on public.inspection_requests for update to authenticated
-using ((select public.is_inspector())) with check ((select public.is_inspector()));
+using (inspector_id = (select auth.uid()) or (select public.is_admin())) with check (inspector_id = (select auth.uid()) or (select public.is_admin()));
 
 drop policy if exists "Requester and assigned inspector read reports" on public.inspection_reports;
 create policy "Requester and assigned inspector read reports" on public.inspection_reports for select to authenticated
 using (inspector_id = (select auth.uid()) or (select public.is_admin()) or exists (select 1 from public.inspection_requests r where r.id = request_id and r.requester_id = (select auth.uid())));
 drop policy if exists "Inspectors create reports" on public.inspection_reports;
 create policy "Inspectors create reports" on public.inspection_reports for insert to authenticated
-with check (inspector_id = (select auth.uid()) and (select public.is_inspector()));
+with check (inspector_id = (select auth.uid()) and (select public.is_inspector()) and exists (select 1 from public.inspection_requests r where r.id = request_id and r.inspector_id = (select auth.uid())));
 
 drop policy if exists "Public sees approved rental listings" on public.rental_listings;
 create policy "Public sees approved rental listings" on public.rental_listings for select
@@ -312,4 +313,4 @@ using ((select public.is_admin())) with check ((select public.is_admin()));
 
 -- Create a private storage bucket named vehicle-photos in the Supabase Dashboard.
 -- Suggested limits: image/jpeg,image/png,image/webp; 8 MB per file.
--- Storage object policies should be added after the bucket is created; see SUPABASE_SETUP.md.
+-- For a public photo bucket, apply the storage policies in SUPABASE_SETUP.md.

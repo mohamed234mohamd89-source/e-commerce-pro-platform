@@ -915,6 +915,7 @@ function showCompare(){
   if(a.length<2){toast('برای مقایسه، دست‌کم دو خودرو انتخاب کن.');return}
   const rows=[
     ['قیمت',x=>'<strong class="compare-price">'+money(x.price)+'</strong>'],
+    ['نوع داده',x=>x.isSample?'نمونه آموزشی؛ قیمت فرضی':'آگهی ثبت‌شده توسط کاربر'],
     ['سال ساخت',x=>esc(x.year||'—')],
     ['کارکرد',x=>new Intl.NumberFormat('fa-IR').format(Number(x.km)||0)+' کیلومتر'],
     ['گیربکس',x=>esc(x.gear||'—')],

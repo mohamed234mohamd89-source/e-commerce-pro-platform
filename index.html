@@ -739,11 +739,7 @@ function mapCloudListing(row){
   };
 }
 async function loadCloudListings(){
-  if(!currentUser){
-    listings=[...SAMPLE_LISTINGS];
-    renderListings();
-    return;
-  }
+  // Approved listings are public; RLS also returns the signed-in user's own pending listings.
   const {data,error}=await supabaseClient.from('vehicle_listings')
     .select('*, listing_images(*)')
     .order('created_at',{ascending:false});

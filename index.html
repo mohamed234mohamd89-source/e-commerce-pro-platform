@@ -301,12 +301,25 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .university-caption{font-size:11px;color:var(--muted);margin-top:22px}
 @media(max-width:700px){.about-layout{grid-template-columns:1fr}.about-copy,.university-card{padding:20px}.university-card{min-height:280px}.university-logo svg{width:125px;height:125px}.university-logo strong{font-size:22px}.university-logo span{font-size:18px}}
 .auth-nav-btn{white-space:nowrap}.auth-modal{max-width:460px}.auth-tabs{display:flex;gap:8px;margin:0 0 20px}.auth-tab{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px;border-radius:12px;font:inherit;cursor:pointer}.auth-tab.active{background:var(--red);border-color:var(--red);color:#fff}.auth-modal .field{margin:14px 0}.auth-help,.auth-privacy,.auth-account-copy{font-size:13px;color:var(--muted);line-height:1.9}.auth-privacy{margin-top:16px}.auth-error{font-size:13px;color:var(--red);min-height:1.5em}.auth-submit{width:100%;margin-top:8px}.auth-account-email{font-weight:700;direction:ltr;text-align:center;overflow-wrap:anywhere;padding:12px;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px}@media(max-width:560px){.auth-nav-btn{padding:9px 10px;font-size:12px}.nav-actions{gap:7px}}</style>
+<style>
+.admin-panel{padding:34px 0 52px;background:var(--surface)}
+.admin-panel[hidden]{display:none!important}
+.admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.admin-panel-list{display:grid;gap:14px}
+.admin-review-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.admin-review-card img{width:100%;height:118px;object-fit:cover;border-radius:11px;background:var(--surface)}
+.admin-review-meta{display:flex;gap:8px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
+.admin-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-review-actions .btn{min-width:105px}
+.admin-empty{padding:28px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+@media(max-width:560px){.admin-review-card{grid-template-columns:1fr}.admin-review-card img{height:180px}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 30" fill="none"><path d="M5 20h3l3-8c.8-2 2-3 4-3h11c2 0 3.4 1 4.5 3l4 8h2v5h-4a4 4 0 0 1-8 0H16a4 4 0 0 1-8 0H5v-5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 13h14l3 6H11l2-6Z" fill="white" opacity=".75"/></svg></span>E-commerce Pro</a>
 <nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">کاتالوگ و بازار خودرو</a><a href="#how" onclick="closeNav()">چطور کار می‌کند؟</a><a href="#trust" onclick="closeNav()">اعتماد و شفافیت</a><a href="#sellerPanel" onclick="closeNav()">پنل فروشندگان</a><a href="#priceInsight" onclick="closeNav()">بررسی قیمت</a><a href="#buyerMatch" onclick="closeNav()">انتخاب خودرو</a><a href="#listingQuality" onclick="closeNav()">ارزیابی آگهی</a><a href="#about" onclick="closeNav()">درباره</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی خودرو</a><a href="#dealTracker" onclick="closeNav()">پیگیری پیشنهادها</a></nav>
-<div class="nav-actions"><button class="btn btn-ghost auth-nav-btn" id="authNavButton" type="button" onclick="openAuth()">ورود / ثبت‌نام</button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
+<div class="nav-actions"><button class="btn btn-ghost auth-nav-btn" id="authNavButton" type="button" onclick="openAuth()">ورود / ثبت‌نام</button><button class="btn btn-ghost auth-nav-btn" id="adminNavButton" type="button" onclick="openAdminPanel()" hidden>مدیریت</button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -371,6 +384,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div class="feature"><div class="feature-icon">▣</div><h3>پرداخت امن و پیگیری معامله</h3><p>پرداخت امانی و فرایند معامله فقط پس از اتصال درگاه و سرویس‌های قانونی فعال خواهد شد.</p></div>
 </div><div class="notice"><b>توجه:</b> درخواست کارشناسی و گزارش تخلف در این نسخه فقط به‌صورت محلی و موقت در مرورگر نگهداری می‌شوند؛ هیچ مرکز کارشناسی یا تیم پشتیبانی آن‌ها را دریافت نمی‌کند.</div><div id="localTrustRequests" class="local-requests"></div></div></section>
 <section class="section" id="dealTracker"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL DEAL WORKSPACE</div><h2>پیشنهادها و روند توافق</h2><div class="section-sub">مدیریت پیشنهادهای خرید ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>محدودیت نسخه فعلی:</b> پیشنهادها فقط در همین زبانه ذخیره می‌شوند؛ برای فروشنده ارسال نمی‌شوند و هیچ پرداخت، رزرو، قرارداد یا انتقال سندی انجام نمی‌شود.</div><div id="localDealTracker" class="local-deal-tracker"></div></div></section>
+<section class="section admin-panel" id="adminPanel" hidden aria-labelledby="adminPanelTitle"><div class="wrap"><div class="admin-panel-head"><div><span class="section-kicker">ADMIN WORKSPACE</span><h2 id="adminPanelTitle">مدیریت و بررسی آگهی‌ها</h2><p class="section-sub">آگهی‌های در انتظار بررسی؛ فقط مدیران مجاز به تأیید یا رد هستند.</p></div><button class="btn btn-ghost" type="button" onclick="loadAdminPendingListings()">بازخوانی فهرست</button></div><div id="adminPendingSummary" class="section-sub" aria-live="polite"></div><div id="adminPendingList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت آگهی‌ها، فهرست را بازخوانی کن.</div></div></div></section>
 </main>
 <section class="section about-section" id="about" aria-labelledby="aboutTitle">
   <div class="wrap">
@@ -459,14 +473,41 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 const SUPABASE_URL='https://pxpvjnxfrrunyajkacto.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_FrneNhZo-6eXlGWPCuYH5Q_tzzvgUR6';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,authMode='signin';
+let currentUser=null,authMode='signin',isAdminUser=false;
 function openAuth(){closeNav();document.getElementById('authError').textContent='';document.getElementById('authModal').classList.add('open');refreshAuthUI()}
 function setAuthMode(mode){authMode=mode==='signup'?'signup':'signin';const up=authMode==='signup';document.getElementById('authTitle').textContent=up?'ساخت حساب کاربری':'ورود به حساب کاربری';document.getElementById('authSignInTab').classList.toggle('active',!up);document.getElementById('authSignUpTab').classList.toggle('active',up);document.getElementById('authNameField').hidden=!up;document.getElementById('authFullName').required=up;document.getElementById('authPassword').autocomplete=up?'new-password':'current-password';document.getElementById('authHelp').textContent=up?'با ایمیل معتبر و رمز عبور حداقل ۸ نویسه حساب بسازید.':'برای ورود، ایمیل و رمز عبور خود را وارد کنید.';document.getElementById('authSubmit').textContent=up?'ثبت‌نام':'ورود';document.getElementById('authError').textContent=''}
 function refreshAuthUI(){const logged=!!currentUser;document.getElementById('authForm').hidden=logged;document.getElementById('authAccountPanel').hidden=!logged;document.getElementById('authTabs').hidden=logged;document.getElementById('authAccountEmail').textContent=logged?(currentUser.email||'حساب کاربری'):'';const nav=document.getElementById('authNavButton');if(nav)nav.textContent=logged?'حساب کاربری':'ورود / ثبت‌نام'}
+async function syncAdminAccess(){
+ const button=document.getElementById('adminNavButton'),panel=document.getElementById('adminPanel');isAdminUser=false;
+ if(currentUser){const {data,error}=await supabaseClient.from('profiles').select('role').eq('id',currentUser.id).maybeSingle();if(error)console.error('Admin role check failed:',error);isAdminUser=data?.role==='admin'}
+ if(button)button.hidden=!isAdminUser;if(panel&&!isAdminUser)panel.hidden=true;
+}
+async function openAdminPanel(){if(!currentUser||!isAdminUser){toast('دسترسی مدیر برای این حساب فعال نیست.');return}const panel=document.getElementById('adminPanel');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});await loadAdminPendingListings()}
+async function loadAdminPendingListings(){
+ if(!currentUser||!isAdminUser){toast('دسترسی غیرمجاز.');return}
+ const list=document.getElementById('adminPendingList'),summary=document.getElementById('adminPendingSummary');list.innerHTML='<div class="admin-empty">در حال دریافت آگهی‌ها…</div>';
+ const {data,error}=await supabaseClient.from('vehicle_listings').select('*, listing_images(*)').eq('status','pending').order('created_at',{ascending:true});
+ if(error){console.error('Admin listings load failed:',error);list.innerHTML='<div class="admin-empty">دریافت آگهی‌ها ناموفق بود: '+esc(error.message)+'</div>';summary.textContent='';return}
+ const rows=data||[];summary.textContent='تعداد آگهی‌های در انتظار بررسی: '+new Intl.NumberFormat('fa-IR').format(rows.length);
+ if(!rows.length){list.innerHTML='<div class="admin-empty">در حال حاضر آگهی در انتظار بررسی وجود ندارد.</div>';return}
+ list.innerHTML=rows.map(row=>{
+  const photos=(row.listing_images||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)),image=photos.length?supabaseClient.storage.from('vehicle-photos').getPublicUrl(photos[0].storage_path).data.publicUrl:'';
+  const title=(row.brand||'')+' '+(row.model||''),created=row.created_at?new Date(row.created_at).toLocaleString('fa-IR'):'—';
+  return '<article class="admin-review-card"><div>'+(image?'<img src="'+esc(image)+'" alt="تصویر '+esc(title)+'">':'<div class="admin-empty">بدون تصویر</div>')+'</div><div><h3>'+esc(title)+'</h3><div class="admin-review-meta"><span>سال: '+esc(row.model_year??'—')+'</span><span>کارکرد: '+new Intl.NumberFormat('fa-IR').format(Number(row.mileage_km)||0)+' کیلومتر</span><span>شهر: '+esc(row.city||'—')+'</span><span>قیمت: '+money(Number(row.price_irr||0)/10)+'</span></div><div class="admin-review-meta"><span>شناسه مالک: '+esc(String(row.owner_id||'').slice(0,8))+'…</span><span>ثبت: '+esc(created)+'</span></div><p>'+esc(row.description||'توضیحی ثبت نشده است.')+'</p><div class="admin-review-actions"><button class="btn btn-primary" type="button" onclick="reviewListing(\''+esc(row.id)+'\',\'approved\')">تأیید و انتشار</button><button class="btn btn-ghost" type="button" onclick="reviewListing(\''+esc(row.id)+'\',\'rejected\')">رد آگهی</button></div></div></article>';
+ }).join('');
+}
+async function reviewListing(id,status){
+ if(!currentUser||!isAdminUser){toast('دسترسی غیرمجاز.');return}if(!['approved','rejected'].includes(status))return;
+ const action=status==='approved'?'تأیید و انتشار':'رد';if(!confirm('آیا از '+action+' این آگهی مطمئن هستی؟'))return;
+ const {error}=await supabaseClient.from('vehicle_listings').update({status}).eq('id',id).eq('status','pending');
+ if(error){console.error('Listing review failed:',error);toast('تغییر وضعیت ناموفق بود: '+error.message);return}
+ toast(status==='approved'?'آگهی تأیید و برای همه کاربران منتشر شد.':'آگهی رد شد.');
+ await Promise.all([loadAdminPendingListings(),loadCloudListings()]);
+}
 async function signOutUser(){const {error}=await supabaseClient.auth.signOut();if(error){document.getElementById('authError').textContent=error.message;return}closeModal('authModal');toast('از حساب کاربری خارج شدید.')}
-document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=document.getElementById('authSubmit'),box=document.getElementById('authError');submit.disabled=true;box.textContent='';const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;try{let result;if(authMode==='signup'){const fullName=document.getElementById('authFullName').value.trim();result=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(!result.error&&!result.data.session){box.textContent='حساب ساخته شد. اگر تأیید ایمیل فعال باشد، صندوق ایمیل خود را بررسی و حساب را تأیید کنید.';return}}else{result=await supabaseClient.auth.signInWithPassword({email,password})}if(result.error)throw result.error;currentUser=result.data.user||null;refreshAuthUI();if(currentUser){closeModal('authModal');await loadCloudListings();toast(authMode==='signup'?'حساب کاربری ساخته شد.':'با موفقیت وارد شدید.')}}catch(err){box.textContent=err.message||'عملیات ناموفق بود؛ دوباره تلاش کنید.'}finally{submit.disabled=false}});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{const previousId=currentUser?.id||null;currentUser=session?.user||null;refreshAuthUI();if(previousId!==(currentUser?.id||null))loadCloudListings()});
-supabaseClient.auth.getSession().then(({data,error})=>{if(error)console.error('Supabase session:',error);currentUser=data?.session?.user||null;refreshAuthUI()});
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=document.getElementById('authSubmit'),box=document.getElementById('authError');submit.disabled=true;box.textContent='';const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;try{let result;if(authMode==='signup'){const fullName=document.getElementById('authFullName').value.trim();result=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(!result.error&&!result.data.session){box.textContent='حساب ساخته شد. اگر تأیید ایمیل فعال باشد، صندوق ایمیل خود را بررسی و حساب را تأیید کنید.';return}}else{result=await supabaseClient.auth.signInWithPassword({email,password})}if(result.error)throw result.error;currentUser=result.data.user||null;refreshAuthUI();await syncAdminAccess();if(currentUser){closeModal('authModal');await loadCloudListings();toast(authMode==='signup'?'حساب کاربری ساخته شد.':'با موفقیت وارد شدید.')}}catch(err){box.textContent=err.message||'عملیات ناموفق بود؛ دوباره تلاش کنید.'}finally{submit.disabled=false}});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{const previousId=currentUser?.id||null;currentUser=session?.user||null;refreshAuthUI();syncAdminAccess();if(previousId!==(currentUser?.id||null))loadCloudListings()});
+supabaseClient.auth.getSession().then(({data,error})=>{if(error)console.error('Supabase session:',error);currentUser=data?.session?.user||null;refreshAuthUI();syncAdminAccess()});
 const STORE='epro_session_listings_v2';
 const MAX_SESSION_CHARS=4000000;
 const TRUST_REQUESTS_KEY='epro_trust_requests_v1';
@@ -1002,7 +1043,7 @@ function renderListings(){
   const brand=document.getElementById('filterBrand').value,gear=document.getElementById('filterGear').value,seller=document.getElementById('filterSeller').value;
   const sort=document.getElementById('sort').value,view=document.getElementById('viewFilter').value;
   const validRanges=min<=max&&yearMin<=yearMax&&min>=0&&yearMin>=0&&(kmMaxRaw===''||(Number.isFinite(kmMax)&&kmMax>=0));
-  let arr=listings.filter(x=>(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.sellerName||'')+' '+(x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&Number(x.year)>=yearMin&&Number(x.year)<=yearMax&&Number(x.km)<=kmMax&&(!city||(x.city||'').toLocaleLowerCase('fa').includes(city))&&(!brand||x.brand===brand)&&(!gear||x.gear===gear)&&(!seller||(x.sellerType||'private')===seller)&&(view!=='favorites'||favorites.has(x.id)));
+  let arr=listings.filter(x=>(!x.cloudStatus||x.cloudStatus==='approved')&&(x.brand+' '+x.model+' '+(x.city||'')+' '+(x.sellerName||'')+' '+(x.sellerType==='dealer'?'نمایشگاه‌دار':'فروشنده شخصی')+' '+(x.description||'')).toLocaleLowerCase('fa').includes(q)&&Number(x.price)>=min&&Number(x.price)<=max&&Number(x.year)>=yearMin&&Number(x.year)<=yearMax&&Number(x.km)<=kmMax&&(!city||(x.city||'').toLocaleLowerCase('fa').includes(city))&&(!brand||x.brand===brand)&&(!gear||x.gear===gear)&&(!seller||(x.sellerType||'private')===seller)&&(view!=='favorites'||favorites.has(x.id)));
   if(sort==='low')arr.sort((a,b)=>a.price-b.price);
   else if(sort==='high')arr.sort((a,b)=>b.price-a.price);
   else arr.sort((a,b)=>(b.created||0)-(a.created||0));

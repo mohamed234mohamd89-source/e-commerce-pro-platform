@@ -223,7 +223,7 @@ create policy "Authenticated users create own listings" on public.vehicle_listin
 with check (owner_id = (select auth.uid()) and status in ('draft','pending') and is_sample = false);
 drop policy if exists "Owners edit own unapproved listings" on public.vehicle_listings;
 create policy "Owners edit own unapproved listings" on public.vehicle_listings for update to authenticated
-using (owner_id = (select auth.uid()) and status in ('draft','pending','rejected'))
+using (owner_id = (select auth.uid()) and status in ('draft','pending','rejected','approved'))
 with check (owner_id = (select auth.uid()) and status in ('draft','pending','rejected') and is_sample = false);
 drop policy if exists "Admins manage listings" on public.vehicle_listings;
 create policy "Admins manage listings" on public.vehicle_listings for all to authenticated

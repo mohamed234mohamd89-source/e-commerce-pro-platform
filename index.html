@@ -576,7 +576,7 @@ async function reviewSellerRequest(userId,status){
  const label=status==='approved'?'تأیید حساب فروشندگی':'رد درخواست فروشندگی';
  if(!confirm('آیا از '+label+' مطمئن هستید؟'))return;
  const {error}=await supabaseClient.rpc('review_seller_request',{p_user_id:userId,p_status:status});
- if(error){toast('ثبت نتیجه بررسی ناموفق بود: '+error.message);return}
+ if(error){toast(/Pending seller request was not found/.test(error.message)?'این درخواست دیگر در انتظار بررسی نیست؛ فهرست به‌روز شد.':'ثبت نتیجه بررسی ناموفق بود: '+error.message);await loadPendingSellerRequests();return}
  toast(status==='approved'?'حساب فروشندگی تأیید شد؛ کاربر اکنون می‌تواند آگهی ثبت کند.':'درخواست فروشندگی رد شد.');
  await loadPendingSellerRequests();
 }

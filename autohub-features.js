@@ -82,15 +82,24 @@ document.getElementById('rentalListingForm')?.addEventListener('submit',async e=
  if(currentSellerStatus!=='approved'&&!isAdminUser){toast('ثبت خودرو برای اجاره فقط برای فروشنده تأییدشده فعال است.');return}
  const val=id=>document.getElementById(id).value.trim(),num=id=>Number(document.getElementById(id).value||0);
  const daily=num('rentDaily');if(!daily||daily<1){toast('قیمت روزانه معتبر وارد کن.');return}
- const files=[...(document.getElementById('rentPhotos').files||[])];
- if(files.length>8||files.some(x=>!x.type.startsWith('image/')||x.size>12*1024*1024)){toast('حداکثر ۸ تصویر و حجم هرکدام کمتر از ۱۲ مگابایت باشد.');return}
- const listingId=crypto.randomUUID(),paths=[];
+ const photos=[...(document.getElementById('rentPhotos').files||[])],documents=[...(document.getElementById('rentDocuments').files||[])];
+ if(photos.length>8||photos.some(x=>!x.type.startsWith('image/')||x.size>12*1024*1024)){toast('حداکثر ۸ تصویر خودرو و حجم هرکدام کمتر از ۱۲ مگابایت باشد.');return}
+ const allowedDocs=['application/pdf','image/jpeg','image/png'];
+ if(documents.length>8||documents.some(x=>!allowedDocs.includes(x.type)||x.size>10*1024*1024)){toast('حداکثر ۸ مدرک PDF/JPG/PNG و حجم هرکدام کمتر از ۱۰ مگابایت باشد.');return}
+ const listingId=crypto.randomUUID(),photoPaths=[],documentPaths=[],documentRows=[];let listingSaved=false;
  try{
-  for(const file of files){const path=currentUser.id+'/rentals/'+listingId+'/'+crypto.randomUUID()+'.'+(file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg');const {error}=await supabaseClient.storage.from('vehicle-photos').upload(path,file,{contentType:file.type,cacheControl:'3600'});if(error)throw error;paths.push(path)}
-  const payload={id:listingId,owner_id:currentUser.id,title:val('rentTitle'),brand:val('rentBrand'),model:val('rentModel'),model_year:num('rentYear')||null,mileage_km:num('rentKm'),city:val('rentCity'),daily_price_irr:daily*10,weekly_price_irr:num('rentWeekly')?num('rentWeekly')*10:null,hourly_price_irr:num('rentHourly')?num('rentHourly')*10:null,deposit_irr:num('rentDeposit')*10,max_km_per_day:document.getElementById('rentMaxKm').value?num('rentMaxKm'):null,extra_km_fee_irr:num('rentExtraKm')*10,engine_status:val('rentEngine'),transmission_status:val('rentTransmission'),body_status:val('rentBody'),document_status:val('rentDocs'),delivery_terms:val('rentDelivery'),return_terms:val('rentReturn'),terms:val('rentTerms'),photo_paths:paths,status:'pending'};
-  const {error}=await supabaseClient.from('rental_listings').insert(payload);if(error)throw error;
-  e.target.reset();toast('خودرو برای بررسی مدیر ارسال شد.');await loadLeasingData();
- }catch(err){toast('ثبت خودرو ناموفق بود: '+err.message)}
+  for(const file of photos){const path=currentUser.id+'/rentals/'+listingId+'/'+crypto.randomUUID()+'.'+(file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg');const {error}=await supabaseClient.storage.from('vehicle-photos').upload(path,file,{contentType:file.type,cacheControl:'3600'});if(error)throw error;photoPaths.push(path)}
+  for(const file of documents){const ext=file.type==='application/pdf'?'pdf':file.type==='image/png'?'png':'jpg',path=currentUser.id+'/'+listingId+'/'+crypto.randomUUID()+'.'+ext;const {error}=await supabaseClient.storage.from('vehicle-documents').upload(path,file,{contentType:file.type,cacheControl:'3600'});if(error)throw error;documentPaths.push(path);documentRows.push({rental_listing_id:listingId,owner_id:currentUser.id,storage_path:path,file_name:file.name,mime_type:file.type})}
+  const payload={id:listingId,owner_id:currentUser.id,title:val('rentTitle'),brand:val('rentBrand'),model:val('rentModel'),model_year:num('rentYear')||null,mileage_km:num('rentKm'),city:val('rentCity'),daily_price_irr:daily*10,weekly_price_irr:num('rentWeekly')?num('rentWeekly')*10:null,hourly_price_irr:num('rentHourly')?num('rentHourly')*10:null,deposit_irr:num('rentDeposit')*10,max_km_per_day:document.getElementById('rentMaxKm').value?num('rentMaxKm'):null,extra_km_fee_irr:num('rentExtraKm')*10,engine_status:val('rentEngine'),transmission_status:val('rentTransmission'),body_status:val('rentBody'),document_status:val('rentDocs'),delivery_terms:val('rentDelivery'),return_terms:val('rentReturn'),terms:val('rentTerms'),photo_paths:photoPaths,status:'pending'};
+  const {error}=await supabaseClient.from('rental_listings').insert(payload);if(error)throw error;listingSaved=true;
+  if(documentRows.length){const result=await supabaseClient.from('rental_documents').insert(documentRows);if(result.error)throw result.error}
+  e.target.reset();toast('خودرو و مدارک خصوصی آن برای بررسی مدیر ارسال شدند.');await loadLeasingData();
+ }catch(err){
+  if(listingSaved)await supabaseClient.from('rental_listings').delete().eq('id',listingId);
+  if(photoPaths.length)await supabaseClient.storage.from('vehicle-photos').remove(photoPaths);
+  if(documentPaths.length)await supabaseClient.storage.from('vehicle-documents').remove(documentPaths);
+  toast('ثبت خودرو ناموفق بود: '+err.message);
+ }
 });
 async function loadPublicCampaigns(){
  const {data,error}=await supabaseClient.from('campaigns').select('*').eq('is_active',true).order('created_at',{ascending:false});
@@ -255,8 +264,15 @@ async function loadAdminAllRentals(){
  if(!isAdminUser)return;const area=document.getElementById('adminRentalListings');if(!area)return;
  const {data,error}=await supabaseClient.from('rental_listings').select('*').order('created_at',{ascending:false});
  if(error){area.innerHTML='<div class="admin-empty">دریافت آگهی‌های اجاره ناموفق بود: '+esc(error.message)+'</div>';return}
- const rows=data||[];if(!rows.length){area.innerHTML='<div class="admin-empty">آگهی اجاره‌ای ثبت نشده است.</div>';return}
- area.innerHTML=rows.map(r=>'<article class="admin-review-card"><div><h3>'+esc(r.title||r.brand+' '+r.model)+' <span class="admin-status">'+auStatus(r.status)+'</span></h3><div class="admin-review-meta"><span>'+esc(r.city)+'</span><span>روزانه '+auMoney(r.daily_price_irr)+'</span><span>مالک: '+esc(String(r.owner_id).slice(0,8))+'…</span></div><div class="admin-row-actions"><button class="btn btn-ghost" onclick="adminEditRental(\''+r.id+'\')">ویرایش سریع</button>'+(r.status!=='approved'?'<button class="btn btn-primary" onclick="adminSetRentalStatus(\''+r.id+'\',\'approved\')">تأیید و انتشار</button>':'')+(r.status!=='rejected'?'<button class="btn btn-ghost" onclick="adminSetRentalStatus(\''+r.id+'\',\'rejected\')">رد</button>':'')+'<button class="btn btn-ghost" onclick="adminDeleteRental(\''+r.id+'\')">حذف دائمی</button></div></div></article>').join('');
+ const rows=data||[];
+ const {data:docs, error:docsError}=await supabaseClient.from('rental_documents').select('id,rental_listing_id,file_name,storage_path,mime_type').order('created_at',{ascending:false});
+ let docHtml='';
+ if(!docsError&&docs?.length){
+  const signed=await Promise.all(docs.map(async d=>{const result=await supabaseClient.storage.from('vehicle-documents').createSignedUrl(d.storage_path,300);return {doc:d,url:result.data?.signedUrl||''}}));
+  docHtml='<h4>مدارک خصوصی خودروها</h4>'+signed.map(x=>'<div class="admin-review-meta">'+esc(x.doc.file_name)+' · '+esc(x.doc.mime_type||'فایل')+' '+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">مشاهده امن (۵ دقیقه)</a>':'لینک موقت در دسترس نیست')+'</div>').join('');
+ }
+ if(!rows.length){area.innerHTML='<div class="admin-empty">آگهی اجاره‌ای ثبت نشده است.</div>'+docHtml;return}
+ area.innerHTML=rows.map(r=>'<article class="admin-review-card"><div><h3>'+esc(r.title||r.brand+' '+r.model)+' <span class="admin-status">'+auStatus(r.status)+'</span></h3><div class="admin-review-meta"><span>'+esc(r.city)+'</span><span>روزانه '+auMoney(r.daily_price_irr)+'</span><span>مالک: '+esc(String(r.owner_id).slice(0,8))+'…</span></div><div class="admin-row-actions"><button class="btn btn-ghost" onclick="adminEditRental(\''+r.id+'\')">ویرایش سریع</button>'+(r.status!=='approved'?'<button class="btn btn-primary" onclick="adminSetRentalStatus(\''+r.id+'\',\'approved\')">تأیید و انتشار</button>':'')+(r.status!=='rejected'?'<button class="btn btn-ghost" onclick="adminSetRentalStatus(\''+r.id+'\',\'rejected\')">رد</button>':'')+'<button class="btn btn-ghost" onclick="adminDeleteRental(\''+r.id+'\')">حذف دائمی</button></div></div></article>').join('')+docHtml;
 }
 async function adminSetRentalStatus(id,status){
  if(!isAdminUser||!['approved','rejected'].includes(status)||!confirm('وضعیت آگهی اجاره تغییر کند؟'))return;
@@ -264,11 +280,14 @@ async function adminSetRentalStatus(id,status){
  if(error){toast(error.message);return}toast('وضعیت آگهی اجاره تغییر کرد.');await Promise.all([loadAdminAllRentals(),loadLeasingData()]);
 }
 async function adminDeleteRental(id){
- if(!isAdminUser||!confirm('آگهی اجاره و درخواست‌های وابسته به آن حذف شوند؟'))return;
- const row=auRentalRows.find(x=>x.id===id);const {error}=await supabaseClient.from('rental_listings').delete().eq('id',id);
+ if(!isAdminUser||!confirm('آگهی اجاره، مدارک خصوصی و درخواست‌های وابسته به آن حذف شوند؟'))return;
+ const row=auRentalRows.find(x=>x.id===id);
+ const {data:docs}=await supabaseClient.from('rental_documents').select('storage_path').eq('rental_listing_id',id);
+ const {error}=await supabaseClient.from('rental_listings').delete().eq('id',id);
  if(error){toast('حذف ناموفق بود: '+error.message);return}
  if(row?.photo_paths?.length)await supabaseClient.storage.from('vehicle-photos').remove(row.photo_paths);
- toast('آگهی اجاره حذف شد.');await Promise.all([loadAdminAllRentals(),loadLeasingData()]);
+ const privatePaths=(docs||[]).map(x=>x.storage_path);if(privatePaths.length)await supabaseClient.storage.from('vehicle-documents').remove(privatePaths);
+ toast('آگهی اجاره، مدارک و درخواست‌های وابسته حذف شدند.');await Promise.all([loadAdminAllRentals(),loadLeasingData()]);
 }
 async function adminEditRental(id){
  if(!isAdminUser)return;const row=auRentalRows.find(x=>x.id===id);if(!row)return;

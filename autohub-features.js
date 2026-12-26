@@ -20,7 +20,8 @@ function renderOwnerRentalListings(){
  if(!mine.length){area.innerHTML='';return}
  area.innerHTML='<h3>خودروهای ثبت‌شده من برای اجاره</h3>'+mine.map(x=>'<article class="admin-review-card"><div><h3>'+esc(x.title||x.brand+' '+x.model)+'</h3><div class="admin-review-meta"><span>'+esc(x.city)+'</span><span>وضعیت: '+auStatus(x.status)+'</span><span>روزانه: '+auMoney(x.daily_price_irr)+'</span></div></div></article>').join('');
 }
-\nfunction renderRentalListings(){
+
+function renderRentalListings(){
  const area=document.getElementById('rentalListingArea');if(!area)return;
  const city=(document.getElementById('rentFilterCity')?.value||'').trim().toLocaleLowerCase('fa');
  const unit=document.getElementById('rentFilterType')?.value||'';

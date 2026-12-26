@@ -163,6 +163,49 @@ create trigger rental_booking_protect_update
 before update on public.rental_bookings
 for each row execute function public.protect_rental_booking_update();
 
+-- Private rental vehicle documents. These files are never publicly readable.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('vehicle-documents','vehicle-documents',false,15728640,array['application/pdf','image/jpeg','image/png'])
+on conflict (id) do update set public = false, file_size_limit = 15728640,
+  allowed_mime_types = array['application/pdf','image/jpeg','image/png'];
+
+create table if not exists public.rental_documents (
+  id uuid primary key default gen_random_uuid(),
+  rental_listing_id uuid not null references public.rental_listings(id) on delete cascade,
+  owner_id uuid not null references public.profiles(id) on delete cascade,
+  storage_path text not null unique,
+  file_name text not null,
+  mime_type text,
+  created_at timestamptz not null default now()
+);
+create index if not exists rental_documents_listing_idx on public.rental_documents(rental_listing_id);
+alter table public.rental_documents enable row level security;
+drop policy if exists "Owners and admins read rental documents" on public.rental_documents;
+create policy "Owners and admins read rental documents" on public.rental_documents for select to authenticated
+using (owner_id = (select auth.uid()) or (select public.is_admin()));
+drop policy if exists "Owners add own rental documents" on public.rental_documents;
+create policy "Owners add own rental documents" on public.rental_documents for insert to authenticated
+with check (owner_id = (select auth.uid()) and exists (
+  select 1 from public.rental_listings l where l.id = rental_listing_id and l.owner_id = (select auth.uid())
+));
+drop policy if exists "Owners and admins delete rental documents" on public.rental_documents;
+create policy "Owners and admins delete rental documents" on public.rental_documents for delete to authenticated
+using (owner_id = (select auth.uid()) or (select public.is_admin()));
+
+drop policy if exists "Owners delete own pending rental listings" on public.rental_listings;
+create policy "Owners delete own pending rental listings" on public.rental_listings for delete to authenticated
+using (owner_id = (select auth.uid()) and status in ('pending','rejected'));
+
+drop policy if exists "Owners upload own rental documents" on storage.objects;
+create policy "Owners upload own rental documents" on storage.objects for insert to authenticated
+with check (bucket_id = 'vehicle-documents' and (storage.foldername(name))[1] = (select auth.uid())::text);
+drop policy if exists "Owners and admins read rental documents" on storage.objects;
+create policy "Owners and admins read rental documents" on storage.objects for select to authenticated
+using (bucket_id = 'vehicle-documents' and ((storage.foldername(name))[1] = (select auth.uid())::text or (select public.is_admin())));
+drop policy if exists "Owners and admins delete rental documents" on storage.objects;
+create policy "Owners and admins delete rental documents" on storage.objects for delete to authenticated
+using (bucket_id = 'vehicle-documents' and ((storage.foldername(name))[1] = (select auth.uid())::text or (select public.is_admin())));
+
 -- Storage: admins can upload campaign art into the existing public vehicle-photos bucket.
 drop policy if exists "Admins upload campaign images" on storage.objects;
 create policy "Admins upload campaign images" on storage.objects for insert to authenticated

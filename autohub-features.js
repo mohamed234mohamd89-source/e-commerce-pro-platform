@@ -42,8 +42,11 @@ async function requestRental(id){
  if(!currentUser){toast('برای درخواست اجاره ابتدا وارد حساب کاربری شو.');openAuth();return}
  const x=auRentalRows.find(a=>a.id===id&&a.status==='approved');if(!x)return;
  const start=document.getElementById('rentStart-'+id).value,end=document.getElementById('rentEnd-'+id).value;
- const unit=document.getElementById('rentUnit-'+id).value,count=Number(document.getElementById('rentCount-'+id).value);
- if(!start||!end||new Date(end)<=new Date(start)||!Number.isInteger(count)||count<1){toast('زمان شروع، پایان و تعداد واحد را درست وارد کن.');return}
+ const unit=document.getElementById('rentUnit-'+id).value;
+ if(!start||!end||new Date(end)<=new Date(start)){toast('زمان شروع و پایان را درست وارد کن.');return}
+ const hours=(new Date(end)-new Date(start))/3600000,days=hours/24;
+ const count=unit==='hourly'?Math.ceil(hours):unit==='weekly'?Math.ceil(days/7):Math.ceil(days);
+ if(!Number.isFinite(count)||count<1){toast('مدت اجاره معتبر نیست.');return}
  const rate=unit==='hourly'?Number(x.hourly_price_irr):unit==='weekly'?Number(x.weekly_price_irr):Number(x.daily_price_irr);
  if(!rate){toast('تعرفه انتخاب‌شده ثبت نشده است.');return}
  const total=rate*count,deposit=Number(x.deposit_irr||0);
@@ -127,7 +130,7 @@ document.getElementById('campaignForm')?.addEventListener('submit',async e=>{
  }catch(err){toast('ذخیره کمپین ناموفق بود: '+err.message)}
 });
 async function toggleCampaign(id,is_active){if(!isAdminUser)return;const {error}=await supabaseClient.from('campaigns').update({is_active}).eq('id',id);if(error){toast(error.message);return}await loadAdminCampaigns();await loadPublicCampaigns()}
-async function deleteCampaign(id){if(!isAdminUser||!confirm('این کمپین حذف شود؟'))return;const {error}=await supabaseClient.from('campaigns').delete().eq('id',id);if(error){toast(error.message);return}toast('کمپین حذف شد.');await loadAdminCampaigns();await loadPublicCampaigns()}
+async function deleteCampaign(id){if(!isAdminUser||!confirm('این کمپین حذف شود؟'))return;const row=auCampaignRows.find(x=>x.id===id);const {error}=await supabaseClient.from('campaigns').delete().eq('id',id);if(error){toast(error.message);return}if(row?.image_path)await supabaseClient.storage.from('vehicle-photos').remove([row.image_path]);toast('کمپین حذف شد.');await loadAdminCampaigns();await loadPublicCampaigns()}
 async function loadAdminAllListings(){
  if(!isAdminUser)return;const area=document.getElementById('adminAllListings');if(!area)return;
  const {data,error}=await supabaseClient.from('vehicle_listings').select('*, listing_images(*)').order('created_at',{ascending:false});

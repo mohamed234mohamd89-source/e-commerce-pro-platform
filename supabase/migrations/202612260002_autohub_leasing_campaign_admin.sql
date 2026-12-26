@@ -154,6 +154,10 @@ begin
     if new.status not in ('accepted','rejected','completed') then
       raise exception 'Invalid rental booking status';
     end if;
+    if old.status = 'requested' and new.status not in ('accepted','rejected')
+      or old.status = 'accepted' and new.status <> 'completed' then
+      raise exception 'Invalid rental booking state transition';
+    end if;
   end if;
   return new;
 end;

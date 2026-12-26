@@ -139,6 +139,10 @@ drop policy if exists "Admins delete campaign images" on storage.objects;
 create policy "Admins delete campaign images" on storage.objects for delete to authenticated
 using (bucket_id = 'vehicle-photos' and name like 'campaigns/%' and (select public.is_admin()));
 
+drop policy if exists "Admins delete vehicle photos" on storage.objects;
+create policy "Admins delete vehicle photos" on storage.objects for delete to authenticated
+using (bucket_id = 'vehicle-photos' and (select public.is_admin()));
+
 create or replace function public.set_campaign_updated_at()
 returns trigger language plpgsql set search_path = ''
 as $$ begin new.updated_at = now(); return new; end; $$;

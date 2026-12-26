@@ -23,10 +23,10 @@ function renderOwnerRentalListings(){
 
 function renderRentalListings(){
  const area=document.getElementById('rentalListingArea');if(!area)return;
- const city=(document.getElementById('rentFilterCity')?.value||'').trim().toLocaleLowerCase('fa');
+ const city=(document.getElementById('rentFilterCity')?.value||'').trim().toLocaleLowerCase('fa');\n const vehicle=(document.getElementById('rentFilterVehicle')?.value||'').trim().toLocaleLowerCase('fa');
  const unit=document.getElementById('rentFilterType')?.value||'';
  const max=Number(document.getElementById('rentFilterPrice')?.value||0);
- const rows=auRentalRows.filter(x=>x.status==='approved'&&(!city||String(x.city||'').toLocaleLowerCase('fa').includes(city))&&(!unit||(unit==='hourly'?x.hourly_price_irr:unit==='weekly'?x.weekly_price_irr:x.daily_price_irr))&&(!max||Number(x.daily_price_irr)<=max));
+ const rows=auRentalRows.filter(x=>x.status==='approved'&&(!city||String(x.city||'').toLocaleLowerCase('fa').includes(city))&&(!vehicle||[x.title,x.brand,x.model].some(v=>String(v||'').toLocaleLowerCase('fa').includes(vehicle)))&&(!unit||(unit==='hourly'?x.hourly_price_irr:unit==='weekly'?x.weekly_price_irr:x.daily_price_irr))&&(!max||Number(x.daily_price_irr)<=max));
  if(!rows.length){area.innerHTML='<div class="admin-empty">خودروی تأییدشده‌ای با این فیلترها پیدا نشد.</div>';return}
  area.innerHTML=rows.map(x=>{
   const photo=(x.photo_paths||[])[0],img=photo?auImage(photo):'';

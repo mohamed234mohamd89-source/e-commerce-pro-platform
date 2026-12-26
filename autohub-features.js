@@ -96,12 +96,12 @@ async function loadPublicCampaigns(){
  const {data,error}=await supabaseClient.from('campaigns').select('*').eq('is_active',true).order('created_at',{ascending:false});
  if(error){console.warn('Campaigns unavailable:',error.message);return}
  const now=Date.now(),rows=(data||[]).filter(c=>(!c.starts_at||new Date(c.starts_at).getTime()<=now)&&(!c.ends_at||new Date(c.ends_at).getTime()>now));
- const home=rows.find(c=>c.placement==='home_top'),slot=document.getElementById('homeCampaigns');
- if(slot&&home){const img=home.image_path?auImage(home.image_path):'';slot.innerHTML=(img?'<img src="'+esc(img)+'" alt="'+esc(home.title)+'">':'')+'<div class="autohub-campaign-copy"><h3>'+esc(home.title)+'</h3><p>'+esc(home.slogan||'')+'</p>'+(home.target_url?'<a class="btn btn-primary" href="'+esc(home.target_url)+'" target="_blank" rel="noopener">مشاهده جشنواره</a>':'')+'</div>';slot.classList.add('show')}
- const mid=rows.find(c=>c.placement==='home_mid'),midSlot=document.getElementById('midCampaigns');
- if(midSlot&&mid){midSlot.innerHTML='<div class="autohub-campaign show"><div class="autohub-campaign-copy"><h3>'+esc(mid.title)+'</h3><p>'+esc(mid.slogan||'')+'</p>'+(mid.target_url?'<a href="'+esc(mid.target_url)+'" target="_blank" rel="noopener">مشاهده</a>':'')+'</div>'+(mid.image_path?'<img src="'+esc(auImage(mid.image_path))+'" alt="'+esc(mid.title)+'">':'')+'</div>'}
- const leasing=rows.find(c=>c.placement==='leasing'),leaseSlot=document.getElementById('leasingCampaigns');
- if(leaseSlot&&leasing){leaseSlot.innerHTML='<div class="autohub-campaign show"><div class="autohub-campaign-copy"><h3>'+esc(leasing.title)+'</h3><p>'+esc(leasing.slogan||'')+'</p></div>'+(leasing.image_path?'<img src="'+esc(auImage(leasing.image_path))+'" alt="'+esc(leasing.title)+'">':'')+'</div>'}
+ const render=c=>{
+  const artwork=c.image_path?(c.target_url?'<a href="'+esc(c.target_url)+'" target="_blank" rel="noopener"><img src="'+esc(auImage(c.image_path))+'" alt="'+esc(c.title)+'"></a>':'<img src="'+esc(auImage(c.image_path))+'" alt="'+esc(c.title)+'">'):'';
+  return '<div class="autohub-campaign show"><div class="autohub-campaign-copy"><h3>'+esc(c.title)+'</h3><p>'+esc(c.slogan||'')+'</p>'+(c.target_url?'<a class="btn btn-primary" href="'+esc(c.target_url)+'" target="_blank" rel="noopener">مشاهده جشنواره</a>':'')+'</div>'+artwork+'</div>';
+ };
+ const slots={home_top:document.getElementById('homeCampaigns'),home_mid:document.getElementById('midCampaigns'),leasing:document.getElementById('leasingCampaigns')};
+ Object.entries(slots).forEach(([placement,slot])=>{if(!slot)return;const campaign=rows.find(c=>c.placement===placement);slot.innerHTML=campaign?render(campaign):'';});
 }
 async function loadAdminCampaigns(){
  if(!isAdminUser)return;const area=document.getElementById('adminCampaignList');if(!area)return;

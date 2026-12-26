@@ -133,7 +133,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $protect$
 begin
   if auth.uid() is not null and not public.is_admin() then
     if new.rental_listing_id is distinct from old.rental_listing_id
@@ -157,7 +157,7 @@ begin
   end if;
   return new;
 end;
-$;
+$protect$;
 drop trigger if exists rental_booking_protect_update on public.rental_bookings;
 create trigger rental_booking_protect_update
 before update on public.rental_bookings

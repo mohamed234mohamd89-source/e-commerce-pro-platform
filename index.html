@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6f9">
-<meta name="description" content="E-commerce Pro؛ تجربه‌ای حرفه‌ای برای جست‌وجو، ثبت، مدیریت و مقایسه آگهی‌های خودرو."><meta name="robots" content="index,follow"><meta property="og:title" content="E-commerce Pro | بازار هوشمند خودرو"><meta property="og:description" content="جست‌وجو، ثبت و مقایسه آگهی خودرو در یک تجربه ساده و حرفه‌ای."><meta property="og:type" content="website"><meta property="og:url" content="https://mohamed234mohamd89-source.github.io/e-commerce-pro-platform/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mohamed234mohamd89-source.github.io/e-commerce-pro-platform/"><link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>E-commerce Pro | بازار هوشمند خودرو</title>
+<meta name="description" content="AutoHub؛ تجربه‌ای حرفه‌ای برای جست‌وجو، ثبت، مدیریت و مقایسه آگهی‌های خودرو."><meta name="robots" content="index,follow"><meta property="og:title" content="AutoHub | بازار هوشمند خودرو"><meta property="og:description" content="جست‌وجو، ثبت و مقایسه آگهی خودرو در یک تجربه ساده و حرفه‌ای."><meta property="og:type" content="website"><meta property="og:url" content="https://mohamed234mohamd89-source.github.io/e-commerce-pro-platform/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mohamed234mohamd89-source.github.io/e-commerce-pro-platform/"><link rel="icon" type="image/svg+xml" href="autohub-mark.svg">
+<title>AutoHub | بازار هوشمند خودرو</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 .view-off{display:none!important}.navlinks a.active{color:var(--red2)!important;font-weight:800}main{min-height:60vh}section{scroll-margin-top:80px}:root{color-scheme:dark;--bg:#101114;--panel:#181a20;--panel2:#20232b;--line:#2c303a;--muted:#9ca3af;--text:#f4f5f7;--red:#ed343e;--red2:#ff5962;--green:#44c58a;--radius:18px;--shadow:0 18px 55px #0008;--surface:#111318;--surface-text:#fff;--header:#101114ef;--hero-bg:linear-gradient(180deg,#15171c,#101114);--soft:#ffffff0b;--soft-hover:#ffffff15;--border-soft:#ffffff12}
@@ -329,11 +329,32 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 .admin-empty{padding:28px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
 @media(max-width:560px){.admin-review-card{grid-template-columns:1fr}.admin-review-card img{height:180px}}
 </style>
+<style>
+/* AutoHub identity and new workflows */
+.brand{font-size:24px;gap:13px}.brand-mark{width:52px;height:52px;border-radius:15px}.brand-mark svg{width:34px}
+.autohub-campaign{display:none;margin:18px auto 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.autohub-campaign.show{display:grid;grid-template-columns:1.2fr .8fr;min-height:150px}
+.autohub-campaign img{width:100%;height:100%;min-height:150px;max-height:220px;object-fit:cover}
+.autohub-campaign-copy{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.autohub-campaign-copy h3{margin:0;font-size:22px}.autohub-campaign-copy p{margin:0;color:var(--muted);line-height:1.9}
+.lease-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lease-card,.campaign-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.lease-card img,.campaign-card img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:var(--panel2)}
+.lease-card h3,.campaign-card h3{margin:0}.lease-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.lease-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lease-prices div{background:var(--panel2);border-radius:10px;padding:9px}.lease-prices small{display:block;color:var(--muted);font-size:11px}.lease-prices b{font-size:13px}
+.lease-form-grid,.campaign-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lease-booking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.lease-booking input,.lease-booking select{min-width:0;width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)}
+.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 10px}
+.admin-status{font-size:12px;border-radius:20px;padding:4px 9px;background:var(--panel2);color:var(--muted)}
+.admin-row-actions{display:flex;gap:7px;flex-wrap:wrap}
+.campaign-preview{border:1px dashed var(--line);border-radius:14px;padding:12px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.brand{font-size:18px}.brand-mark{width:43px;height:43px}.autohub-campaign.show{grid-template-columns:1fr}.autohub-campaign img{max-height:170px}.lease-grid{grid-template-columns:1fr}.lease-form-grid,.campaign-form-grid{grid-template-columns:1fr}.lease-booking{grid-template-columns:1fr}.lease-prices{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 30" fill="none"><path d="M5 20h3l3-8c.8-2 2-3 4-3h11c2 0 3.4 1 4.5 3l4 8h2v5h-4a4 4 0 0 1-8 0H16a4 4 0 0 1-8 0H5v-5Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 13h14l3 6H11l2-6Z" fill="white" opacity=".75"/></svg></span>E-commerce Pro</a>
-<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">بازار خودرو</a><a href="#buyerMatch" onclick="closeNav()">انتخاب و قیمت</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی</a><a href="#sellerPanel" onclick="closeNav()">پنل من</a><a href="#about" onclick="closeNav()">درباره</a></nav>
+<a class="brand" href="#"><span class="brand-mark"><img src="autohub-mark.svg" alt="" style="width:100%;height:100%;display:block;border-radius:inherit"></span>AutoHub</a>
+<nav class="navlinks" id="mainNav" aria-label="منوی اصلی"><a href="#market" onclick="closeNav()">بازار خودرو</a><a href="#buyerMatch" onclick="closeNav()">انتخاب و قیمت</a><a href="#inspectionCenter" onclick="closeNav()">کارشناسی</a><a href="#leasing" onclick="closeNav()">اجاره و لیزینگ</a><a href="#sellerPanel" onclick="closeNav()">پنل من</a><a href="#about" onclick="closeNav()">درباره</a></nav>
 <div class="nav-actions"><button class="btn btn-ghost auth-nav-btn" id="authNavButton" type="button" onclick="openAuth()">ورود / ثبت‌نام</button><button class="btn btn-ghost auth-nav-btn" id="adminNavButton" type="button" onclick="openAdminPanel()" hidden>مدیریت</button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="فعال‌کردن حالت روشن" title="تغییر پوسته"><span id="themeIcon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><button class="btn btn-primary" onclick="openListing()">＋ ثبت آگهی</button><button class="menu-btn" id="menuButton" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleNav()">☰</button></div>
 </div></header>
 <main>
@@ -343,10 +364,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <p class="hero-copy">جست‌وجو، مقایسه و ثبت آگهی خودرو در یک تجربه ساده و حرفه‌ای. مشخصات را بررسی کن و با دید بازتری برای انتخاب خودروی بعدی تصمیم بگیر.</p>
 <div class="hero-buttons"><button class="btn btn-primary" onclick="goTo('market')">مشاهده آگهی‌ها <span>←</span></button></div>
 </div>
-<div class="hero-visual"><span class="visual-index">E-P / AUTOMOTIVE</span>
+<div class="hero-visual"><span class="visual-index">AUTOHUB / AUTOMOTIVE</span>
 <img class="hero-photo" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt="نمای یک خودروی اسپرت در فضای شهری" loading="eager" referrerpolicy="no-referrer">
 <span class="visual-caption">انتخاب آگاهانه، معامله مطمئن‌تر</span></div></div>
-<div class="search-area">
+<div id="homeCampaigns" class="autohub-campaign" aria-live="polite"></div><div class="search-area">
 <div class="field"><label>جست‌وجوی خودرو</label><input id="q" placeholder="نام برند، مدل، فروشنده یا توضیحات..." oninput="renderListings()"></div>
 <div class="field"><label>حداقل قیمت (تومان)</label><input id="minPrice" type="number" min="0" placeholder="بدون محدودیت" oninput="renderListings()"></div>
 <div class="field"><label>حداکثر قیمت (تومان)</label><input id="maxPrice" type="number" min="0" placeholder="بدون محدودیت" oninput="renderListings()"></div>
@@ -370,7 +391,40 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <div id="listingArea"></div>
 <div class="notice"><span>ⓘ</span><div><b>تفکیک آگهی نمونه از آگهی واقعی:</b> موارد دارای برچسب «نمونه آموزشی» فقط برای نمایش امکانات کاتالوگ‌اند؛ قیمت و مشخصات آن‌ها فرضی است و امکان تماس، پیشنهاد خرید یا معامله ندارند. آگهی‌های کاربران در پایگاه داده ذخیره و پس از تأیید مدیر برای همه نمایش داده می‌شوند.</div></div>
 </div></section>
-<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌های ثبت‌شده در سایت؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در سایت است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">MY LISTINGS</div><h2>مدیریت آگهی‌های من</h2><div class="section-sub">آگهی‌های ثبت‌شده با حساب کاربری خودت را ببین، ویرایش یا حذف کن و وضعیت بررسی هرکدام را پیگیری کن.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-dashboard"><div id="sellerNotifications" aria-live="polite"></div><div class="seller-dashboard-summary" id="sellerDashboardSummary"></div><div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div></div></div></section>
+
+<section class="section" id="leasing"><div class="wrap">
+<div class="section-head"><div><div class="section-kicker">AUTOHUB LEASING</div><h2>اجاره و لیزینگ خودرو</h2><div class="section-sub">ثبت خودرو برای اجاره، مشاهده شرایط واقعی و ارسال درخواست رزرو به مالک.</div></div></div>
+<div class="notice"><b>شفافیت اجاره:</b> مبلغ نمایش‌داده‌شده بر اساس تعرفه ثبت‌شده مالک محاسبه می‌شود. ودیعه، سقف کیلومتر، هزینه کیلومتر اضافه و شرایط تحویل پیش از ارسال درخواست نمایش داده می‌شوند. پرداخت و عقد قرارداد در خارج از این سامانه انجام می‌شود.</div>
+<div class="feature" style="margin:18px 0"><h3>ثبت خودرو توسط مالک</h3><p class="section-sub">ثبت خودرو فقط برای حساب فروشندگی تأییدشده فعال است و آگهی پس از بررسی مدیر منتشر می‌شود.</p>
+<form id="rentalListingForm"><div class="lease-form-grid">
+<div class="field"><label for="rentTitle">عنوان آگهی *</label><input id="rentTitle" required maxlength="100" placeholder="مثلاً اجاره پژو ۲۰۷ اتومات"></div>
+<div class="field"><label for="rentBrand">برند *</label><input id="rentBrand" required maxlength="60"></div>
+<div class="field"><label for="rentModel">مدل *</label><input id="rentModel" required maxlength="60"></div>
+<div class="field"><label for="rentYear">سال ساخت</label><input id="rentYear" type="number" min="1300" max="1600"></div>
+<div class="field"><label for="rentKm">کارکرد (کیلومتر)</label><input id="rentKm" type="number" min="0" value="0"></div>
+<div class="field"><label for="rentCity">شهر *</label><input id="rentCity" required maxlength="60"></div>
+<div class="field"><label for="rentHourly">قیمت ساعتی (تومان)</label><input id="rentHourly" type="number" min="0"></div>
+<div class="field"><label for="rentDaily">قیمت روزانه (تومان) *</label><input id="rentDaily" type="number" min="1" required></div>
+<div class="field"><label for="rentWeekly">قیمت هفتگی (تومان)</label><input id="rentWeekly" type="number" min="0"></div>
+<div class="field"><label for="rentDeposit">مبلغ ودیعه (تومان)</label><input id="rentDeposit" type="number" min="0" value="0"></div>
+<div class="field"><label for="rentMaxKm">سقف کیلومتر مجاز در روز</label><input id="rentMaxKm" type="number" min="0" placeholder="مثلاً ۲۰۰"></div>
+<div class="field"><label for="rentExtraKm">هزینه هر کیلومتر اضافه (تومان)</label><input id="rentExtraKm" type="number" min="0" value="0"></div>
+<div class="field"><label for="rentEngine">وضعیت فنی موتور</label><input id="rentEngine" maxlength="120" placeholder="شرح وضعیت"></div>
+<div class="field"><label for="rentTransmission">وضعیت گیربکس</label><input id="rentTransmission" maxlength="120"></div>
+<div class="field"><label for="rentBody">سلامت بدنه</label><input id="rentBody" maxlength="120"></div>
+<div class="field"><label for="rentDocs">وضعیت مدارک خودرو</label><input id="rentDocs" maxlength="160"></div>
+<div class="field"><label for="rentPhotos">تصاویر خودرو</label><input id="rentPhotos" type="file" accept="image/*" multiple></div>
+</div>
+<div class="field"><label for="rentDelivery">شرایط تحویل</label><textarea id="rentDelivery" rows="2" maxlength="1000"></textarea></div>
+<div class="field"><label for="rentReturn">شرایط بازگشت</label><textarea id="rentReturn" rows="2" maxlength="1000"></textarea></div>
+<div class="field"><label for="rentTerms">سایر شرایط اجاره</label><textarea id="rentTerms" rows="2" maxlength="1500"></textarea></div>
+<div class="modal-actions"><button class="btn btn-primary" type="submit">ثبت خودرو برای بررسی</button></div></form></div>
+<div class="section-head"><div><h3>خودروهای قابل اجاره</h3><p class="section-sub">فقط آگهی‌های تأییدشده نمایش داده می‌شوند.</p></div></div>
+<div class="lease-form-grid" style="margin-bottom:14px"><div class="field"><label for="rentFilterCity">شهر</label><input id="rentFilterCity" placeholder="فیلتر شهر" oninput="renderRentalListings()"></div><div class="field"><label for="rentFilterType">نوع تعرفه</label><select id="rentFilterType" onchange="renderRentalListings()"><option value="">همه</option><option value="hourly">ساعتی</option><option value="daily">روزانه</option><option value="weekly">هفتگی</option></select></div><div class="field"><label for="rentFilterPrice">حداکثر قیمت روزانه (تومان)</label><input id="rentFilterPrice" type="number" min="0" oninput="renderRentalListings()"></div></div>
+<div id="rentalListingArea" class="lease-grid" aria-live="polite"><div class="admin-empty">در حال دریافت خودروهای اجاره‌ای…</div></div>
+<div class="section-head" style="margin-top:28px"><div><h3>درخواست‌های اجاره من</h3><p class="section-sub">وضعیت درخواست‌های ثبت‌شده و پاسخ مالک را پیگیری کن.</p></div></div>
+<div id="rentalBookingArea" class="admin-panel-list" aria-live="polite"></div>
+</div></section>\n<section class="section" id="priceInsight"><div class="wrap"><div class="section-head"><div><div class="section-kicker">PRICE INSIGHT</div><h2>بررسی قیمت آگهی‌های مشابه</h2><div class="section-sub">مقایسه آماری فقط بر پایه آگهی‌های ثبت‌شده در سایت؛ نه قیمت روز بازار.</div></div></div><div class="feature"><div class="field"><label for="priceBaseListing">خودروی مبنا را انتخاب کن</label><select id="priceBaseListing" onchange="clearPriceInsight()"><option value="">ابتدا یک آگهی ثبت کن</option></select></div><div class="modal-actions"><button type="button" class="btn btn-primary" onclick="analyzeLocalPrices()">بررسی آگهی‌های مشابه</button></div><div id="priceInsightResult" class="section-sub" aria-live="polite">برای شروع، یک آگهی از فهرست انتخاب کن.</div></div><div class="notice"><b>محدودیت مهم:</b> نتیجه فقط خلاصه قیمت‌های ثبت‌شده در سایت است. با کمتر از سه آگهی مشابه، نتیجه عددی ارائه نمی‌شود. این ابزار قیمت کارشناسی یا ارزش واقعی بازار را تعیین نمی‌کند.</div></div></section><section class="section" id="sellerPanel"><div class="wrap"><div class="section-head"><div><div class="section-kicker">MY LISTINGS</div><h2>مدیریت آگهی‌های من</h2><div class="section-sub">آگهی‌های ثبت‌شده با حساب کاربری خودت را ببین، ویرایش یا حذف کن و وضعیت بررسی هرکدام را پیگیری کن.</div></div><button class="btn btn-primary" type="button" onclick="openListing()">＋ ثبت آگهی جدید</button></div><div class="seller-dashboard"><div id="sellerNotifications" aria-live="polite"></div><div class="seller-dashboard-summary" id="sellerDashboardSummary"></div><div class="seller-dashboard-list" id="sellerDashboardList" aria-live="polite"></div></div></div></section>
 <section class="section" id="how"><div class="wrap"><div class="section-head"><div><div class="section-kicker">SIMPLE EXPERIENCE</div><h2>از جست‌وجو تا انتخاب</h2><div class="section-sub">ابزارهای کاربردی برای بررسی بهتر گزینه‌ها</div></div></div><div class="feature-grid">
 <div class="feature"><div class="feature-icon">⌕</div><h3>جست‌وجوی هدفمند</h3><p>آگهی‌ها را بر اساس نام خودرو، قیمت و مشخصات پیدا کن.</p></div>
 <div class="feature"><div class="feature-icon">⇄</div><h3>مقایسه خودروها</h3><p>مشخصات خودروهای انتخابی را کنار هم ببین و تفاوت‌ها را بررسی کن.</p></div>
@@ -381,16 +435,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
 <section class="section" id="inspectionCenter"><div class="wrap"><div class="section-head"><div><div class="section-kicker">VEHICLE INSPECTION WORKSPACE</div><h2>مرکز کارشناسی و ارزیابی خودرو</h2><div class="section-sub">چک‌لیست ساختاریافته برای ثبت نتایج بررسی هر خودرو و آماده‌سازی گزارش شخصی.</div></div></div><div class="notice"><b>محدودیت مهم:</b> این بخش ابزار ثبت نتایج است، نه دستگاه تشخیص یا کارشناسی رسمی. نتیجه‌ها فقط بر اساس بررسی‌هایی است که خودت ثبت می‌کنی؛ هیچ کارشناس یا مرکز بیرونی این اطلاعات را تأیید نکرده است. برای معامله، کارشناسی حضوری توسط متخصص مستقل ضروری است.</div><div id="inspectionCenterBody" class="inspection-center" aria-live="polite"></div></div></section>
 <section class="section" id="trust"><div class="wrap"><div class="section-head"><div><div class="section-kicker">TRUST & TRANSPARENCY</div><h2>درخواست‌های کارشناسی و گزارش تخلف</h2></div></div><div class="notice"><b>توجه:</b> این درخواست‌ها فعلاً فقط در همین مرورگر نگهداری می‌شوند و برای کسی ارسال نمی‌شوند.</div><div id="localTrustRequests" class="local-requests"></div></div></section>
 <section class="section" id="dealTracker"><div class="wrap"><div class="section-head"><div><div class="section-kicker">LOCAL DEAL WORKSPACE</div><h2>پیشنهادها و روند توافق</h2><div class="section-sub">مدیریت پیشنهادهای خرید ثبت‌شده در همین نشست.</div></div></div><div class="notice"><b>محدودیت نسخه فعلی:</b> پیشنهادها فقط در همین زبانه ذخیره می‌شوند؛ برای فروشنده ارسال نمی‌شوند و هیچ پرداخت، رزرو، قرارداد یا انتقال سندی انجام نمی‌شود.</div><div id="localDealTracker" class="local-deal-tracker"></div></div></section>
-<section class="section admin-panel" id="adminPanel" hidden aria-labelledby="adminPanelTitle"><div class="wrap"><div class="admin-panel-head"><div><span class="section-kicker">ADMIN WORKSPACE</span><h2 id="adminPanelTitle">مدیریت و بررسی آگهی‌ها</h2><p class="section-sub">آگهی‌های در انتظار بررسی؛ فقط مدیران مجاز به تأیید یا رد هستند.</p></div><button class="btn btn-ghost" type="button" onclick="Promise.all([loadAdminPendingListings(),loadPendingSellerRequests()])">بازخوانی فهرست</button></div><h3>درخواست‌های حساب فروشندگی</h3><div id="pendingSellerSummary" class="section-sub" aria-live="polite"></div><div id="pendingSellerList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت درخواست‌ها، فهرست را بازخوانی کن.</div></div><h3>آگهی‌های در انتظار بررسی</h3><div id="adminPendingSummary" class="section-sub" aria-live="polite"></div><div id="adminPendingList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت آگهی‌ها، فهرست را بازخوانی کن.</div></div></div></section>
+<section class="section admin-panel" id="adminPanel" hidden aria-labelledby="adminPanelTitle"><div class="wrap"><div class="admin-panel-head"><div><span class="section-kicker">ADMIN WORKSPACE</span><h2 id="adminPanelTitle">مدیریت و بررسی آگهی‌ها</h2><p class="section-sub">آگهی‌های در انتظار بررسی؛ فقط مدیران مجاز به تأیید یا رد هستند.</p></div><button class="btn btn-ghost" type="button" onclick="Promise.all([loadAdminPendingListings(),loadPendingSellerRequests(),loadAdminAllListings(),loadAdminCampaigns(),loadLeasingData()])">بازخوانی فهرست</button></div><h3>درخواست‌های حساب فروشندگی</h3><div id="pendingSellerSummary" class="section-sub" aria-live="polite"></div><div id="pendingSellerList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت درخواست‌ها، فهرست را بازخوانی کن.</div></div><h3>آگهی‌های در انتظار بررسی</h3><div id="adminPendingSummary" class="section-sub" aria-live="polite"></div><div id="adminPendingList" class="admin-panel-list" aria-live="polite"><div class="admin-empty">برای دریافت آگهی‌ها، فهرست را بازخوانی کن.</div></div></div></section>
 </main>
 <section class="section about-section" id="about" aria-labelledby="aboutTitle">
   <div class="wrap">
-    <div class="section-head"><div><span class="section-kicker">ABOUT US</span><h2 id="aboutTitle">درباره E-commerce Pro</h2><p class="section-sub">معرفی پروژه و تیم سازنده</p></div></div>
+    <div class="section-head"><div><span class="section-kicker">ABOUT US</span><h2 id="aboutTitle">درباره AutoHub</h2><p class="section-sub">معرفی پروژه و تیم سازنده</p></div></div>
     <div class="about-layout">
       <div class="about-copy">
         <span class="about-eyebrow">پروژه دانشگاهی · تجارت الکترونیک</span>
         <h3>بازاری هوشمندتر برای خریدوفروش خودرو</h3>
-        <p>وب‌سایت E-commerce Pro با هدف ارائه تجربه‌ای ساده‌تر و منظم‌تر برای جست‌وجو، مقایسه و معرفی خودروها طراحی و توسعه داده شده است. این پروژه در چارچوب فعالیت‌های آموزشی درس تجارت الکترونیک شکل گرفته و تلاش می‌کند مفاهیم این حوزه را در قالب یک پلتفرم کاربردی به نمایش بگذارد.</p>
+        <p>وب‌سایت AutoHub با هدف ارائه تجربه‌ای ساده‌تر و منظم‌تر برای جست‌وجو، مقایسه و معرفی خودروها طراحی و توسعه داده شده است. این پروژه در چارچوب فعالیت‌های آموزشی درس تجارت الکترونیک شکل گرفته و تلاش می‌کند مفاهیم این حوزه را در قالب یک پلتفرم کاربردی به نمایش بگذارد.</p>
         <p>ایده‌پردازی، طراحی و توسعه این وب‌سایت توسط اعضای تیم زیر انجام شده است:</p>
         <ul class="about-team">
           <li><span class="about-person-icon">۱</span><b>امیر رضا صادقی ترشیزی</b></li>
@@ -416,7 +470,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#838995;font-size:1
     </div>
   </div>
 </section>
-<footer><div class="wrap footer-inner"><span>© E-commerce Pro — تجربه‌ای نو در بازار خودرو</span><span>نسخه نمایشی تعاملی · پروژه دانشگاهی</span></div></footer>
+<footer><div class="wrap footer-inner"><span>© AutoHub — تجربه‌ای نو در بازار خودرو</span><span>نسخه نمایشی تعاملی · پروژه دانشگاهی</span></div></footer>
 <div class="modal-backdrop" id="listingModal" onclick="if(event.target===this)closeModal('listingModal')"><div class="modal"><div class="modal-head"><h3>ثبت آگهی خودرو</h3><button class="close" onclick="closeModal('listingModal')">×</button></div>
 <form id="listingForm">
 <div class="listing-progress" aria-label="مراحل ثبت آگهی">
@@ -476,7 +530,7 @@ function offlineClient(){
  return{from:query,rpc:query,auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange(){},signUp:fail,signInWithPassword:fail,signOut:fail},storage:{from:()=>({upload:fail,getPublicUrl:()=>({data:{publicUrl:''}})})}};
 }
 let currentUser=null,authMode='signin',isAdminUser=false,currentSellerStatus=null;
-const VIEW_OF={market:'home',how:'home',buyerMatch:'tools',priceInsight:'tools',inspectionCenter:'inspection',sellerPanel:'panel',listingQuality:'panel',riskReview:'panel',dealTracker:'panel',trust:'panel',about:'about',adminPanel:'admin'};
+const VIEW_OF={market:'home',how:'home',buyerMatch:'tools',priceInsight:'tools',inspectionCenter:'inspection',leasing:'leasing',sellerPanel:'panel',listingQuality:'panel',riskReview:'panel',dealTracker:'panel',trust:'panel',about:'about',adminPanel:'admin'};
 function showView(){
  const id=location.hash.slice(1),admin=document.getElementById('adminPanel');
  let view=VIEW_OF[id]||'home';if(view==='admin'&&admin.hidden)view='home';
@@ -495,7 +549,7 @@ async function syncAdminAccess(){
  if(currentUser){const {data,error}=await supabaseClient.from('profiles').select('role,seller_status').eq('id',currentUser.id).maybeSingle();if(error)console.error('Profile access check failed:',error);isAdminUser=data?.role==='admin';currentSellerStatus=data?.seller_status||null}refreshAuthUI();
  if(button)button.hidden=!isAdminUser;if(panel&&!isAdminUser){const open=!panel.hidden;panel.hidden=true;if(open)showView()}
 }
-async function openAdminPanel(){if(!currentUser||!isAdminUser){toast('دسترسی مدیر برای این حساب فعال نیست.');return}const panel=document.getElementById('adminPanel');panel.hidden=false;goTo('adminPanel');await Promise.all([loadAdminPendingListings(),loadPendingSellerRequests()])}
+async function openAdminPanel(){if(!currentUser||!isAdminUser){toast('دسترسی مدیر برای این حساب فعال نیست.');return}const panel=document.getElementById('adminPanel');panel.hidden=false;goTo('adminPanel');await Promise.all([loadAdminPendingListings(),loadPendingSellerRequests(),loadAdminAllListings(),loadAdminCampaigns(),loadLeasingData()])}
 async function loadPendingSellerRequests(){
  if(!currentUser||!isAdminUser)return;
  const list=document.getElementById('pendingSellerList'),summary=document.getElementById('pendingSellerSummary');list.innerHTML='<div class="admin-empty">در حال دریافت درخواست‌ها…</div>';
@@ -555,14 +609,14 @@ const DEALS_KEY='epro_local_deals_v1';
 let dealOfferListingId=null;
 let trustRequestListingId=null,trustRequestType=null;
 const SAMPLE_LISTINGS=[
- {id:'sample-ikco-tara',isSample:true,brand:'ایران‌خودرو',model:'تارا اتوماتیک V4',year:1403,km:0,price:1050000000,city:'تهران',color:'سفید',gear:'اتوماتیک',sellerType:'dealer',sellerName:'نمونه آموزشی E-commerce Pro',sellerPhone:'',description:'این آگهی صرفاً برای نمایش قابلیت‌های سایت ساخته شده است. مشخصات و قیمت فرضی‌اند و به خودروی واقعی یا فروشنده واقعی تعلق ندارند.',photos:['https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/IKCO_Tara_001.jpg/1280px-IKCO_Tara_001.jpg'],engine:'۱.۶ لیتر تنفس طبیعی',fuel:'بنزین',body:'سدان',created:Date.now()-5000},
- {id:'sample-ikco-207',isSample:true,brand:'ایران‌خودرو',model:'پژو ۲۰۷ پانوراما',year:1402,km:18500,price:790000000,city:'مشهد',color:'سفید',gear:'دستی',sellerType:'private',sellerName:'نمونه آموزشی E-commerce Pro',sellerPhone:'',description:'نمونه آموزشی برای مشاهده جزئیات خودرو، گالری تصویر و مقایسه. قیمت و کارکرد ساختگی و صرفاً نمایشی هستند.',photos:['https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot_207i.jpg?width=960'],engine:'۱.۶ لیتر',fuel:'بنزین',body:'هاچ‌بک',created:Date.now()-4000},
- {id:'sample-saipa-shahin',isSample:true,brand:'سایپا',model:'شاهین G',year:1403,km:12000,price:850000000,city:'بجنورد',color:'سفید',gear:'دستی',sellerType:'dealer',sellerName:'نمونه آموزشی E-commerce Pro',sellerPhone:'',description:'این آگهی نمونه است؛ وضعیت فنی، بدنه و مالکیت خودرو بررسی نشده و هیچ فروش واقعی در جریان نیست.',photos:['https://upload.wikimedia.org/wikipedia/commons/2/2b/Saipa_Shahin_01_2023-09-01.jpg'],engine:'۱.۵ لیتر توربو',fuel:'بنزین',body:'سدان',created:Date.now()-3000},
- {id:'sample-bahman-dignity',isSample:true,brand:'بهمن موتور',model:'دیگنیتی پرایم',year:1402,km:26000,price:1850000000,city:'تهران',color:'سفید',gear:'اتوماتیک',sellerType:'dealer',sellerName:'نمونه آموزشی E-commerce Pro',sellerPhone:'',description:'تصویر و اطلاعات برای نمایش رابط کاربری هستند. قیمت فرضی است و به‌عنوان قیمت روز بازار یا پیشنهاد فروش تلقی نمی‌شود.',photos:['https://static3.gheymat360.com/thumbnail/84fQjjs827Fn/lNxzXHL0dH7zHRQEgZxcy5SAWyxwk8leEg5ZGrBFqHfufapoOnUQWKeZy58dKlRDrTpEadlwQNcHt7a_8hrEsnm4GgyCDQManOkcUAQaIUj093muumi31Q1nvIgogmmy0_cGIqs9tqY%2C/%D8%AF%DB%8C%DA%AF.jpg'],engine:'۱.۵ لیتر توربو',fuel:'بنزین',body:'کراس‌اوور',created:Date.now()-2000},
- {id:'sample-kerman-jac-s3',isSample:true,brand:'کرمان موتور',model:'جک S3',year:1401,km:42000,price:1250000000,city:'اصفهان',color:'سفید',gear:'اتوماتیک',sellerType:'private',sellerName:'نمونه آموزشی E-commerce Pro',sellerPhone:'',description:'آگهی آموزشی؛ تصویر برای معرفی مدل است و قیمت، سال و کارکرد به‌صورت فرضی وارد شده‌اند.',photos:['https://commons.wikimedia.org/wiki/Special:FilePath/JAC_S3_Kerman_motor.jpg?width=960'],engine:'۱.۶ لیتر',fuel:'بنزین',body:'کراس‌اوور',created:Date.now()-1000}
+ {id:'sample-ikco-tara',isSample:true,brand:'ایران‌خودرو',model:'تارا اتوماتیک V4',year:1403,km:0,price:1050000000,city:'تهران',color:'سفید',gear:'اتوماتیک',sellerType:'dealer',sellerName:'نمونه آموزشی AutoHub',sellerPhone:'',description:'این آگهی صرفاً برای نمایش قابلیت‌های سایت ساخته شده است. مشخصات و قیمت فرضی‌اند و به خودروی واقعی یا فروشنده واقعی تعلق ندارند.',photos:['https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/IKCO_Tara_001.jpg/1280px-IKCO_Tara_001.jpg'],engine:'۱.۶ لیتر تنفس طبیعی',fuel:'بنزین',body:'سدان',created:Date.now()-5000},
+ {id:'sample-ikco-207',isSample:true,brand:'ایران‌خودرو',model:'پژو ۲۰۷ پانوراما',year:1402,km:18500,price:790000000,city:'مشهد',color:'سفید',gear:'دستی',sellerType:'private',sellerName:'نمونه آموزشی AutoHub',sellerPhone:'',description:'نمونه آموزشی برای مشاهده جزئیات خودرو، گالری تصویر و مقایسه. قیمت و کارکرد ساختگی و صرفاً نمایشی هستند.',photos:['https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot_207i.jpg?width=960'],engine:'۱.۶ لیتر',fuel:'بنزین',body:'هاچ‌بک',created:Date.now()-4000},
+ {id:'sample-saipa-shahin',isSample:true,brand:'سایپا',model:'شاهین G',year:1403,km:12000,price:850000000,city:'بجنورد',color:'سفید',gear:'دستی',sellerType:'dealer',sellerName:'نمونه آموزشی AutoHub',sellerPhone:'',description:'این آگهی نمونه است؛ وضعیت فنی، بدنه و مالکیت خودرو بررسی نشده و هیچ فروش واقعی در جریان نیست.',photos:['https://upload.wikimedia.org/wikipedia/commons/2/2b/Saipa_Shahin_01_2023-09-01.jpg'],engine:'۱.۵ لیتر توربو',fuel:'بنزین',body:'سدان',created:Date.now()-3000},
+ {id:'sample-bahman-dignity',isSample:true,brand:'بهمن موتور',model:'دیگنیتی پرایم',year:1402,km:26000,price:1850000000,city:'تهران',color:'سفید',gear:'اتوماتیک',sellerType:'dealer',sellerName:'نمونه آموزشی AutoHub',sellerPhone:'',description:'تصویر و اطلاعات برای نمایش رابط کاربری هستند. قیمت فرضی است و به‌عنوان قیمت روز بازار یا پیشنهاد فروش تلقی نمی‌شود.',photos:['https://static3.gheymat360.com/thumbnail/84fQjjs827Fn/lNxzXHL0dH7zHRQEgZxcy5SAWyxwk8leEg5ZGrBFqHfufapoOnUQWKeZy58dKlRDrTpEadlwQNcHt7a_8hrEsnm4GgyCDQManOkcUAQaIUj093muumi31Q1nvIgogmmy0_cGIqs9tqY%2C/%D8%AF%DB%8C%DA%AF.jpg'],engine:'۱.۵ لیتر توربو',fuel:'بنزین',body:'کراس‌اوور',created:Date.now()-2000},
+ {id:'sample-kerman-jac-s3',isSample:true,brand:'کرمان موتور',model:'جک S3',year:1401,km:42000,price:1250000000,city:'اصفهان',color:'سفید',gear:'اتوماتیک',sellerType:'private',sellerName:'نمونه آموزشی AutoHub',sellerPhone:'',description:'آگهی آموزشی؛ تصویر برای معرفی مدل است و قیمت، سال و کارکرد به‌صورت فرضی وارد شده‌اند.',photos:['https://commons.wikimedia.org/wiki/Special:FilePath/JAC_S3_Kerman_motor.jpg?width=960'],engine:'۱.۶ لیتر',fuel:'بنزین',body:'کراس‌اوور',created:Date.now()-1000}
 ];
 let state=loadState();
-let listings=[...SAMPLE_LISTINGS,...state.listings.filter(x=>!x.isSample)];
+let hiddenSampleKeys=new Set();\nlet listings=[...SAMPLE_LISTINGS,...state.listings.filter(x=>!x.isSample)];
 let favorites=new Set(state.favorites);
 let compare=new Set(state.compare);
 let pendingPhotos=[];
@@ -831,7 +885,9 @@ async function loadCloudListings(){
     toast('دریافت آگهی‌ها از سرور ناموفق بود: '+error.message);
     return;
   }
-  listings=[...SAMPLE_LISTINGS,...(data||[]).map(mapCloudListing)];
+  const hidden=await supabaseClient.from('hidden_sample_listings').select('sample_key');
+  hiddenSampleKeys=new Set((hidden.data||[]).map(x=>x.sample_key));
+  listings=[...SAMPLE_LISTINGS.filter(x=>!hiddenSampleKeys.has(x.id)),...(data||[]).map(mapCloudListing)];
   renderListings();
   if(currentUser)await loadSellerNotifications();
 }

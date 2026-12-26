@@ -3,7 +3,8 @@
 
 -- Repair seller approval defaults without changing existing approved accounts.
 alter table public.profiles add column if not exists contact_email text;
-alter table public.profiles add column if not exists seller_status text not null default 'approved';
+alter table public.profiles add column if not exists seller_status text not null default 'pending';
+alter table public.profiles alter column seller_status set default 'pending';
 alter table public.profiles drop constraint if exists profiles_seller_status_check;
 alter table public.profiles add constraint profiles_seller_status_check
   check (seller_status in ('pending','approved','rejected'));
@@ -18,7 +19,7 @@ begin
     coalesce(new.raw_user_meta_data ->> 'full_name',''),
     nullif(new.phone,''),
     nullif(new.raw_user_meta_data ->> 'contact_email',''),
-    case when nullif(new.phone,'') is not null then 'pending' else 'approved' end
+    'pending'
   )
   on conflict (id) do update
     set full_name = excluded.full_name,
@@ -69,7 +70,6 @@ create table if not exists public.campaigns (
   starts_at timestamptz,
   ends_at timestamptz,
   is_active boolean not null default false,
-  created_by uuid references public.profiles(id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   check (ends_at is null or starts_at is null or ends_at > starts_at)
@@ -79,6 +79,7 @@ create index if not exists campaigns_public_idx on public.campaigns(is_active, p
 -- Persistent hiding of front-end sample cards, so admins can remove demo items without editing code.
 create table if not exists public.hidden_sample_listings (
   sample_key text primary key,
+  hidden_by uuid references public.profiles(id),
   hidden_at timestamptz not null default now()
 );
 
@@ -126,6 +127,42 @@ create policy "Owners manage rental booking decisions" on public.rental_bookings
 using (exists (select 1 from public.rental_listings l where l.id = rental_listing_id and l.owner_id = (select auth.uid())))
 with check (exists (select 1 from public.rental_listings l where l.id = rental_listing_id and l.owner_id = (select auth.uid())));
 
+-- Rental owners may only change booking status and their own note, never renter or quote data.
+create or replace function public.protect_rental_booking_update()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $protect$
+begin
+  if auth.uid() is not null and not public.is_admin() then
+    if new.rental_listing_id is distinct from old.rental_listing_id
+      or new.renter_id is distinct from old.renter_id
+      or new.start_date is distinct from old.start_date
+      or new.end_date is distinct from old.end_date
+      or new.start_at is distinct from old.start_at
+      or new.end_at is distinct from old.end_at
+      or new.duration_unit is distinct from old.duration_unit
+      or new.duration_count is distinct from old.duration_count
+      or new.quoted_price_irr is distinct from old.quoted_price_irr
+      or new.deposit_snapshot_irr is distinct from old.deposit_snapshot_irr
+      or new.mileage_limit_snapshot is distinct from old.mileage_limit_snapshot
+      or new.extra_km_fee_snapshot_irr is distinct from old.extra_km_fee_snapshot_irr
+      or new.message is distinct from old.message then
+      raise exception 'Rental owners may only update booking status and owner note';
+    end if;
+    if new.status not in ('accepted','rejected','completed') then
+      raise exception 'Invalid rental booking status';
+    end if;
+  end if;
+  return new;
+end;
+$protect$;
+drop trigger if exists rental_booking_protect_update on public.rental_bookings;
+create trigger rental_booking_protect_update
+before update on public.rental_bookings
+for each row execute function public.protect_rental_booking_update();
+
 -- Storage: admins can upload campaign art into the existing public vehicle-photos bucket.
 drop policy if exists "Admins upload campaign images" on storage.objects;
 create policy "Admins upload campaign images" on storage.objects for insert to authenticated
@@ -137,6 +174,7 @@ with check (bucket_id = 'vehicle-photos' and name like 'campaigns/%' and (select
 drop policy if exists "Admins delete campaign images" on storage.objects;
 create policy "Admins delete campaign images" on storage.objects for delete to authenticated
 using (bucket_id = 'vehicle-photos' and name like 'campaigns/%' and (select public.is_admin()));
+
 drop policy if exists "Admins delete vehicle photos" on storage.objects;
 create policy "Admins delete vehicle photos" on storage.objects for delete to authenticated
 using (bucket_id = 'vehicle-photos' and (select public.is_admin()));

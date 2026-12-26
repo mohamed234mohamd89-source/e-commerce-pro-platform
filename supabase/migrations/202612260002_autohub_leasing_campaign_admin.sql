@@ -127,6 +127,42 @@ create policy "Owners manage rental booking decisions" on public.rental_bookings
 using (exists (select 1 from public.rental_listings l where l.id = rental_listing_id and l.owner_id = (select auth.uid())))
 with check (exists (select 1 from public.rental_listings l where l.id = rental_listing_id and l.owner_id = (select auth.uid())));
 
+-- Rental owners may only change booking status and their own note, never renter or quote data.
+create or replace function public.protect_rental_booking_update()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if auth.uid() is not null and not public.is_admin() then
+    if new.rental_listing_id is distinct from old.rental_listing_id
+      or new.renter_id is distinct from old.renter_id
+      or new.start_date is distinct from old.start_date
+      or new.end_date is distinct from old.end_date
+      or new.start_at is distinct from old.start_at
+      or new.end_at is distinct from old.end_at
+      or new.duration_unit is distinct from old.duration_unit
+      or new.duration_count is distinct from old.duration_count
+      or new.quoted_price_irr is distinct from old.quoted_price_irr
+      or new.deposit_snapshot_irr is distinct from old.deposit_snapshot_irr
+      or new.mileage_limit_snapshot is distinct from old.mileage_limit_snapshot
+      or new.extra_km_fee_snapshot_irr is distinct from old.extra_km_fee_snapshot_irr
+      or new.message is distinct from old.message then
+      raise exception 'Rental owners may only update booking status and owner note';
+    end if;
+    if new.status not in ('accepted','rejected','completed') then
+      raise exception 'Invalid rental booking status';
+    end if;
+  end if;
+  return new;
+end;
+$;
+drop trigger if exists rental_booking_protect_update on public.rental_bookings;
+create trigger rental_booking_protect_update
+before update on public.rental_bookings
+for each row execute function public.protect_rental_booking_update();
+
 -- Storage: admins can upload campaign art into the existing public vehicle-photos bucket.
 drop policy if exists "Admins upload campaign images" on storage.objects;
 create policy "Admins upload campaign images" on storage.objects for insert to authenticated

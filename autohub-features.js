@@ -24,6 +24,7 @@ function renderOwnerRentalListings(){
 function renderRentalListings(){
  const area=document.getElementById('rentalListingArea');if(!area)return;
  const city=(document.getElementById('rentFilterCity')?.value||'').trim().toLocaleLowerCase('fa');
+ const vehicle=(document.getElementById('rentFilterVehicle')?.value||'').trim().toLocaleLowerCase('fa');
  const vehicle=(document.getElementById('rentFilterVehicle')?.value||'').trim().toLocaleLowerCase('fa');\n const vehicle=(document.getElementById('rentFilterVehicle')?.value||'').trim().toLocaleLowerCase('fa');
  const unit=document.getElementById('rentFilterType')?.value||'';
  const max=Number(document.getElementById('rentFilterPrice')?.value||0);

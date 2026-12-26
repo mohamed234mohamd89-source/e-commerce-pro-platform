@@ -626,7 +626,8 @@ const SAMPLE_LISTINGS=[
  {id:'sample-kerman-jac-s3',isSample:true,brand:'کرمان موتور',model:'جک S3',year:1401,km:42000,price:1250000000,city:'اصفهان',color:'سفید',gear:'اتوماتیک',sellerType:'private',sellerName:'نمونه آموزشی AutoHub',sellerPhone:'',description:'آگهی آموزشی؛ تصویر برای معرفی مدل است و قیمت، سال و کارکرد به‌صورت فرضی وارد شده‌اند.',photos:['https://commons.wikimedia.org/wiki/Special:FilePath/JAC_S3_Kerman_motor.jpg?width=960'],engine:'۱.۶ لیتر',fuel:'بنزین',body:'کراس‌اوور',created:Date.now()-1000}
 ];
 let state=loadState();
-let hiddenSampleKeys=new Set();\nlet listings=[...SAMPLE_LISTINGS,...state.listings.filter(x=>!x.isSample)];
+let hiddenSampleKeys=new Set();
+let listings=[...SAMPLE_LISTINGS,...state.listings.filter(x=>!x.isSample)];
 let favorites=new Set(state.favorites);
 let compare=new Set(state.compare);
 let pendingPhotos=[];

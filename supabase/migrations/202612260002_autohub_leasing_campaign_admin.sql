@@ -3,7 +3,8 @@
 
 -- Repair seller approval defaults without changing existing approved accounts.
 alter table public.profiles add column if not exists contact_email text;
-alter table public.profiles add column if not exists seller_status text not null default 'approved';
+alter table public.profiles add column if not exists seller_status text not null default 'pending';
+alter table public.profiles alter column seller_status set default 'pending';
 alter table public.profiles drop constraint if exists profiles_seller_status_check;
 alter table public.profiles add constraint profiles_seller_status_check
   check (seller_status in ('pending','approved','rejected'));
@@ -18,7 +19,7 @@ begin
     coalesce(new.raw_user_meta_data ->> 'full_name',''),
     nullif(new.phone,''),
     nullif(new.raw_user_meta_data ->> 'contact_email',''),
-    case when nullif(new.phone,'') is not null then 'pending' else 'approved' end
+    'pending'
   )
   on conflict (id) do update
     set full_name = excluded.full_name,

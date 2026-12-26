@@ -238,3 +238,32 @@ document.getElementById('rentalListingForm')?.addEventListener('submit',async e=
 });
 loadLeasingData();
 loadPublicCampaigns();
+
+async function loadAdminAllRentals(){
+ if(!isAdminUser)return;const area=document.getElementById('adminRentalListings');if(!area)return;
+ const {data,error}=await supabaseClient.from('rental_listings').select('*').order('created_at',{ascending:false});
+ if(error){area.innerHTML='<div class="admin-empty">دریافت آگهی‌های اجاره ناموفق بود: '+esc(error.message)+'</div>';return}
+ const rows=data||[];if(!rows.length){area.innerHTML='<div class="admin-empty">آگهی اجاره‌ای ثبت نشده است.</div>';return}
+ area.innerHTML=rows.map(r=>'<article class="admin-review-card"><div><h3>'+esc(r.title||r.brand+' '+r.model)+' <span class="admin-status">'+auStatus(r.status)+'</span></h3><div class="admin-review-meta"><span>'+esc(r.city)+'</span><span>روزانه '+auMoney(r.daily_price_irr)+'</span><span>مالک: '+esc(String(r.owner_id).slice(0,8))+'…</span></div><div class="admin-row-actions"><button class="btn btn-ghost" onclick="adminEditRental(\''+r.id+'\')">ویرایش سریع</button>'+(r.status!=='approved'?'<button class="btn btn-primary" onclick="adminSetRentalStatus(\''+r.id+'\',\'approved\')">تأیید و انتشار</button>':'')+(r.status!=='rejected'?'<button class="btn btn-ghost" onclick="adminSetRentalStatus(\''+r.id+'\',\'rejected\')">رد</button>':'')+'<button class="btn btn-ghost" onclick="adminDeleteRental(\''+r.id+'\')">حذف دائمی</button></div></div></article>').join('');
+}
+async function adminSetRentalStatus(id,status){
+ if(!isAdminUser||!['approved','rejected'].includes(status)||!confirm('وضعیت آگهی اجاره تغییر کند؟'))return;
+ const {error}=await supabaseClient.from('rental_listings').update({status}).eq('id',id);
+ if(error){toast(error.message);return}toast('وضعیت آگهی اجاره تغییر کرد.');await Promise.all([loadAdminAllRentals(),loadLeasingData()]);
+}
+async function adminDeleteRental(id){
+ if(!isAdminUser||!confirm('آگهی اجاره و درخواست‌های وابسته به آن حذف شوند؟'))return;
+ const row=auRentalRows.find(x=>x.id===id);const {error}=await supabaseClient.from('rental_listings').delete().eq('id',id);
+ if(error){toast('حذف ناموفق بود: '+error.message);return}
+ if(row?.photo_paths?.length)await supabaseClient.storage.from('vehicle-photos').remove(row.photo_paths);
+ toast('آگهی اجاره حذف شد.');await Promise.all([loadAdminAllRentals(),loadLeasingData()]);
+}
+async function adminEditRental(id){
+ if(!isAdminUser)return;const row=auRentalRows.find(x=>x.id===id);if(!row)return;
+ const title=prompt('عنوان آگهی:',row.title||'');if(title===null)return;
+ const city=prompt('شهر:',row.city||'');if(city===null)return;
+ const price=prompt('قیمت روزانه به تومان:',String(Number(row.daily_price_irr)/10));if(price===null)return;
+ const n=Number(price);if(!Number.isFinite(n)||n<=0){toast('قیمت نامعتبر است.');return}
+ const {error}=await supabaseClient.from('rental_listings').update({title:title.trim(),city:city.trim(),daily_price_irr:Math.round(n*10)}).eq('id',id);
+ if(error){toast(error.message);return}toast('آگهی اجاره ویرایش شد.');await Promise.all([loadAdminAllRentals(),loadLeasingData()]);
+}

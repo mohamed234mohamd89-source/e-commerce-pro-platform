@@ -189,7 +189,7 @@ document.getElementById('campaignForm')?.addEventListener('submit',async e=>{
   if(file){if(!file.type.startsWith('image/')||file.size>10*1024*1024)throw new Error('تصویر باید معتبر و کمتر از ۱۰ مگابایت باشد.');imagePath='campaigns/'+currentUser.id+'/'+crypto.randomUUID()+'.'+(file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg');const {error}=await supabaseClient.storage.from('vehicle-photos').upload(imagePath,file,{contentType:file.type,cacheControl:'3600'});if(error)throw error}
   const target=val('campaignTarget');if(target&&!/^https?:\/\//i.test(target))throw new Error('لینک مقصد باید با http یا https شروع شود.');
   const starts=val('campaignStart'),ends=val('campaignEnd');if(starts&&ends&&new Date(ends)<=new Date(starts))throw new Error('تاریخ پایان باید بعد از شروع باشد.');
-  const payload={title:val('campaignTitle'),slogan:val('campaignSlogan'),target_url:target||null,placement:val('campaignPlacement'),starts_at:starts?new Date(starts).toISOString():null,ends_at:ends?new Date(ends).toISOString():null,is_active:document.getElementById('campaignActive').checked,image_path:imagePath,created_by:currentUser.id};
+  const payload={title:val('campaignTitle'),slogan:val('campaignSlogan'),target_url:target||null,placement:val('campaignPlacement'),starts_at:starts?new Date(starts).toISOString():null,ends_at:ends?new Date(ends).toISOString():null,is_active:document.getElementById('campaignActive').checked,image_path:imagePath};
   const result=campaignId?await supabaseClient.from('campaigns').update(payload).eq('id',campaignId):await supabaseClient.from('campaigns').insert(payload);
   if(result.error)throw result.error;resetCampaignForm();toast('کمپین ذخیره شد.');await loadAdminCampaigns();await loadPublicCampaigns();
  }catch(err){toast('ذخیره کمپین ناموفق بود: '+err.message)}
@@ -220,7 +220,7 @@ async function adminDeleteListing(id){
 }
 async function hideSampleListing(id){
  if(!isAdminUser||!confirm('این آگهی نمونه از تمام بخش‌های سایت حذف شود؟'))return;
- const {error}=await supabaseClient.from('hidden_sample_listings').upsert({sample_key:id,hidden_by:currentUser.id});
+ const {error}=await supabaseClient.from('hidden_sample_listings').upsert({sample_key:id});
  if(error){toast(error.message);return}hiddenSampleKeys.add(id);listings=listings.filter(x=>x.id!==id);toast('آگهی نمونه از سایت حذف شد.');renderListings();await loadAdminAllListings();
 }
 document.getElementById('rentalListingForm')?.addEventListener('submit',async e=>{

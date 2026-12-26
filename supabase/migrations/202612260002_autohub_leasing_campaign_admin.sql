@@ -69,7 +69,6 @@ create table if not exists public.campaigns (
   starts_at timestamptz,
   ends_at timestamptz,
   is_active boolean not null default false,
-  created_by uuid references public.profiles(id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   check (ends_at is null or starts_at is null or ends_at > starts_at)
